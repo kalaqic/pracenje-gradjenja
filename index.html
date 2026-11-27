@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temelj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: ozbiljan poslovni alat, tih i precizan
+IDEA: dva telefona na stolu – kontrolor unosi, investitor vidi isti trenutak
+PICTURE: bijela 3D maketa zgrade koja raste iz unosa s terena
+COLOUR: bijelo, crna tinta, siva; boje samo za status, struju i vodu
+TYPE: Inter; LAYOUT: dva iPhonea 16 (393×852), hamburger meni, liste, donji listovi
+*/
+:root{color-scheme:light;--bg:#fff;--out:#f3f3f3;--ink:#0b0b0b;--mute:#7c7c7c;--line:#e7e7e7;--soft:#f5f5f5;
+--ok:#1e8e4e;--wip:#c58a00;--late:#d1352b;--todo:#c9c9c9;--el:#f0b000;--wa:#2a78e4;--r:3px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--out)}
+body{margin:0;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+h1,h2,h3,h4,p{margin:0}
+/* scena s dva telefona */
+#outer{margin:0 auto;padding-top:22px;box-sizing:content-box}
+#scaler{transform-origin:top left;display:flex;gap:96px;width:930px}
+body.stack #scaler{flex-direction:column;gap:40px;width:417px}
+.col{width:417px;flex:none;padding:0 12px}
+.tag{display:flex;align-items:baseline;justify-content:space-between;height:32px;margin-bottom:12px;padding:0 4px}
+.tag b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.tag span{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.tag span i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.device{position:relative;width:393px;height:852px;background:var(--bg);border-radius:55px;overflow:hidden;box-shadow:0 0 0 11px #111,0 0 0 12px #3b3b3b,0 40px 90px rgb(0 0 0/.2)}
+.status{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 44px;font-weight:600;font-size:16px;z-index:40;pointer-events:none}
+.island{position:absolute;top:11px;left:50%;width:125px;height:37px;margin-left:-62.5px;border-radius:20px;background:#000;z-index:41}
+.home{position:absolute;bottom:8px;left:50%;width:139px;height:5px;margin-left:-69.5px;border-radius:3px;background:#0b0b0b;z-index:40;pointer-events:none}
+.app{position:absolute;top:54px;left:0;right:0;bottom:0;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;padding-bottom:22px}
+/* zaglavlje */
+.bar{display:flex;align-items:center;gap:4px;padding:2px 16px 8px 6px;min-height:56px;flex:none;border-bottom:1px solid var(--line)}
+.icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:var(--r);position:relative;flex:none}
+.ping{position:absolute;top:11px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--late)}
+.ttl{display:grid;flex:1}
+.ttl h1{font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.bsel{border:0;background:none;padding:0;color:var(--mute);font-size:13px;display:flex;gap:4px;align-items:center;min-height:22px;text-align:left}
+.scr{flex:1;overflow:auto;padding:16px 20px 28px;display:none}
+.scr.on{display:block}
+/* opšte */
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.s-ok{background:var(--ok)}.s-wip{background:var(--wip)}.s-late{background:var(--late)}.s-todo{background:var(--todo)}
+.late-t{color:var(--late)}.ok-t{color:var(--ok)}.wip-t{color:var(--wip)}.mute{color:var(--mute)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.big{font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.cap{font-size:13px;color:var(--mute)}
+.stat{text-align:right;font-size:13px;line-height:1.5}
+.stat b{font-weight:600}
+.list{display:grid;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:56px}
+.row.nodot{grid-template-columns:minmax(0,1fr) auto}
+.row .r{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .sm{grid-column:1/-1;color:var(--mute);font-size:13px}
+.track{grid-column:1/-1;height:2px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;transition:width .3s}
+.selrow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:0 12px;min-height:46px;border:1px solid var(--line);border-radius:var(--r);background:none;margin-bottom:14px;text-align:left}
+.selrow span{color:var(--mute);font-size:13px}
+.selrow b{font-weight:500;display:flex;align-items:center;gap:8px}
+.label{font-size:13px;color:var(--mute);margin:20px 0 6px}
+.empty{color:var(--mute);padding:24px 0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;background:none;min-height:36px;font-weight:500;color:var(--mute);font-size:14px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--ink);color:#fff}
+.kv{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px}
+.kv div{padding:10px 12px}.kv div+div{border-left:1px solid var(--line)}
+.kv dt{font-size:13px;color:var(--mute)}.kv dd{margin:2px 0 0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.btn{width:100%;min-height:50px;border:0;border-radius:var(--r);background:var(--ink);color:#fff;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.btn:disabled{background:#d6d6d6;color:#fff;cursor:default}
+/* 3D */
+.v3d.on{display:flex;flex-direction:column;padding:0}
+.v3top{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 20px 10px}
+.viewer{position:relative;height:388px;flex:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.rail{position:absolute;left:10px;top:10px;bottom:10px;z-index:4;display:flex;flex-direction:column;gap:2px;justify-content:flex-end;width:64px}
+.rail button{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:rgb(255 255 255/.92);border-radius:var(--r);padding:0 6px;min-height:30px;font-size:12px;font-variant-numeric:tabular-nums}
+.rail button b{font-weight:600}
+.rail button span{color:var(--mute)}
+.rail button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rail button.on span{color:#cfcfcf}
+.rail .all{margin-bottom:6px;justify-content:center}
+.labels{position:absolute;inset:0;pointer-events:none;z-index:3}
+.leads{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.leads line{stroke:var(--ink);stroke-width:1}
+.leads circle{fill:#fff;stroke:var(--ink);stroke-width:1.2}
+.lab{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid var(--ink);background:#fff;border-radius:2px;padding:0 7px;font-size:12px;font-weight:500;display:flex;gap:6px;align-items:center;white-space:nowrap;min-height:26px;font-variant-numeric:tabular-nums}
+.lab b{font-weight:600}
+.flat{position:absolute;inset:16px 16px 16px 86px;display:none;flex-direction:column;justify-content:flex-end;gap:2px}
+.viewer.noGL .flat{display:flex}.viewer.noGL .labels{display:none}
+.flat div{position:relative;height:36px;border:1px solid var(--line);font-size:13px;padding:0 10px;display:flex;align-items:center}
+.flat div i{position:absolute;inset:0 auto 0 0;background:var(--soft)}
+.flat div span{position:relative}
+.legend{padding:4px 20px 24px}
+.lg{display:grid;grid-template-columns:22px minmax(0,1fr) 44px 64px;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:0;min-height:46px;text-align:left}
+.lg .p{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.lg .track{height:3px;grid-column:auto}
+.sw{width:22px;height:14px;border:1px solid #bdbdbd;display:block}
+.sw.kon{background:#cfcfcf}.sw.zid{background:#fff}.sw.pod{background:#f1f1f1}
+.sw.plo{background-color:#ebe6dc;background-image:linear-gradient(#cfc6b6 1px,transparent 1px),linear-gradient(90deg,#cfc6b6 1px,transparent 1px);background-size:5px 5px}
+.sw.ele{border:0;height:3px;background:var(--el)}.sw.vod{border:0;height:3px;background:var(--wa)}
+.sw.sto{background:#a9bfd4;border-color:#5d6b78}
+.sw.gri{border:0;height:3px;background:#d9432f}.sw.mal{background:#f1ebe1}.sw.fas{background:#e6eaee;border-color:#9aa3ab}
+/* gantogram */
+.gwrap{overflow-x:auto;margin:0 -20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gin{position:relative}
+.gov{position:absolute;top:0;bottom:0;pointer-events:none;z-index:0}
+.gov i{position:absolute;top:0;bottom:0;width:1px;background:#f0f0f0}
+.gov .tl{background:var(--late);width:1.5px}
+.gr{display:flex;position:relative;z-index:1}
+.gn{position:sticky;left:0;z-index:3;width:120px;flex:none;background:#fff;border:0;border-right:1px solid var(--line);padding:0 8px 0 20px;display:flex;align-items:center;gap:6px;font-size:13px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.gn{font-weight:600}
+button.gn svg{flex:none;transition:transform .2s;transform:rotate(-90deg)}
+button.gn.op svg{transform:none}
+.gn.sub{color:var(--mute);padding-left:38px;font-size:12px}
+.gt{position:relative;flex:none}
+.gr.gp{height:40px;border-top:1px solid var(--line)}
+.gr.gc{height:28px}
+.gr.ghd{height:46px;border-bottom:1px solid var(--line)}
+.gr.ghd .gn{color:var(--mute);font-weight:500}
+.gm{position:absolute;top:8px;font-size:12px;font-weight:500;padding-left:5px;white-space:nowrap}
+.gw{position:absolute;top:27px;font-size:12px;color:var(--mute);padding-left:4px;white-space:nowrap}
+.gtd{position:absolute;top:27px;font-size:12px;color:var(--late);font-weight:600;transform:translateX(-50%);background:#fff;padding:0 3px}
+.gb{position:absolute;border:0;padding:0;background:#e6e6e6;overflow:hidden;border-radius:1px}
+.gp .gb{top:14px;height:12px}
+.gc .gb{top:9px;height:10px}
+.gb i{display:block;height:100%;transition:width .3s}
+.gp .gb i{background:var(--ink)}
+.hat{position:absolute;border:1px solid var(--late);background:repeating-linear-gradient(135deg,var(--late) 0 1.5px,transparent 1.5px 5px)}
+.gp .hat{top:14px;height:12px}.gc .hat{top:9px;height:10px}
+.hat.chg{border-color:var(--wip);background:repeating-linear-gradient(135deg,var(--wip) 0 1.5px,transparent 1.5px 5px)}
+.gpc{position:absolute;top:12px;font-size:12px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gpc.late-t{color:var(--late)}
+.dia{position:absolute;top:14px;width:11px;height:11px;margin-left:-5.5px;transform:rotate(45deg);border:1.5px solid var(--ink);background:#fff}
+.dia.p{background:var(--late);border-color:var(--late)}
+.gleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mute);margin-top:12px}
+.gleg span{display:flex;align-items:center;gap:6px}
+.gleg i{display:inline-block;width:16px;height:8px}
+/* izvještaj */
+.doc{display:grid;gap:12px}
+.doc .meta{color:var(--mute);font-size:13px}
+.doc h2{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.doc h3{font-size:13px;font-weight:600;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.doc h4{font-size:14px;font-weight:600;margin-top:2px}
+.doc p{line-height:1.6}
+.doc ul{margin:0;padding-left:18px;display:grid;gap:6px;line-height:1.55}
+.quote{border-left:2px solid var(--wip);padding:2px 0 2px 12px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.figs figure{margin:0}
+.figs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block;background:var(--soft)}
+.figs figcaption{font-size:12px;color:var(--mute);margin-top:3px;line-height:1.3}
+/* kontrolor */
+.acc{border-bottom:1px solid var(--line)}
+.acc .row{border:0}
+.acc-b{padding:0 0 18px;display:grid;gap:10px}
+.sec{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.lock{font-size:13px;color:var(--late)}
+.meta3{display:grid;grid-template-columns:1.3fr 1fr 1fr;border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px}
+.meta3 label{display:grid;gap:0;padding:6px 10px;font-size:12px;color:var(--mute)}
+.meta3 label+label{border-left:1px solid var(--line)}
+.meta3 select,.meta3 input{border:0;background:none;font-size:16px;color:var(--ink);padding:0;min-height:30px;width:100%}
+.ed{color:var(--wip);font-weight:500;font-size:12px}
+.vl{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.vlh{display:grid;gap:2px;font-size:14px}
+.vlh span{font-size:13px;color:var(--mute)}
+.vl .acc{border-bottom:0}
+.why{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:1px}
+.part .why{margin:0 0 4px}
+.part.off .pt>span:first-child{color:var(--mute)}
+.cam.dis{opacity:.35;pointer-events:none}
+.dt{border:0;background:none;font:inherit;font-weight:500;color:var(--ink);text-align:right;min-height:40px}
+.figs img,.thumbs img{cursor:zoom-in}
+.lb{position:absolute;inset:0;background:#0b0b0b;z-index:35;display:flex;flex-direction:column;color:#fff}
+.lbt{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 20px;font-size:13px;color:#bbb}
+.lbt .icon{color:#fff}
+.lbi{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
+.lbi img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lbb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;background:rgb(0 0 0/.35);color:#fff;font-size:28px;line-height:1}
+.lbb.l{left:0}.lbb.r{right:0}
+.lbc{padding:12px 20px 18px;font-size:14px;color:#ddd}
+.part{padding:8px 0 2px;border-top:1px solid var(--soft)}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.pv{display:flex;align-items:center;gap:10px}
+.pv b{font-weight:600;font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.cam{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute);border:1px solid var(--line);padding:0 8px;min-height:30px;border-radius:var(--r);cursor:pointer;position:relative;white-space:nowrap}
+.cam.need{color:var(--late);border-color:var(--late)}
+.cam.has{color:var(--ok);border-color:var(--ok)}
+.cam:focus-within{outline:2px solid var(--ink)}
+.cam input{position:absolute;opacity:0;width:1px;height:1px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;--v:0%}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--ink) var(--v),var(--line) var(--v))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);margin-top:-7.5px}
+input[type=range]::-moz-range-track{height:3px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:3px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
+input[type=range]:disabled{opacity:.35}
+.chk{list-style:none;margin:0;padding:0}
+.chk label{display:flex;gap:14px;align-items:center;min-height:44px;cursor:pointer;border-top:1px solid var(--soft);font-size:14px}
+.chk input{appearance:none;width:20px;height:20px;border:1.5px solid #b5b5b5;border-radius:2px;margin:0;flex:none;display:grid;place-items:center}
+.chk input:checked{background:var(--ink);border-color:var(--ink)}
+.chk input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.chk input:disabled{opacity:.4}
+.chk input:checked+span{color:var(--mute)}
+textarea{width:100%;min-height:72px;font-size:16px;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:none;resize:vertical}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:2px}
+.foot{padding:10px 20px 8px;flex:none;display:none;border-top:1px solid var(--line)}
+.foot.on{display:block}
+/* meni i listovi */
+.scrim{position:absolute;inset:0;background:rgb(0 0 0/.25);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:290px;background:#fff;z-index:21;transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:18px 16px;border-right:1px solid var(--line)}
+.drawer.on{transform:none}
+.drawer .brand{font-weight:600;font-size:17px;padding:4px 4px 2px;letter-spacing:-.01em}
+.drawer .who{font-size:13px;color:var(--mute);padding:0 4px 14px}
+.drawer nav{display:grid;border-top:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;border:0;border-bottom:1px solid var(--line);background:none;padding:0 4px;min-height:50px;text-align:left;font-weight:500}
+.nav.on{box-shadow:inset 3px 0 0 var(--ink);padding-left:14px}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:86%;background:#fff;border-radius:8px 8px 0 0;z-index:22;transform:translateY(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-bottom:22px}
+.sheet.on{transform:none}
+.sh-h{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 6px 20px;border-bottom:1px solid var(--line)}
+.sh-h h2{font-size:16px;font-weight:600}
+.sh-b{overflow:auto;padding:4px 20px 20px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:0;min-height:54px;text-align:left}
+.opt .l{display:flex;gap:10px;align-items:center}
+.opt .r{color:var(--mute);font-variant-numeric:tabular-nums;display:flex;gap:10px;align-items:center}
+.opt.on{font-weight:600}
+.opt small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.sbig{display:flex;align-items:baseline;gap:12px;margin:14px 0 10px}
+.sbig b{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.facts{margin:14px 0;display:grid;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute)}.facts dd{margin:0;text-align:right;font-weight:500}
+.pl2{display:grid;grid-template-columns:minmax(0,1fr) 44px 70px;gap:10px;align-items:center;font-size:14px;min-height:36px;border-bottom:1px solid var(--soft)}
+.pl2 b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.pl2 .track{grid-column:auto;height:3px}
+.cl{list-style:none;padding:0;margin:4px 0 0;display:grid}
+.cl li{display:flex;gap:12px;padding:7px 0;align-items:center;font-size:14px}
+.cl .n{color:var(--mute)}
+.ap{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--line)}
+.ap .acts{display:flex;gap:6px}
+.ap .acts button{border:1px solid var(--line);background:none;border-radius:var(--r);padding:0 14px;min-height:36px;font-weight:500}
+.ap .acts button.y{background:var(--ink);color:#fff;border-color:var(--ink)}
+.form{display:grid;gap:12px;padding-top:14px}
+.form label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.form input,.form select{font-size:16px;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:none;color:var(--ink)}
+.calc{font-weight:600;padding:4px 0}
+.toast{position:absolute;left:16px;right:16px;bottom:36px;z-index:30;background:var(--ink);color:#fff;border-radius:var(--r);padding:13px 16px;font-weight:500;font-size:14px;transform:translateY(16px);opacity:0;transition:.25s;pointer-events:none}
+.toast.on{transform:none;opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="outer"><div id="scaler"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5,NOW=new Date();NOW.setHours(0,0,0,0);
+const dOff=o=>new Date(NOW.getTime()+o*DAY);
+const fd=o=>{const t=dOff(o);return t.getDate()+'.'+(t.getMonth()+1)+'.'+t.getFullYear()+'.'};
+const hhmm=()=>{const t=new Date();return String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')};
+const pct=x=>Math.round(x*100)+'%';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const km=n=>n.toLocaleString('de-DE')+' KM';
+const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const pl=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+const dani=n=>n+' '+pl(n,'dan','dana','dana');
+const MON=['jan','feb','mar','apr','maj','jun','jul','avg','sep','okt','nov','dec'];
+const CHEV='<svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MENU='<svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 7h14M4 11h14M4 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const BACK='<svg width="22" height="22" viewBox="0 0 22 22"><path d="M13.5 5L7.5 11l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHECK='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CAMI='<svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 5h2.5l1.2-1.8h4.6L11.5 5H14v8H2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+
+/* ===== GEOMETRIJA SPRATA (m) ===== */
+const W=16,D=10,H=3,SL=.2,WH=2.6;
+const ROOMS={R1:[-8,0,-5,-1],R2:[0,8,-5,-1],R3:[-8,0,1,5],R4:[0,8,1,5],C:[-8,8,-1,1]};
+const ROOMN={R1:'Stan 1',R2:'Stan 2',R3:'Stan 3',R4:'Stan 4',C:'Hodnik'};
+const RORD=['R1','R2','R3','R4','C'];
+const WALLS=[
+ {n:'Fasada sjever',th:.25,s:[[-8,-5,8,-5]]},{n:'Fasada istok',th:.25,s:[[8,-5,8,5]]},
+ {n:'Fasada jug',th:.25,s:[[8,5,-8,5]]},{n:'Fasada zapad',th:.25,s:[[-8,5,-8,-5]]},
+ {n:'Hodnik, sjeverni zid',th:.12,s:[[-8,-1,-5.6,-1],[-4.4,-1,4.4,-1],[5.6,-1,8,-1]]},
+ {n:'Hodnik, južni zid',th:.12,s:[[-8,1,-5.6,1],[-4.4,1,4.4,1],[5.6,1,8,1]]},
+ {n:'Pregrada stan 1 / 2',th:.12,s:[[0,-5,0,-1]]},{n:'Pregrada stan 3 / 4',th:.12,s:[[0,1,0,5]]},
+ {n:'Kupatilo stan 2',th:.12,s:[[3,-1,3,-3.4]]},{n:'Kupatilo stan 3',th:.12,s:[[-3,1,-3,3.4]]}];
+const WIN=[{n:'Prozor S1',x:-6,z:-5},{n:'Prozor S2',x:-2,z:-5},{n:'Prozor S3',x:2,z:-5},{n:'Prozor S4',x:6,z:-5},{n:'Prozor J1',x:-6,z:5},{n:'Prozor J2',x:-2,z:5},{n:'Prozor J3',x:2,z:5},{n:'Prozor J4',x:6,z:5},{n:'Prozor I1',x:8,z:-3,r:1},{n:'Prozor Z1',x:-8,z:3,r:1}];
+const COLS=[[-8,-5],[-4,-5],[0,-5],[4,-5],[8,-5],[-8,5],[-4,5],[0,5],[4,5],[8,5],[-4,0],[4,0]];
+const ELE=[[[-.6,-.4],[-4.6,-.4],[-4.6,-3.2]],[[-.6,-.4],[4.6,-.4],[4.6,-3.2]],[[-.6,-.4],[-5,-.4],[-5,3.2]],[[-.6,-.4],[5,-.4],[5,3.2]]];
+const GRI=[[[1.4,0],[1.4,-.7],[-3.6,-.7],[-3.6,-2.6]],[[1.4,0],[1.4,-.7],[3.6,-.7],[3.6,-2.6]],[[1.4,0],[1.4,.7],[-3.6,.7],[-3.6,2.6]],[[1.4,0],[1.4,.7],[3.6,.7],[3.6,2.6]]];
+const VOD=[[[.6,.4],[-5.3,.4],[-5.3,-3.8],[-6.9,-3.8]],[[.6,.4],[5.3,.4],[5.3,-3.8],[6.9,-3.8]],[[.6,.4],[-5.3,.4],[-5.3,3.8],[-6.9,3.8]],[[.6,.4],[5.3,.4],[5.3,3.8],[6.9,3.8]]];
+
+/* ===== PODACI ===== */
+const KONTROLOR='Emir Kovač';
+const INVESTITOR='Adnan Hadžić';
+const apt=['stan 1','stan 2','stan 3','stan 4'];
+const FAC=['Sjeverna fasada','Istočna fasada','Južna fasada','Zapadna fasada'];
+/* Redoslijed po etaži: AB konstrukcija → zidanje → grube instalacije (struja, voda, grijanje) → vanjska stolarija → unutrašnji malter → estrih → keramika; fasada (ETICS) po strani kad su zid i prozori te strane gotovi. */
+const CATS=[
+ {id:'kon',g:'AB konstrukcija',name:'AB konstrukcija',short:'Konstrukcija',w:.25,parts:['Stubovi i AB zidovi','Ploča iznad etaže'],
+  checks:['Geodetska kontrola osa i visina','Oplata: mjere, ukrućenje, premaz','Prijem armature po statičkom projektu (upis u dnevnik)','Zaštitni sloj betona (distanceri)','Prodori i ankeri za instalacije ostavljeni','Betoniranje i vibriranje bez prekida','Uzorci betona uzeti (kocke 15 cm)','Njegovanje betona (vlaženje, zaštita)','Skidanje podupirača po odobrenju nadzora','Rezultati tlačne čvrstoće (28 dana)','Ravnost ploče provjerena']},
+ {id:'zid',g:'Zidanje',name:'Zidanje',short:'Zidovi',w:.12,parts:WALLS.map(w=>w.n),
+  checks:['Materijal s izjavom o svojstvima','Prvi red na hidroizolacionoj traci','Zidovi po tlocrtu i mjerama','Vertikalnost i ravnost','Sidrenje za AB elemente','Horizontalni i vertikalni serklaži','Nadvoji iznad otvora','Zidarske mjere otvora za stolariju','Fuge popunjene']},
+ {id:'ele',g:'Elektro',name:'Elektro instalacije (grube)',short:'Struja',w:.07,parts:apt.map(a=>'Razvod, '+a),
+  checks:['Trase po projektu','Šlicevi i kutije','Instalacione cijevi položene','Kablovi provučeni, presjeci po projektu','Uzemljenje i izjednačenje potencijala','Razvodni ormar montiran','Mjerenje otpora izolacije (min. 1 MΩ, 500 V)','Fotografisano prije zatvaranja']},
+ {id:'vod',g:'Vodovod',name:'Vodovod i kanalizacija',short:'Voda',w:.07,parts:apt.map(a=>'Razvod, '+a),
+  checks:['Trase po projektu','Razvod hladne i tople vode','Izolacija cijevi','Kanalizacija s propisanim padom','Revizioni otvori','Tlačna proba vodovoda (zapisnik)','Proba vodonepropusnosti kanalizacije','Fotografisano prije zatvaranja']},
+ {id:'gri',g:'Grijanje',name:'Grijanje (cijevni razvod)',short:'Grijanje',w:.05,parts:apt.map(a=>'Razvod, '+a),
+  checks:['Trase po projektu','Razdjelnik / priključak stana','Izolacija cijevi','Tlačna proba sistema grijanja (zapisnik)','Fotografisano prije zatvaranja']},
+ {id:'sto',g:'Stolarija',name:'Vanjska stolarija',short:'Prozori',w:.1,parts:WIN.map(w=>w.n),
+  checks:['Zidarske mjere otvora provjerene','Ugradnja u ravni po detalju','Ankerisanje','Unutrašnja parna brana (traka)','Srednji sloj: PUR pjena','Vanjska paropropusna traka','Funkcija otvaranja i okov','Zaštitna folija ostavljena do malterisanja']},
+ {id:'mal',g:'Malter',name:'Unutrašnji malter',short:'Malter',w:.1,parts:RORD.map(r=>ROOMN[r]),
+  checks:['Instalacije zatvorene i fotografisane','Podloga očišćena i ovlažena','Ugaone lajsne i mrežica','Špalete oko prozora','Ravnost (letva 2 m)','Vertikalnost uglova']},
+ {id:'pod',g:'Estrih',name:'Pod (estrih)',short:'Estrih',w:.07,parts:RORD.map(r=>ROOMN[r]),
+  checks:['Podloga očišćena','Toplotna i zvučna izolacija (plivajući pod)','PE folija','Dilataciona traka po obodu','Debljina estriha po projektu','Ravnost estriha (letva 2 m)','Vlažnost estriha ≤ 2,0 CM-% (cementni)']},
+ {id:'plo',g:'Keramika',name:'Keramika',short:'Pločice',w:.08,parts:RORD.map(r=>ROOMN[r]),
+  checks:['Pločice odobrene (klasa, nijansa)','Hidroizolacija mokrih čvorova (premaz i trake)','Ljepilo po specifikaciji','Raspored po planu polaganja','Bez oštećenja','Ravnost (letva 2 m)','Padovi prema slivnicima','Fugirano','Silikon u uglovima i spojevima']},
+ {id:'fas',g:'Fasada',name:'Fasada (ETICS)',short:'Fasada',w:.09,parts:FAC,
+  checks:['Podloga čista, ravna i suha','Sokl profil postavljen','Ploče lijepljene po sistemu','Tiplovanje po shemi','Armirni sloj s mrežicom','Ugaone lajsne i okapnice','Spoj sa stolarijom (APU lajsna)','Završni sloj']}
+];
+const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const NEXT={kon:'zid',zid:'ele',ele:'mal',vod:'mal',gri:'mal',sto:'mal',mal:'pod',pod:'plo',plo:null,fas:null};
+const BUILD=[
+ {name:'Stambena zgrada Hrasno',loc:'Sarajevo, P+5',floors:6,start:0,end:480,plan:{kon:[0,210],zid:[50,280],ele:[100,320],vod:[100,320],gri:[110,330],sto:[130,350],mal:[160,380],pod:[200,410],plo:[240,440],fas:[220,450]}},
+ {name:'Poslovni objekat Stup',loc:'Sarajevo, P+3',floors:4,start:14,end:380,plan:{kon:[14,150],zid:[50,200],ele:[90,240],vod:[90,240],gri:[95,250],sto:[110,260],mal:[140,290],pod:[170,320],plo:[200,350],fas:[190,360]}},
+ {name:'Rezidencija Ilidža',loc:'Ilidža, P+4',floors:5,start:30,end:430,plan:{kon:[30,200],zid:[70,250],ele:[120,290],vod:[120,290],gri:[125,300],sto:[140,310],mal:[170,340],pod:[210,370],plo:[240,400],fas:[230,410]}}
+];
+BUILD.forEach(b=>{b.st=[];for(let f=0;f<b.floors;f++){const row={};CATS.forEach(c=>{row[c.id]={p:c.parts.map(()=>0),ok:c.checks.map(()=>false),last:null,by:'',note:'',photos:[]}});b.st.push(row)}});
+const cloneCell=x=>({p:[...x.p],ok:[...x.ok],last:x.last,by:x.by,note:x.note,photos:[...x.photos]});
+BUILD.forEach(b=>{b.dr=b.st.map(row=>Object.fromEntries(Object.entries(row).map(([k,v])=>[k,cloneCell(v)])))});
+const KV=i=>{const b=BUILD[i];return Object.assign(Object.create(b),{st:b.dr})};
+const bv=(A,i=A.b)=>A.role==='kon'?KV(i):BUILD[i];
+const PRICE=[
+ {id:'plo',name:'Premium pločice',unit:'m²',price:45,days:.15},{id:'uti',name:'Dodatna utičnica',unit:'kom',price:85,days:.25},
+ {id:'zid',name:'Pomjeranje pregradnog zida',unit:'m',price:120,days:.6},{id:'gri',name:'Podno grijanje',unit:'m²',price:70,days:.12},
+ {id:'vra',name:'Klizna vrata',unit:'kom',price:640,days:1}];
+const ROLES=['Investitor','Izvođač','Nadzor'];
+let cid=1;
+const CH=[{id:1,b:0,who:'Stan 2.3 – A. Hodžić',desc:'Veće pločice u kupatilu',item:'plo',qty:12,date:-1,ap:{Investitor:null,'Izvođač':true,Nadzor:null}}];
+const REP=[];
+
+/* ===== PRORAČUNI ===== */
+const fname=i=>i===0?'Prizemlje':i+'. sprat';
+const fshort=i=>i===0?'P':String(i);
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const cp=(b,f,c)=>avg(b.st[f][c].p);
+const ck=(b,f,c)=>{const o=b.st[f][c].ok;return[o.filter(Boolean).length,o.length]};
+const fp=(b,f)=>CATS.reduce((a,c)=>a+c.w*cp(b,f,c.id),0);
+const bp=b=>{let s=0;for(let f=0;f<b.floors;f++)s+=fp(b,f);return s/b.floors};
+const catP=(b,c)=>{let s=0;for(let f=0;f<b.floors;f++)s+=cp(b,f,c);return s/b.floors};
+function task(b,c){const[s,e]=b.plan[c];const exp=clamp(-s/(e-s)),act=catP(b,c),gap=exp-act;return{s,e,exp,act,late:gap>.04?Math.round(gap*(e-s)):0}}
+function fplan(b,c,f){const[s,e]=b.plan[c],n=b.floors,dur=n>1?(e-s)*.4:e-s,st=n>1?s+f*((e-s)-dur)/(n-1):s;return[Math.round(st),Math.round(st+dur)]}
+function flate(b,c,f){const[s,e]=fplan(b,c,f),gap=clamp(-s/(e-s))-cp(b,f,c);return gap>.04?Math.round(gap*(e-s)):0}
+const bLate=b=>Math.max(0,...CATS.map(c=>task(b,c.id).late));
+const cost=x=>PRICE.find(p=>p.id===x.item).price*x.qty;
+const cdays=x=>Math.ceil(PRICE.find(p=>p.id===x.item).days*x.qty);
+const cstat=x=>{const v=ROLES.map(r=>x.ap[r]);return v.includes(false)?'no':v.every(Boolean)?'ok':'wait'};
+const apDays=bi=>CH.filter(x=>x.b===bi&&cstat(x)==='ok').reduce((a,x)=>a+cdays(x),0);
+const projEnd=bi=>BUILD[bi].end+bLate(BUILD[bi])+apDays(bi);
+function ist(b,f,c){const p=cp(b,f,c);if(p>=1)return'ok';if(flate(b,c,f))return'late';return p>0?'wip':'todo'}
+function fst(b,f){const s=CATS.map(c=>ist(b,f,c.id));return s.includes('late')?'late':s.every(x=>x==='ok')?'ok':s.some(x=>x!=='todo')?'wip':'todo'}
+function cst(b,c){const t=task(b,c);return t.late?'late':t.act>=.999?'ok':t.act>0?'wip':'todo'}
+const STL={ok:'Završeno',wip:'U toku',late:'Kasni',todo:'Nije počelo'};
+const THR={kon:[0,0,0,0,0,.01,.01,.01,1,1,1],zid:[0,0,.01,.01,.01,.01,1,1,1],ele:[0,.01,.01,.01,.01,1,1,1],vod:[0,.01,.01,.01,1,1,1,1],gri:[0,.01,.01,1,1],sto:[0,.01,.01,.01,.01,.01,1,1],mal:[0,0,.01,.01,1,1],pod:[0,0,0,0,.01,1,1],plo:[0,0,0,0,.01,1,1,1,1],fas:[0,0,.01,.01,.01,.01,.01,1]};
+const WINF=[0,0,0,0,2,2,2,2,1,3];
+const ckIdx=(c,txt)=>CAT[c].checks.findIndex(t=>t.startsWith(txt));
+function lockInfo(b,f,c,i){
+ const S=b.st[f],full=x=>avg(S[x].p)>=1;
+ if(c==='kon'){if(f>0&&b.st[f-1].kon.p[1]<1)return`čeka ploču ispod (${lc(fname(f-1))})`;if(i===1&&S.kon.p[0]<1)return'čeka stubove i AB zidove';return''}
+ if(c==='zid')return full('kon')?'':`čeka AB konstrukciju (${pct(cp(b,f,'kon'))})`;
+ if(c==='ele'||c==='vod'||c==='gri')return full('zid')?'':`čeka zidanje (${pct(cp(b,f,'zid'))})`;
+ if(c==='sto'){if(i===undefined)return S.zid.p.slice(0,4).some(x=>x>=1)?'':'čeka fasadne zidove';return S.zid.p[WINF[i]]>=1?'':`čeka zid: ${lc(WALLS[WINF[i]].n)}`}
+ if(c==='mal'){const m=[];if(!full('ele')||!full('vod')||!full('gri'))m.push('grube instalacije');if(!full('sto'))m.push('stolariju');return m.length?`čeka ${m.join(' i ')}`:''}
+ if(c==='pod')return full('mal')?'':`čeka malter (${pct(cp(b,f,'mal'))})`;
+ if(c==='plo'){if(!full('pod'))return`čeka estrih (${pct(cp(b,f,'pod'))})`;if(!S.pod.ok[ckIdx('pod','Vlažnost')])return'čeka mjerenje vlažnosti estriha (≤ 2,0 CM-%)';return''}
+ if(c==='fas'){if(i===undefined)return[0,1,2,3].some(k=>S.zid.p[k]>=1&&S.sto.p.every((v,j)=>WINF[j]!==k||v>=1))?'':'čeka fasadni zid i prozore';
+  if(S.zid.p[i]<1)return`čeka zid: ${lc(WALLS[i].n)}`;if(S.sto.p.some((v,j)=>WINF[j]===i&&v<1))return'čeka prozore na ovoj strani';return''}
+ return''}
+function pinInfo(b,f,c,i){
+ const S=b.st[f],started=x=>S[x].p.some(v=>v>0);
+ if(c==='kon'){if(i===0&&S.kon.p[1]>0)return'ploča je već započeta';if(i===1&&f<b.floors-1&&CATS.some(k=>b.st[f+1][k.id].p.some(v=>v>0)))return'etaža iznad je započeta';if(started('zid'))return'zidanje je započeto'}
+ if(c==='zid'){if(started('ele')||started('vod')||started('gri'))return'instalacije su započete';if(i<4&&S.sto.p.some((v,j)=>v>0&&WINF[j]===i))return'prozori na ovom zidu su započeti';if(i<4&&S.fas.p[i]>0)return'fasada je započeta'}
+ if((c==='ele'||c==='vod'||c==='gri')&&started('mal'))return'malter je započet';
+ if(c==='sto'){if(started('mal'))return'malter je započet';if(S.fas.p[WINF[i]]>0)return'fasada na ovoj strani je započeta'}
+ if(c==='mal'&&started('pod'))return'estrih je započet';
+ if(c==='pod'&&started('plo'))return'keramika je započeta';
+ return''}
+function chkOK(b,f,c,j){const t=THR[c][j],p=cp(b,f,c);return!lockInfo(b,f,c)&&(t===0||(t<1?p>0:p>=1))}
+function fixChecks(b,f,c){const s=b.st[f][c];let n=0;s.ok.forEach((o,j)=>{if(o&&!chkOK(b,f,c,j)){s.ok[j]=false;n++}});return n}
+const iso=o=>{const t=dOff(o);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+
+/* ===== IZVJEŠTAJ (automatski tekst) ===== */
+function reportDoc(r){
+ const b=BUILD[r.b],L=r.lines,fl=[...new Set(L.map(l=>l.f))].sort((a,c)=>a-c),late=bLate(b),pe=projEnd(r.b),out=[];
+ const nph=L.reduce((a,l)=>a+l.photos.length,0)+r.gph.length;
+ const mt=r.meta,head=`Dana ${fd(r.date)} u ${r.time} nadzorni organ ${r.by} obavio je obilazak objekta ${b.name} (${b.loc}).`+(mt?` Vremenski uslovi: ${lc(mt.w)}, ${mt.t} °C; na gradilištu ${mt.n} ${pl(mt.n,'radnik','radnika','radnika')}.`:'');
+ const what=L.length?` Evidentirao je stanje na ${L.length} ${pl(L.length,'poziciji','pozicije','pozicija')} na ${fl.length===1?'etaži':'etažama'}: ${fl.map(f=>lc(fname(f))).join(', ')}.`:'';
+ const gain=L.filter(l=>l.to>l.from).length;
+ out.push({h:'Sažetak',p:[head+what+(gain?` Napredak u izgradnji zabilježen je na ${gain} od ${L.length} ${pl(L.length,'pozicije','pozicije','pozicija')}.`:''),
+  (r.edits&&r.edits.length?`Izvještaj je naknadno ažuriran ${fd(r.edits[r.edits.length-1].d)} u ${r.edits[r.edits.length-1].t}; izmijenjene pozicije su označene. `:'')+`Ukupna gotovost objekta iznosi ${pct(bp(b))}. `+(late?`Prema gantogramu objekat kasni ${dani(late)}, pa je prognozirani završetak ${fd(pe)} umjesto planiranog ${fd(b.end)}.`:`Radovi teku u skladu s gantogramom i planirani završetak ${fd(b.end)} ostaje nepromijenjen.`)]});
+ if(L.length)out.push({h:'Utvrđeno stanje po pozicijama',items:L.map(l=>{const c=CAT[l.c],P=c.parts;
+  const fin=P.filter((_,i)=>l.p[i]>=1),wip=P.map((n,i)=>[n,l.p[i]]).filter(x=>x[1]>0&&x[1]<1),none=P.filter((_,i)=>l.p[i]===0);
+  const dn=c.checks.filter((_,i)=>l.ok[i]),rest=c.checks.filter((_,i)=>!l.ok[i]),nx=NEXT[l.c];
+  const a=(l.to>l.from?`Gotovost pozicije porasla je s ${pct(l.from)} na ${pct(l.to)}.`:`Gotovost pozicije iznosi ${pct(l.to)}.`)
+   +(fin.length?` Završeno: ${fin.map(lc).join(', ')}.`:'')+(wip.length?` U izgradnji: ${wip.map(([n,v])=>lc(n)+' '+pct(v)).join(', ')}.`:'')+(none.length&&none.length<P.length?` Nije započeto: ${none.map(lc).join(', ')}.`:'');
+  const k=`Kontrolne provjere: ${dn.length} od ${c.checks.length}.`+(dn.length?` Potvrđeno: ${dn.map(lc).join(', ')}.`:'')+(l.to>=1?(rest.length?` Prije prijema potrebno je potvrditi: ${rest.map(lc).join(', ')}.`:` Pozicija je završena i provjerena${nx?`, front se može predati za ${lc(CAT[nx].name)}`:''}.`):'');
+  const e=l.edits&&l.edits.length?l.edits[l.edits.length-1]:null;return{h:`${fname(l.f)} · ${c.name}`,ed:e?`${fd(e.d)} u ${e.t}`:'',p:[a,k],ph:l.photos}})});
+ const notes=L.filter(l=>l.note).map(l=>`${fname(l.f)}, ${lc(CAT[l.c].name)}: ${l.note}`);
+ if(notes.length)out.push({h:'Napomene s terena',q:notes});
+ const cats=[...new Set(L.map(l=>l.c))];
+ if(cats.length)out.push({h:'Uticaj na rokove',p:cats.map(c=>{const t=task(b,c),[s,e]=b.plan[c];return `${CAT[c].name}: planirano trajanje od ${fd(s)} do ${fd(e)}. Plan do danas predviđa ${pct(t.exp)}, a stvarna gotovost na cijelom objektu je ${pct(t.act)}. `+(t.late?`Odstupanje odgovara kašnjenju od oko ${dani(t.late)}.`:t.act>t.exp?'Pozicija je ispred plana.':'Pozicija je u okviru plana.')})});
+ const rec=[];
+ cats.forEach(c=>{const t=task(b,c);if(t.late)rec.push(`Pojačati kapacitete na poziciji ${lc(CAT[c].name)} ili revidirati redoslijed radova kako bi se nadoknadilo ${dani(t.late)} kašnjenja.`)});
+ if(mt&&mt.t<5&&L.some(l=>['kon','pod','mal','fas'].includes(l.c)&&l.to>l.from))rec.push(`Temperatura je ${mt.t} °C: za betonske, malterske, estrih i fasaderske radove obezbijediti zaštitu od niskih temperatura i njegu prema uputama proizvođača, te to upisati u građevinski dnevnik.`);
+ const fin=L.filter(l=>l.to>=1);if(fin.length)rec.push(`Organizovati prijem završenih radova (${fin.map(l=>lc(fname(l.f))+', '+lc(CAT[l.c].name)).join('; ')}) i potpisati zapisnik.`);
+ const open=L.filter(l=>l.to>0&&l.to<1);if(open.length)rec.push(`Nastaviti radove na pozicijama u toku (${open.map(l=>lc(fname(l.f))+', '+lc(CAT[l.c].name)).join('; ')}) i provjeriti ih na sljedećem obilasku.`);
+ if(notes.length)rec.push('Otvorena pitanja iz napomena pratiti i zatvoriti do sljedećeg obilaska.');
+ rec.push(`Sljedeći obilazak zakazan je za ${fd(r.date+(r.next??7))}`);
+ out.push({h:'Preporuke',li:rec});
+ out.push({h:'Prilozi',p:[nph?`Uz izvještaj je priloženo ${nph} ${pl(nph,'fotografija','fotografije','fotografija')} s terena. Svaka fotografija je vezana za element na koji se odnosi i prikazana je uz odgovarajuću poziciju.`:'Uz izvještaj nisu priložene fotografije.'],ph:r.gph});
+ return out;
+}
+const fix=x=>x.replace(/\.\./g,'.');
+const fixDoc=d=>d.map(x=>({...x,p:x.p&&x.p.map(fix),li:x.li&&x.li.map(fix),items:x.items&&x.items.map(i=>({...i,p:i.p.map(fix)}))}));
+const figs=ph=>ph&&ph.length?`<div class="figs">${ph.map(x=>`<figure><img src="${x.u}" alt="${esc(x.cap)}"><figcaption>${esc(x.cap)}</figcaption></figure>`).join('')}</div>`:'';
+function docHTML(r){return fixDoc(reportDoc(r)).map(s=>`<h3>${esc(s.h)}</h3>`+(s.p||[]).map(p=>`<p>${esc(p)}</p>`).join('')+(s.items||[]).map(i=>`<h4>${esc(i.h)}${i.ed?` <span class="ed">editovano ${esc(i.ed)}</span>`:''}</h4>${i.p.map(p=>`<p>${esc(p)}</p>`).join('')}${figs(i.ph)}`).join('')+(s.q||[]).map(q=>`<p class="quote">${esc(q)}</p>`).join('')+(s.li?`<ul>${s.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+figs(s.ph)).join('')}
+function docText(r){const b=BUILD[r.b];return `IZVJEŠTAJ O OBILASKU\n${b.name}\n${fd(r.date)} ${r.time} · ${r.by}\n\n`+fixDoc(reportDoc(r)).map(s=>s.h.toUpperCase()+'\n'+[...(s.p||[]),...(s.items||[]).map(i=>i.h+(i.ed?' (editovano '+i.ed+')':'')+'\n'+i.p.join(' ')+(i.ph&&i.ph.length?`\n(fotografije: ${i.ph.map(x=>x.cap).join('; ')})`:'')),...(s.q||[]).map(q=>'"'+q+'"'),...(s.li||[]).map(x=>'– '+x)].join('\n\n')).join('\n\n')}
+const repSummary=r=>r.lines.length?r.lines.map(l=>`${fname(l.f)} · ${CAT[l.c].short} ${pct(l.to)}`).join(', '):'Bez promjena';
+
+/* ===== APLIKACIJE ===== */
+const APPS=[];
+const MENUS={inv:[['radovi','Radovi'],['v3d','3D prikaz'],['plan','Gantogram'],['izvj','Izvještaji'],['izmj','Izmjene']],kon:[['obilasci','Obilasci'],['kizvj','Izvještaji']]};
+function shell(role){return `<div class="device"><div class="status"><span>9:41</span><svg width="72" height="13" viewBox="0 0 72 13" aria-hidden="true"><g fill="#0b0b0b"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="4.5" y="6" width="3" height="6" rx=".7"/><rect x="9" y="3.5" width="3" height="8.5" rx=".7"/><rect x="13.5" y="1" width="3" height="11" rx=".7"/><path d="M30 3.2a10 10 0 0 1 13 0l-1.3 1.4a8 8 0 0 0-10.4 0zM32.3 5.8a6.3 6.3 0 0 1 8.4 0l-1.3 1.4a4.4 4.4 0 0 0-5.8 0zM34.6 8.4a2.8 2.8 0 0 1 3.8 0l-1.9 2z"/><rect x="47" y=".5" width="22" height="11.5" rx="3.2" fill="none" stroke="#0b0b0b" opacity=".4"/><rect x="49" y="2.5" width="17" height="7.5" rx="1.8"/><rect x="70" y="4" width="1.6" height="4.5" rx=".8" opacity=".4"/></g></svg></div><div class="island"></div>
+ <div class="app"><header class="bar"><button class="icon" data-act="lead" aria-label="Meni"></button><div class="ttl"><h1></h1><button class="bsel" data-open="b"></button></div></header>
+ ${role==='inv'?`<section class="scr v3d"><div class="v3top"><div><p class="cap vcap"></p><div class="big vnum"></div></div><div class="stat vstat"></div></div><div class="viewer"><div class="rail"></div><div class="labels"><svg class="leads"></svg></div><div class="flat"></div></div><div class="legend"><p class="label lgt"></p><div class="lgl"></div></div></section>`:''}
+ <section class="scr dyn"></section>
+ ${role==='kon'?'<div class="foot"><button class="btn" data-act="send"></button></div>':''}
+ <div class="scrim" data-act="scrim"></div><aside class="drawer"></aside>
+ <div class="sheet" role="dialog" aria-modal="true"><div class="sh-h"><h2></h2><button class="icon" data-act="close" aria-label="Zatvori"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div class="sh-b"></div></div>
+ <div class="lb" hidden><div class="lbt"><span class="lbn"></span><button class="icon" data-act="lbx" aria-label="Zatvori"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div class="lbi"><img alt=""><button class="lbb l" data-act="lbp" aria-label="Prethodna">‹</button><button class="lbb r" data-act="lbnx" aria-label="Sljedeća">›</button></div><p class="lbc"></p></div>
+ <div class="toast" role="status"></div></div><div class="home"></div></div>`}
+function mk(role,root){
+ const A={role,root,q:s=>root.querySelector(s),scr:role==='inv'?'radovi':'obilasci',b:0,floor:null,gz:false,gopen:new Set(['kon']),gscroll:null,rep:null,kf:0,kopen:'0|kon',sheet:null,fresh:0,chNew:{},chEdit:{},kv:null,next:{},meta:{},lb:null};
+ root.addEventListener('click',e=>onClick(A,e));root.addEventListener('change',e=>onChange(A,e));root.addEventListener('input',e=>onInput(A,e));root.addEventListener('submit',e=>onSubmit(A,e));
+ APPS.push(A);return A;
+}
+$('#scaler').innerHTML=`<div class="col" id="cInv"><div class="tag"><b>Investitor</b><span><i></i>Uživo</span></div>${shell('inv')}</div><div class="col" id="cKon"><div class="tag"><b>Nadzorni organ</b><span><i></i>Uživo</span></div>${shell('kon')}</div>`;
+const INV=mk('inv',$('#cInv')),KON=mk('kon',$('#cKon'));
+let pend=false;
+function syncOthers(src){if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;APPS.forEach(a=>{if(a!==src){render(a,true);if(a.sheet)openSheet(a,a.sheet,true)}})})}
+
+/* ===== EKRANI ===== */
+function statHTML(b,bi){const l=bLate(b),p=bp(b);return (b.next!==undefined?`<span class="mute">Obilazak ${fd(b.next)}</span><br>`:'')+(l?`<b class="late-t">Kasni ${dani(l)}</b>`:p===0&&b.start>=0?`<b>Početak ${fd(b.start)}</b>`:'<b class="ok-t">Po planu</b>')+`<br><span class="mute">Završetak ${fd(projEnd(bi))}</span>`}
+function vRadovi(A){
+ const b=BUILD[A.b],f=A.floor;
+ let h=`<div class="head"><div><p class="cap">${f===null?'Cijela zgrada':fname(f)}</p><div class="big">${pct(f===null?bp(b):fp(b,f))}</div></div><div class="stat">${statHTML(b,A.b)}</div></div>
+ <button class="selrow" data-open="f"><span>Prikaz</span><b>${f===null?'Cijela zgrada':fname(f)} ${CHEV}</b></button><div class="list">`;
+ h+=CATS.map(c=>{const a=f===null?catP(b,c.id):cp(b,f,c.id),s=f===null?cst(b,c.id):ist(b,f,c.id);
+  return `<button class="row" data-open="${f===null?'cat':'item'}:${c.id}"><i class="dot s-${s}"></i><span>${c.name}</span><span class="r">${pct(a)}</span><span class="track"><i class="s-${s}" style="width:${a*100}%"></i></span></button>`}).join('');
+ return h+`</div><button class="btn ghost" data-scr="v3d" style="margin-top:20px">Otvori 3D prikaz</button>`;
+}
+function v3D(A){
+ const b=BUILD[A.b],f=A.floor,q=A.q;
+ q('.vcap').textContent=f===null?'Cijela zgrada':fname(f);
+ q('.vnum').textContent=pct(f===null?bp(b):fp(b,f));
+ q('.vstat').innerHTML=statHTML(b,A.b);
+ let r=`<button class="all ${f===null?'on':''}" data-pick="if:all"><b>Sve</b></button>`;
+ for(let i=b.floors-1;i>=0;i--)r+=`<button class="${f===i?'on':''}" data-pick="if:${i}"><b>${fshort(i)}</b><span>${pct(fp(b,i))}</span></button>`;
+ q('.rail').innerHTML=r;
+ q('.lgt').textContent=f===null?'Radovi na cijeloj zgradi':'Radovi na spratu · '+fname(f);
+ q('.lgl').innerHTML=CATS.map(c=>{const a=f===null?catP(b,c.id):cp(b,f,c.id),s=f===null?cst(b,c.id):ist(b,f,c.id);
+  return `<button class="lg" data-open="${f===null?'cat':'item'}:${c.id}"><i class="sw ${c.id}"></i><span>${c.short}</span><span class="p">${pct(a)}</span><span class="track"><i class="s-${s}" style="width:${a*100}%"></i></span></button>`}).join('');
+ update3D();
+}
+function vPlan(A){
+ const b=BUILD[A.b],pe=projEnd(A.b),late=pe>b.end,LW=120;
+ const ppd=A.gz?7:1.7,s0=Math.min(0,b.start)-20,e0=Math.max(pe,b.end)+45,Wd=Math.round((e0-s0)*ppd),X=o=>Math.round((o-s0)*ppd);
+ let mh='',ml='',wk='',first=true;
+ let m=dOff(s0);m=new Date(m.getFullYear(),m.getMonth(),1);
+ while(m<=dOff(e0)){const o=Math.round((m-NOW)/DAY),x=X(o);if(x>=0){ml+=`<i style="left:${x}px"></i>`;mh+=`<span class="gm" style="left:${x}px">${MON[m.getMonth()]}${m.getMonth()===0||first?' '+m.getFullYear():''}</span>`;first=false}m=new Date(m.getFullYear(),m.getMonth()+1,1)}
+ if(A.gz){let d=dOff(s0);while(d.getDay()!==1)d=new Date(d.getTime()+DAY);while(d<=dOff(e0)){const o=Math.round((d-NOW)/DAY);wk+=`<span class="gw" style="left:${X(o)}px">${d.getDate()}.${d.getMonth()+1}.</span>`;d=new Date(d.getTime()+7*DAY)}}
+ const hat=(a,z,cls='')=>`<span class="hat ${cls}" style="left:${X(a)}px;width:${Math.max(2,X(z)-X(a))}px"></span>`;
+ let rows=`<div class="gr ghd"><div class="gn">Pozicija</div><div class="gt" style="width:${Wd}px">${mh}${wk}<span class="gtd" style="left:${X(0)}px">Danas</span></div></div>`;
+ CATS.forEach(c=>{const t=task(b,c.id),o=A.gopen.has(c.id);
+  rows+=`<div class="gr gp"><button class="gn ${o?'op':''}" data-g="${c.id}" aria-expanded="${o}">${CHEV}${c.g}</button><div class="gt" style="width:${Wd}px"><button class="gb" data-open="cat:${c.id}" aria-label="${c.name}" style="left:${X(t.s)}px;width:${X(t.e)-X(t.s)}px"><i style="width:${t.act*100}%"></i></button>${t.late?hat(t.e,t.e+t.late):''}<span class="gpc ${t.late?'late-t':''}" style="left:${X(t.e+t.late)+6}px">${pct(t.act)}${t.late?' · +'+t.late+' d':''}</span></div></div>`;
+  if(o)for(let f=0;f<b.floors;f++){const[fs,fe]=fplan(b,c.id,f),a=cp(b,f,c.id),st=ist(b,f,c.id),lt=flate(b,c.id,f);
+   rows+=`<div class="gr gc"><div class="gn sub">${fname(f)}</div><div class="gt" style="width:${Wd}px"><button class="gb" data-fitem="${f}|${c.id}" aria-label="${fname(f)}" style="left:${X(fs)}px;width:${X(fe)-X(fs)}px"><i class="s-${st}" style="width:${a*100}%"></i></button>${lt&&a<1?hat(fe,fe+lt):''}</div></div>`}
+ });
+ const ad=apDays(A.b),bl=bLate(b);
+ if(ad)rows+=`<div class="gr gp"><div class="gn">Izmjene kupaca</div><div class="gt" style="width:${Wd}px">${hat(b.end+bl,b.end+bl+ad,'chg')}<span class="gpc wip-t" style="left:${X(b.end+bl+ad)+6}px">+${ad} d</span></div></div>`;
+ rows+=`<div class="gr gp"><div class="gn">Primopredaja</div><div class="gt" style="width:${Wd}px"><i class="dia" style="left:${X(b.end)}px"></i>${late?`<i class="dia p" style="left:${X(pe)}px"></i>`:''}<span class="gpc ${late?'late-t':''}" style="left:${X(Math.max(pe,b.end))+10}px">${fd(pe)}</span></div></div>`;
+ return `<dl class="kv"><div><dt>Završetak po planu</dt><dd>${fd(b.end)}</dd></div><div><dt>Prognoza</dt><dd class="${late?'late-t':''}">${fd(pe)}</dd></div></dl>
+ <div class="seg" style="margin-bottom:14px"><button data-gz="0" class="${A.gz?'':'on'}">Mjeseci</button><button data-gz="1" class="${A.gz?'on':''}">Sedmice</button></div>
+ <div class="gwrap"><div class="gin" style="width:${LW+Wd}px"><div class="gov" style="left:${LW}px;width:${Wd}px">${ml}<i class="tl" style="left:${X(0)}px"></i></div>${rows}</div></div>
+ <div class="gleg"><span><i style="background:#e6e6e6"></i>Plan</span><span><i style="background:var(--ink)"></i>Urađeno</span><span><i class="hat" style="position:static;height:8px"></i>Kašnjenje</span><span><i style="width:1.5px;height:12px;background:var(--late)"></i>Danas</span></div>`;
+}
+function repList(list){
+ return list.length?`<div class="list">${list.map(r=>{const i=REP.indexOf(r);return `<button class="row ${r.isNew?'':'nodot'}" data-rep="${i}">${r.isNew?'<i class="dot s-late"></i>':''}<span>${esc(BUILD[r.b].name)}</span><span class="r">${r.date===0?'Danas '+r.time:fd(r.date)}</span><span class="sm">${esc(r.by)} · ${esc(repSummary(r))}${r.edits&&r.edits.length?' · <span class="ed">editovano</span>':''}</span></button>`}).join('')}</div>`:'<p class="empty">Još nema izvještaja. Nastaju automatski kad nadzorni organ pošalje obilazak.</p>';
+}
+function vRep(A){
+ const r=REP[A.rep],b=BUILD[r.b];
+ return `<article class="doc"><p class="meta">Izvještaj o obilasku · ${r.date===0?'danas':fd(r.date)} ${r.time} · ${esc(r.by)}${r.edits&&r.edits.length?` · <span class="ed">izmijenjeno ${fd(r.edits[r.edits.length-1].d)} u ${r.edits[r.edits.length-1].t}</span>`:''}</p><h2>${esc(b.name)}</h2>${docHTML(r)}
+ <div style="margin-top:18px"><button class="btn ghost" data-act="copy">Kopiraj tekst izvještaja</button></div></article>`;
+}
+function vIzmj(A){
+ const list=CH.filter(x=>x.b===A.b);
+ return `<button class="btn ghost" data-open="newchg" style="margin-bottom:16px">Novi zahtjev kupca</button><div class="list">`+(list.length?list.map(x=>{const st=cstat(x);
+  return `<button class="row nodot" data-open="chg:${x.id}"><span>${esc(x.desc)}</span><span class="r">${km(cost(x))}</span><span class="sm">${esc(x.who)} · <span class="${st==='ok'?'ok-t':st==='no'?'late-t':'wip-t'}">${st==='ok'?'Odobreno':st==='no'?'Odbijeno':'Čeka odobrenje'}</span></span></button>`}).join(''):'<p class="empty">Nema zahtjeva za ovaj objekat.</p>')+'</div>';
+}
+/* kontrolor: sesija obilaska (novi dolazak ili izmjena starog) */
+const chs=A=>A.kv&&A.kv.mode==='edit'?A.chEdit:A.chNew;
+function touch(A,bi,f,c){const C=chs(A),k=bi+'|'+f+'|'+c,s=BUILD[bi].dr[f][c];if(!C[k])C[k]={from:cp(KV(bi),f,c),pf:[...s.p],of:[...s.ok],nf:s.note,note:false,ph:[]};return C[k]}
+function missing(A,k){const v=chs(A)[k];if(!v)return[];const[b,f,c]=k.split('|'),s=BUILD[+b].dr[+f][c];return s.p.map((p,i)=>i).filter(i=>s.p[i]!==v.pf[i]&&!v.ph.some(x=>x.part===i))}
+function changed(A,k){const v=chs(A)[k];if(!v)return false;const[b,f,c]=k.split('|'),s=BUILD[+b].dr[+f][c];return s.p.some((p,i)=>p!==v.pf[i])||s.ok.some((o,i)=>o!==v.of[i])||(v.note&&s.note!==v.nf)||v.ph.length>0}
+function accHTML(A,bi,f,c){
+ const b=KV(bi),C=CAT[c],s=b.st[f][c],p=cp(b,f,c),key=f+'|'+c,o=A.kopen===key,cl=lockInfo(b,f,c),k=bi+'|'+f+'|'+c,miss=missing(A,k),[okn,okt]=ck(b,f,c),CH_=chs(A)[k];
+ return `<div class="acc" data-c="${c}" data-f="${f}" data-bi="${bi}"><button class="row" data-kc="${key}" aria-expanded="${o}"><i class="dot s-${cl?'todo':ist(b,f,c)}"></i><span style="font-weight:${o?600:400}">${C.name}${miss.length?' <span class="late-t" style="font-size:13px;font-weight:500">· slike '+miss.length+'</span>':''}${cl?`<span class="why">${cl}</span>`:''}</span><span class="r" data-cp>${cl?'–':pct(p)}</span></button>
+ ${o?`<div class="acc-b">${cl?`<p class="lock">Zaključano: ${cl}. Unos nije moguć dok se prethodna faza ne završi.</p>`:''}<p class="sec"><span>Izgrađenost</span><span>po elementima</span></p>
+ ${C.parts.map((n,i)=>{const v=Math.round(s.p[i]*100),ph=CH_?CH_.ph.filter(x=>x.part===i).length:0,need=miss.includes(i),li=lockInfo(b,f,c,i),pi=s.p[i]>=1?pinInfo(b,f,c,i):'',dis=!!(li||pi);
+  return `<div class="part ${li?'off':''}"><div class="pt"><span>${n}</span><span class="pv"><b data-pv="${i}">${li?'–':v+'%'}</b><label class="cam ${need?'need':ph?'has':''} ${li?'dis':''}">${CAMI}<span>${need?'Slika':ph?ph:'Slika'}</span><input type="file" accept="image/*" capture="environment" data-pp="${i}" ${li?'disabled':''}></label></span></div><input type="range" min="0" max="100" step="5" value="${v}" data-pi="${i}" style="--v:${v}%" aria-label="${n}" ${dis?'disabled':''}>${li&&!cl?`<p class="why">Zaključano: ${li}</p>`:pi?`<p class="why">Ne može se smanjiti: ${pi}</p>`:''}</div>`}).join('')}
+ <p class="sec"><span>Provjere</span><span>${okn} od ${okt}</span></p>
+ <ul class="chk">${C.checks.map((t,j)=>{const en=chkOK(b,f,c,j),th=THR[c][j];return `<li><label><input type="checkbox" data-j="${j}" ${s.ok[j]?'checked':''} ${en?'':'disabled'}><span>${t}${en?'':`<small class="why">${th>=1?'kad je pozicija završena':th>0?'kad radovi počnu':'kad se faza otključa'}</small>`}</span></label></li>`}).join('')}</ul>
+ <textarea data-note placeholder="Napomena" ${cl?'disabled':''}>${esc(s.note)}</textarea>
+ ${s.photos.length?`<div class="thumbs">${s.photos.map(x=>`<img src="${x.u}" alt="${esc(x.cap)}">`).join('')}</div>`:''}</div>`:''}</div>`;
+}
+function vObilazak(A){
+ const b=KV(A.b),f=A.kf,nx=A.next[A.b]??7,M=A.meta[A.b]||(A.meta[A.b]={w:'Suho',t:12,n:14});
+ return `<button class="selrow" data-open="kf"><span>Sprat</span><b>${fname(f)} <span>${pct(fp(b,f))}</span> ${CHEV}</b></button>
+ <div class="meta3"><label><span>Vrijeme</span><select data-meta="w">${['Suho','Oblačno','Kiša','Snijeg','Mraz'].map(x=>`<option ${M.w===x?'selected':''}>${x}</option>`).join('')}</select></label><label><span>Temp. °C</span><input type="number" data-meta="t" value="${M.t}" inputmode="numeric"></label><label><span>Radnika</span><input type="number" data-meta="n" value="${M.n}" min="0" inputmode="numeric"></label></div>
+ <label class="selrow"><span>Sljedeći obilazak</span><input type="date" class="dt" data-next value="${iso(nx)}" min="${iso(1)}"></label>
+ <div style="border-top:1px solid var(--line)">${CATS.map(c=>accHTML(A,A.b,f,c.id)).join('')}</div>`;
+}
+function vVisit(A){
+ const r=REP[A.kv.ri],nx=A.kv.next??r.next??7;
+ return `<p class="cap" style="margin-bottom:12px">${esc(BUILD[r.b].name)} · obilazak ${r.date===0?'danas':fd(r.date)} u ${r.time}. Izmjene se bilježe u ovom izvještaju s datumom i vremenom, ne kao novi izvještaj.</p>
+ <label class="selrow"><span>Sljedeći obilazak</span><input type="date" class="dt" data-next value="${iso(nx)}" min="${iso(1)}"></label>
+ ${r.lines.map(l=>{const e=l.edits&&l.edits.length?l.edits[l.edits.length-1]:null;return `<div class="vl"><div class="vlh"><b>${fname(l.f)} · ${CAT[l.c].name}</b><span>U obilasku: ${pct(l.from)} → ${pct(l.to)}${e?` · <span class="ed">editovano ${fd(e.d)} u ${e.t}</span>`:''}</span></div>${accHTML(A,r.b,l.f,l.c)}</div>`}).join('')}`;
+}
+function vObilasci(A){
+ const list=REP.filter(r=>r.by===KONTROLOR&&r.b===A.b),un=Object.keys(A.chNew).some(k=>changed({...A,kv:{mode:'new'}},k));
+ return `<button class="btn" data-act="newvisit" style="margin-bottom:18px">${un?'Nastavi započeti dolazak':'Zabilježi novi dolazak'}</button>
+ <p class="label" style="margin-top:0">Raniji obilasci</p>`+(list.length?`<div class="list">${list.map(r=>{const i=REP.indexOf(r),e=r.edits&&r.edits.length?r.edits[r.edits.length-1]:null;
+  return `<button class="row nodot" data-visit="${i}"><span>${r.date===0?'Danas':fd(r.date)} u ${r.time}</span><span class="r">${r.lines.length} ${pl(r.lines.length,'pozicija','pozicije','pozicija')}</span><span class="sm">${esc(repSummary(r))}${e?` · <span class="ed">editovano ${fd(e.d)} u ${e.t}</span>`:''}</span></button>`}).join('')}</div>`:'<p class="empty">Još nema obilazaka za ovaj objekat.</p>');
+}
+function render(A,keep){
+ const inv=A.role==='inv',det=A.rep!==null||(!inv&&!!A.kv),is3=inv&&A.scr==='v3d'&&!det,q=A.q;
+ q('[data-act=lead]').innerHTML=det?BACK:MENU+(inv&&A.fresh&&A.scr!=='izvj'?'<i class="ping"></i>':'');
+ q('[data-act=lead]').setAttribute('aria-label',det?'Nazad':'Meni');
+ q('.ttl h1').textContent=A.rep!==null?'Izvještaj':inv?MENUS.inv.find(m=>m[0]===A.scr)[1]:(A.kv?(A.kv.mode==='new'?'Novi dolazak':`Obilazak ${REP[A.kv.ri].date===0?'danas':fd(REP[A.kv.ri].date)} ${REP[A.kv.ri].time}`):MENUS.kon.find(m=>m[0]===A.scr)[1]);
+ const bs=q('.bsel');bs.hidden=A.rep!==null||(!inv&&A.kv&&A.kv.mode==='edit');bs.innerHTML=esc(BUILD[A.b].name)+CHEV;
+ if(inv)q('.v3d').classList.toggle('on',is3);
+ q('.dyn').classList.toggle('on',!is3);
+ if(is3)v3D(A);
+ else{const d=q('.dyn'),top=d.scrollTop;
+  d.innerHTML=inv?(det?vRep(A):A.scr==='radovi'?vRadovi(A):A.scr==='plan'?vPlan(A):A.scr==='izvj'?repList(REP):vIzmj(A)):(A.rep!==null?vRep(A):A.kv?(A.kv.mode==='new'?vObilazak(A):vVisit(A)):A.scr==='kizvj'?repList(REP.filter(r=>r.by===KONTROLOR&&r.b===A.b)):vObilasci(A));
+  d.scrollTop=keep?top:0;
+  const g=q('.gwrap');if(g){if(A.gscroll===null){const b=BUILD[A.b],ppd=A.gz?7:1.7;A.gscroll=Math.max(0,(0-(Math.min(0,b.start)-20))*ppd-60)}g.scrollLeft=A.gscroll;g.addEventListener('scroll',()=>{A.gscroll=g.scrollLeft},{passive:true})}}
+ if(!inv){q('.foot').classList.toggle('on',!!A.kv&&A.rep===null);updSend(A)}
+ q('.drawer').innerHTML=`<div class="brand">${esc(inv?INVESTITOR:KONTROLOR)}</div><div class="who">${inv?'Investitor':'Nadzorni organ'}</div>
+ <nav>${MENUS[A.role].map(([id,n])=>`<button class="nav ${A.scr===id&&!A.kv?'on':''}" data-scr="${id}">${n}${id==='izvj'&&A.fresh?'<i class="dot s-late"></i>':''}</button>`).join('')}</nav>`;
+}
+/* ===== LISTOVI ===== */
+const opt=(l,r,on,data,dot)=>`<button class="opt ${on?'on':''}" ${data}><span class="l">${dot?`<i class="dot s-${dot}"></i>`:''}<span>${l}</span></span><span class="r">${r}${on?CHECK:''}</span></button>`;
+function openSheet(A,key,refresh){
+ let t='',h='';const inv=A.role==='inv',q=A.q;
+ if(key==='b'){t='Objekti';h=BUILD.map((b,i)=>opt(`${esc(b.name)}<small>${esc(b.loc)}</small>`,pct(bp(bv(A,i))),i===A.b,`data-pick="b:${i}"`)).join('')}
+ else if(key==='f'){const b=BUILD[A.b];t='Prikaz';h=opt('Cijela zgrada',pct(bp(b)),A.floor===null,'data-pick="if:all"');for(let f=b.floors-1;f>=0;f--)h+=opt(fname(f),pct(fp(b,f)),A.floor===f,`data-pick="if:${f}"`,fst(b,f))}
+ else if(key==='kf'){const b=bv(A);t='Sprat';for(let f=b.floors-1;f>=0;f--)h+=opt(fname(f),pct(fp(b,f)),A.kf===f,`data-pick="kf:${f}"`,fst(b,f))}
+ else if(key.startsWith('cat:')){const c=key.slice(4),b=BUILD[A.b],tk=task(b,c);t=CAT[c].name;
+  h=`<dl class="facts"><div><dt>Plan</dt><dd>${fd(tk.s)} – ${fd(tk.e)}</dd></div><div><dt>Plan do danas</dt><dd>${pct(tk.exp)}</dd></div><div><dt>Urađeno</dt><dd>${pct(tk.act)}</dd></div><div><dt>Odstupanje</dt><dd class="${tk.late?'late-t':'ok-t'}">${tk.late?'Kasni '+dani(tk.late):'U planu'}</dd></div></dl><p class="label">Po spratovima</p>`;
+  for(let f=b.floors-1;f>=0;f--)h+=opt(fname(f),pct(cp(b,f,c)),false,`data-fitem="${f}|${c}"`,ist(b,f,c))}
+ else if(key.startsWith('item:')){const[,c,ff]=key.split(':'),f=ff===undefined?A.floor:+ff,b=BUILD[A.b],s=b.st[f][c],st=ist(b,f,c),[k,n]=ck(b,f,c),[ps,pe]=fplan(b,c,f),lt=flate(b,c,f),C=CAT[c];
+  t=`${C.name} · ${fname(f)}`;
+  h=`<div class="sbig"><b>${pct(cp(b,f,c))}</b><span class="${st}-t" style="${st==='todo'?'color:var(--mute)':''}">${STL[st]}</span></div><div class="track"><i class="s-${st}" style="width:${cp(b,f,c)*100}%"></i></div>
+  <dl class="facts"><div><dt>Plan</dt><dd>${fd(ps)} – ${fd(pe)}</dd></div><div><dt>Odstupanje</dt><dd class="${lt?'late-t':''}">${lt?'Kasni '+dani(lt):'U planu'}</dd></div><div><dt>Provjere</dt><dd>${k} od ${n}</dd></div><div><dt>Zadnja kontrola</dt><dd>${s.last===null?'–':(s.last===0?'Danas':fd(s.last))+(s.by?' · '+esc(s.by):'')}</dd></div></dl>
+  <p class="label">Izgrađenost po elementima</p>${C.parts.map((nm,i)=>{const v=s.p[i],ss=v>=1?'ok':v>0?'wip':'todo';return `<div class="pl2"><span>${nm}</span><b>${pct(v)}</b><span class="track"><i class="s-${ss}" style="width:${v*100}%"></i></span></div>`}).join('')}
+  ${s.note?`<p class="label">Napomena</p><p class="quote">${esc(s.note)}</p>`:''}
+  ${s.photos.length?`<p class="label">Fotografije</p>${figs(s.photos)}`:''}
+  <p class="label">Kontrolne provjere</p><ul class="cl">${C.checks.map((x,j)=>`<li class="${s.ok[j]?'':'n'}"><i class="dot ${s.ok[j]?'s-ok':'s-todo'}"></i>${x}</li>`).join('')}</ul>`}
+ else if(key.startsWith('chg:')){const x=CH.find(c=>c.id===+key.slice(4)),it=PRICE.find(p=>p.id===x.item),st=cstat(x);t='Izmjena';
+  h=`<p style="font-weight:600;font-size:17px;margin-top:14px">${esc(x.desc)}</p><dl class="facts"><div><dt>Kupac</dt><dd>${esc(x.who)}</dd></div><div><dt>Stavka</dt><dd>${it.name}, ${x.qty} ${it.unit}</dd></div><div><dt>Doplata</dt><dd>${km(cost(x))}</dd></div><div><dt>Uticaj na rok</dt><dd>+${dani(cdays(x))}</dd></div></dl>
+  <p class="label">Odobrenja</p>${ROLES.map(r=>{const v=x.ap[r];return `<div class="ap"><span>${r}</span>${v===null&&st==='wait'?`<span class="acts"><button data-ap="${x.id}|${r}|0">Odbij</button><button class="y" data-ap="${x.id}|${r}|1">Odobri</button></span>`:`<span class="${v===true?'ok-t':v===false?'late-t':'mute'}">${v===true?'Odobrio':v===false?'Odbio':'–'}</span>`}</div>`}).join('')}`}
+ else if(key==='newchg'){t='Novi zahtjev';
+  h=`<form class="form" data-form="chg"><label>Kupac / stan<input name="cw" required placeholder="Stan 3.2 – M. Begić"></label><label>Opis<input name="cd" required placeholder="Šta kupac želi promijeniti"></label>
+  <label>Stavka<select name="ci">${PRICE.map(p=>`<option value="${p.id}">${p.name} (${p.price} KM / ${p.unit})</option>`).join('')}</select></label><label>Količina<input name="cq" type="number" min="1" value="10" inputmode="numeric"></label>
+  <p class="calc"></p><button class="btn">Pošalji na odobrenje</button></form>`}
+ const sb=q('.sh-b'),top=sb.scrollTop;
+ q('.sh-h h2').textContent=t;sb.innerHTML=h;sb.scrollTop=refresh?top:0;A.sheet=key==='newchg'?null:key;
+ if(!refresh){q('.sheet').classList.add('on');q('.scrim').classList.add('on');q('.drawer').classList.remove('on')}
+ if(key==='newchg')calc(A);
+}
+function closeAll(A){A.sheet=null;['.sheet','.drawer','.scrim'].forEach(s=>A.q(s).classList.remove('on'))}
+function calc(A){const f=A.q('[data-form=chg]');if(!f)return;const it=PRICE.find(p=>p.id===f.ci.value),n=Math.max(1,+f.cq.value||1);f.querySelector('.calc').textContent=`${km(it.price*n)} · rok +${dani(Math.ceil(it.days*n))}`}
+
+/* ===== 3D MAKETA ===== */
+const T3={ok:false,labels:[],pick:[]};
+const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function init3D(){
+ const el=INV.q('.viewer');T3.el=el;
+ if(!window.THREE||!THREE.OrbitControls){el.classList.add('noGL');return}
+ try{
+  const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0xffffff,1);el.prepend(r.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,800),ctr=new THREE.OrbitControls(cam,r.domElement);
+  ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*.46;ctr.minDistance=14;ctr.maxDistance=140;ctr.enablePan=false;
+  scene.add(new THREE.HemisphereLight(0xffffff,0xd8d8d8,.82));
+  const k=new THREE.DirectionalLight(0xffffff,.62);k.position.set(22,38,14);scene.add(k);
+  const f2=new THREE.DirectionalLight(0xffffff,.22);f2.position.set(-18,12,-22);scene.add(f2);
+  const gp=new THREE.Mesh(new THREE.PlaneGeometry(140,140),new THREE.MeshBasicMaterial({color:0xfafafa}));gp.rotation.x=-Math.PI/2;gp.position.y=-.02;scene.add(gp);
+  const grid=new THREE.GridHelper(140,70,0xececec,0xf1f1f1);grid.position.y=-.01;scene.add(grid);
+  const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');g.fillStyle='#ebe6dc';g.fillRect(0,0,64,64);g.strokeStyle='#c9bfae';g.lineWidth=2;g.strokeRect(0,0,64,64);
+  const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=4;
+  const box=new THREE.BoxGeometry(1,1,1);
+  Object.assign(T3,{ok:true,r,scene,cam,ctr,tex,box,ebox:new THREE.EdgesGeometry(box),ray:new THREE.Raycaster(),v:new THREE.Vector3(),anim:null,bi:-1,M:{n:mats(false,tex),d:mats(true,tex)}});
+  const ro=new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(el);
+  let down=null;
+  r.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+  r.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)pick(e);down=null});
+  requestAnimationFrame(loop);
+ }catch(err){el.classList.add('noGL');T3.ok=false}
+}
+function mats(dim,tex){
+ const o=dim?{transparent:true,opacity:.28,depthWrite:false}:{};
+ return{con:new THREE.MeshStandardMaterial({color:0xcdcdcd,roughness:1,...o}),wall:new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95,...o}),
+  scr:new THREE.MeshStandardMaterial({color:0xf2f2f2,roughness:1,...o}),tile:new THREE.MeshStandardMaterial({map:tex,roughness:.6,...o}),
+  glass:new THREE.MeshStandardMaterial({color:0x9fb6cc,roughness:.15,metalness:.1,transparent:true,opacity:dim?.25:.85}),
+  ele:new THREE.MeshBasicMaterial({color:0xf0b000,...o}),gri:new THREE.MeshBasicMaterial({color:0xd9432f,...o}),mal:new THREE.MeshStandardMaterial({color:0xf1ebe1,roughness:1,...o}),fas:new THREE.MeshStandardMaterial({color:0xe6eaee,roughness:.95,...o}),vod:new THREE.MeshBasicMaterial({color:0x2a78e4,...o}),riser:new THREE.MeshStandardMaterial({color:0x7a7a7a,...o}),
+  edge:new THREE.LineBasicMaterial({color:0xb4b4b4,transparent:dim,opacity:dim?.35:1}),wedge:new THREE.LineBasicMaterial({color:0x9a9a9a,transparent:dim,opacity:dim?.35:1}),
+  ghost:new THREE.LineBasicMaterial({color:0xe2e2e2}),frame:new THREE.LineBasicMaterial({color:0x4d5966,transparent:dim,opacity:dim?.35:1}),
+  pick:new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})}
+}
+function camAll(){const b=BUILD[INV.b],h=b.floors*H,k=26+b.floors*3.9;return[new THREE.Vector3(k*.92,h*.45+k*.52,k),new THREE.Vector3(0,h*.42,0)]}
+function camFloor(f){return[new THREE.Vector3(13,f*H+25,20),new THREE.Vector3(.5,f*H+.4,0)]}
+function fly([p,t]){if(!T3.ok)return;if(fast){T3.cam.position.copy(p);T3.ctr.target.copy(t);return}T3.anim={t0:performance.now(),p0:T3.cam.position.clone(),q0:T3.ctr.target.clone(),p,t}}
+function blk(mat,x0,x1,y0,y1,z0,z1,cat,edge){
+ const m=new THREE.Mesh(T3.box,mat);m.scale.set(Math.max(x1-x0,.001),Math.max(y1-y0,.001),Math.max(z1-z0,.001));m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
+ if(cat)m.userData.cat=cat;if(edge)m.add(new THREE.LineSegments(T3.ebox,edge));return m}
+function seg(arr,frac,mat,cat,g,y){
+ let len=0;const L=[];for(let i=1;i<arr.length;i++){const d=Math.hypot(arr[i][0]-arr[i-1][0],arr[i][1]-arr[i-1][1]);L.push(d);len+=d}
+ let left=len*frac;const w=.14;
+ for(let i=1;i<arr.length&&left>0;i++){const a=arr[i-1],b=arr[i],d=L[i-1],u=Math.min(1,left/d),ex=a[0]+(b[0]-a[0])*u,ez=a[1]+(b[1]-a[1])*u;
+  g.add(blk(mat,Math.min(a[0],ex)-w/2,Math.max(a[0],ex)+w/2,y,y+.03,Math.min(a[1],ez)-w/2,Math.max(a[1],ez)+w/2,cat));left-=d}}
+function wallBoxes(wl,h,cb){wl.s.forEach(([x1,z1,x2,z2])=>{const th=wl.th,vx=x1===x2,X0=vx?x1-th/2:Math.min(x1,x2)-th/2,X1=vx?x1+th/2:Math.max(x1,x2)+th/2,Z0=vx?Math.min(z1,z2)-th/2:z1-th/2,Z1=vx?Math.max(z1,z2)+th/2:z1+th/2;cb(X0,X1,Z0,Z1)})}
+function buildFloor(b,f,dim){
+ const M=dim?T3.M.d:T3.M.n,g=new THREE.Group(),S=b.st[f];g.position.y=f*H;
+ const ghost=new THREE.LineSegments(T3.ebox,M.ghost);ghost.scale.set(W,H,D);ghost.position.y=H/2;g.add(ghost);
+ const slabP=f===0?1:b.st[f-1].kon.p[1];
+ if(slabP>0)g.add(blk(M.con,-W/2-.15,-W/2-.15+(W+.3)*slabP,0,SL,-D/2-.15,D/2+.15,'kon',M.edge));
+ const nc=Math.round(S.kon.p[0]*COLS.length);COLS.slice(0,nc).forEach(([x,z])=>g.add(blk(M.con,x-.18,x+.18,SL,H,z-.18,z+.18,'kon',M.edge)));
+ if(f===b.floors-1&&S.kon.p[1]>0)g.add(blk(M.con,-W/2-.15,-W/2-.15+(W+.3)*S.kon.p[1],H,H+SL,-D/2-.15,D/2+.15,'kon',M.edge));
+ RORD.forEach((id,i)=>{const fr=S.pod.p[i];if(fr<=0)return;const[x0,x1,z0,z1]=ROOMS[id];g.add(blk(M.scr,x0+.06,x0+.06+(x1-x0-.12)*fr,SL,SL+.06,z0+.06,z1-.06,'pod',M.edge))});
+ RORD.forEach((id,i)=>{const fr=S.plo.p[i];if(fr<=0)return;const[x0,x1,z0,z1]=ROOMS[id],w=(x1-x0-.2)*fr,d=z1-z0-.2;
+  const geo=new THREE.BoxGeometry(w,.03,d),uv=geo.attributes.uv;for(let j=0;j<uv.count;j++)uv.setXY(j,uv.getX(j)*w/.6,uv.getY(j)*d/.6);
+  const m=new THREE.Mesh(geo,M.tile);m.position.set(x0+.1+w/2,SL+.075,(z0+z1)/2);m.userData.cat='plo';m.userData.own=true;g.add(m)});
+ const pe=S.ele.p,pv=S.vod.p,pg=S.gri.p;
+ if(pg.some(x=>x>0))g.add(blk(M.riser,1.2,1.6,SL,SL+.5,-.2,.2,'gri'));
+ GRI.forEach((p,i)=>{if(pg[i]>0)seg(p,pg[i],M.gri,'gri',g,SL+.1);if(pg[i]>=1){const q=p[p.length-1];g.add(blk(M.gri,q[0]-.16,q[0]+.16,SL+.1,SL+.22,q[1]-.16,q[1]+.16,'gri'))}});
+ RORD.forEach((id,i)=>{const fr=S.mal.p[i];if(fr<=0)return;const[x0,x1,z0,z1]=ROOMS[id],n=.15,t=.04,y1=SL+WH*fr;[[x0+n,x1-n,z0+n,z0+n+t],[x0+n,x1-n,z1-n-t,z1-n],[x0+n,x0+n+t,z0+n,z1-n],[x1-n-t,x1-n,z0+n,z1-n]].forEach(([a,b2,c2,d])=>g.add(blk(M.mal,a,b2,SL,y1,c2,d,'mal')))});
+ [[-8,-5,8,-5],[8,-5,8,5],[8,5,-8,5],[-8,5,-8,-5]].forEach(([x1,z1,x2,z2],i)=>{const fr=S.fas.p[i];if(fr<=0)return;const vx=x1===x2,o=.125,t=.14;
+  const X0=vx?x1+Math.sign(x1)*o-(x1<0?t:0):Math.min(x1,x2)-o-t,X1=vx?x1+Math.sign(x1)*o+(x1>0?t:0):Math.max(x1,x2)+o+t,Z0=vx?Math.min(z1,z2)-o-t:z1+Math.sign(z1)*o-(z1<0?t:0),Z1=vx?Math.max(z1,z2)+o+t:z1+Math.sign(z1)*o+(z1>0?t:0);
+  g.add(blk(M.fas,X0,X1,SL,SL+WH*fr,Z0,Z1,'fas',M.wedge))});
+ if(pe.some(x=>x>0))g.add(blk(M.riser,-.85,-.35,SL,SL+.5,-.65,-.15,'ele'));
+ if(pv.some(x=>x>0))g.add(blk(M.riser,.35,.85,SL,SL+.5,.15,.65,'vod'));
+ ELE.forEach((p,i)=>{if(pe[i]>0)seg(p,pe[i],M.ele,'ele',g,SL+.1);if(pe[i]>=1){const q=p[p.length-1];g.add(blk(M.ele,q[0]-.16,q[0]+.16,SL+.1,SL+.22,q[1]-.16,q[1]+.16,'ele'))}});
+ VOD.forEach((p,i)=>{if(pv[i]>0)seg(p,pv[i],M.vod,'vod',g,SL+.1);if(pv[i]>=1){const q=p[p.length-1];g.add(blk(M.vod,q[0]-.16,q[0]+.16,SL+.1,SL+.22,q[1]-.16,q[1]+.16,'vod'))}});
+ WALLS.forEach((wl,i)=>{const p=S.zid.p[i],wh=WH*p;wallBoxes(wl,wh,(X0,X1,Z0,Z1)=>{
+  if(wh>.01)g.add(blk(M.wall,X0,X1,SL,SL+wh,Z0,Z1,'zid',M.wedge));
+  if(p<1&&!dim){const o=new THREE.LineSegments(T3.ebox,M.ghost);o.scale.set(X1-X0,WH,Z1-Z0);o.position.set((X0+X1)/2,SL+WH/2,(Z0+Z1)/2);g.add(o)}})});
+ WIN.forEach((w,i)=>{const p=S.sto.p[i];if(p<=0)return;const sx=w.r?.05:1.6,sz=w.r?1.6:.05,px=w.r?w.x+Math.sign(w.x)*.3:w.x,pz=w.r?w.z:w.z+Math.sign(w.z)*.3;
+  if(p>=1)g.add(blk(M.glass,px-sx/2,px+sx/2,SL+.9,SL+2.35,pz-sz/2,pz+sz/2,'sto',M.frame));
+  else{const o=new THREE.LineSegments(T3.ebox,M.frame);o.scale.set(sx,1.45*p,sz);o.position.set(px,SL+.9+.725*p,pz);g.add(o);g.add(blk(M.pick,px-sx/2,px+sx/2,SL+.9,SL+.9+1.45*p,pz-sz/2,pz+sz/2,'sto'))}});
+ const pk=new THREE.Mesh(T3.box,M.pick);pk.scale.set(W,H,D);pk.position.y=H/2;pk.userData.f=f;g.add(pk);
+ return{g,pick:pk};
+}
+function update3D(){
+ if(!T3.ok){renderFlat();return}
+ const b=BUILD[INV.b],F=INV.floor;
+ if(T3.root){T3.scene.remove(T3.root);T3.root.traverse(o=>{if(o.userData.own)o.geometry.dispose()})}
+ const root=new THREE.Group();T3.root=root;T3.pick=[];let cur=null;
+ for(let f=0;f<b.floors;f++){if(F!==null&&f>F)continue;const dim=F!==null&&f<F,{g,pick}=buildFloor(b,f,dim);root.add(g);if(F===null||f<F)T3.pick.push(pick);else{pick.visible=false;cur=g}}
+ if(cur)cur.traverse(o=>{if(o.isMesh&&o.userData.cat)T3.pick.push(o)});
+ T3.scene.add(root);
+ if(T3.bi!==INV.b){T3.bi=INV.b;const[p,t]=F===null?camAll():camFloor(F);T3.cam.position.copy(p);T3.ctr.target.copy(t);T3.anim=null}
+ setLabels();
+}
+function anchor(b,f,c){
+ const S=b.st[f][c].p,pick=()=>{let i=S.findIndex(x=>x>0&&x<1);if(i<0){for(let j=S.length-1;j>=0;j--)if(S[j]>0){i=j;break}}return i<0?0:i},i=pick();
+ if(c==='kon')return[8,2.4,-5];
+ if(c==='zid'){const s=WALLS[i].s[Math.floor(WALLS[i].s.length/2)],y=SL+Math.max(.15,S[i])*WH;return[(s[0]+s[2])/2,y,(s[1]+s[3])/2]}
+ if(c==='pod'||c==='plo'){const[x0,x1,z0,z1]=ROOMS[RORD[i]];return[x0+(x1-x0)*(c==='pod'?.3:.6),SL+.08,(z0+z1)/2+(c==='pod'?-.4:.4)]}
+ if(c==='ele'||c==='vod'||c==='gri'){const P=(c==='ele'?ELE:c==='vod'?VOD:GRI)[i],k=c==='gri'?2:1,a=P[k-1],q=P[k];return[(a[0]+q[0])/2,SL+.12,(a[1]+q[1])/2]}
+ if(c==='mal'){const[x0,x1,z0,z1]=ROOMS[RORD[i]];return[(x0+x1)/2,SL+Math.max(.15,S[i])*WH*.8,z0+.2]}
+ if(c==='fas'){const P=[[0,-5.3],[8.3,0],[0,5.3],[-8.3,0]][i];return[P[0]+(i%2?0:-3),SL+Math.max(.15,S[i])*WH*.9,P[1]+(i%2?-2:0)]}
+ if(c==='sto'){const w=WIN[i];return[w.r?w.x+Math.sign(w.x)*.32:w.x,1.7,w.r?w.z:w.z+Math.sign(w.z)*.32]}
+}
+function setLabels(){
+ const b=BUILD[INV.b],box=INV.q('.labels');box.querySelectorAll('.lab').forEach(x=>x.remove());T3.labels=[];
+ if(INV.floor===null){INV.q('.leads').innerHTML='';return}
+ const f=INV.floor;
+ CATS.forEach(c=>{const el=document.createElement('button');el.className='lab';el.dataset.open='item:'+c.id;
+  el.innerHTML=`<i class="dot s-${ist(b,f,c.id)}"></i>${c.short} <b>${pct(cp(b,f,c.id))}</b>`;box.appendChild(el);T3.labels.push({c:c.id,el})});
+ INV.q('.leads').innerHTML=T3.labels.map(()=>'<g><line/><circle r="3"/></g>').join('');
+}
+function placeLabels(){
+ const w=T3.el.clientWidth,h=T3.el.clientHeight;if(!w||INV.floor===null||!T3.labels.length)return;
+ const b=BUILD[INV.b],f=INV.floor,gs=INV.q('.leads').children,cx=w/2+30;
+ const pts=T3.labels.map(it=>{const a=anchor(b,f,it.c);T3.v.set(a[0],f*H+a[1],a[2]).project(T3.cam);return{it,x:(T3.v.x+1)/2*w,y:(1-T3.v.y)/2*h,z:T3.v.z}});
+ const L=pts.filter(p=>p.x<cx).sort((a,c)=>a.y-c.y),R=pts.filter(p=>p.x>=cx).sort((a,c)=>a.y-c.y);
+ const lay=(arr,side)=>{let last=-1e9;arr.forEach(p=>{const lw=p.it.el.offsetWidth;let ly=Math.max(p.y-34,last+32);ly=clamp(ly,16,h-16);last=ly;
+  const lx=side<0?Math.max(80,p.x-28-lw):Math.min(w-8-lw,p.x+28);p.lx=lx;p.ly=ly;p.ex=side<0?lx+lw:lx})};
+ lay(L,-1);lay(R,1);
+ pts.forEach((p,i)=>{p.it.el.style.transform=`translate(${p.lx}px,${p.ly}px) translateY(-50%)`;p.it.el.style.visibility=p.z>1?'hidden':'visible';
+  const g=gs[i];if(!g)return;const[l,c]=g.children;l.setAttribute('x1',p.x);l.setAttribute('y1',p.y);l.setAttribute('x2',p.ex);l.setAttribute('y2',p.ly);c.setAttribute('cx',p.x);c.setAttribute('cy',p.y)});
+}
+function loop(now){
+ requestAnimationFrame(loop);if(!T3.el.clientWidth)return;
+ if(T3.anim){const A=T3.anim,k=Math.min(1,(now-A.t0)/750),e=k<.5?2*k*k:1-(-2*k+2)**2/2;T3.cam.position.lerpVectors(A.p0,A.p,e);T3.ctr.target.lerpVectors(A.q0,A.t,e);if(k>=1)T3.anim=null}
+ T3.ctr.update();T3.r.render(T3.scene,T3.cam);placeLabels();
+}
+function pick(e){
+ const rc=T3.r.domElement.getBoundingClientRect(),pt=new THREE.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1);
+ T3.ray.setFromCamera(pt,T3.cam);const hit=T3.ray.intersectObjects(T3.pick,false)[0];if(!hit)return;
+ const u=hit.object.userData;if(u.f!==undefined)setFloor(u.f);else if(u.cat)openSheet(INV,'item:'+u.cat);
+}
+function renderFlat(){const b=BUILD[INV.b];let h='';for(let f=b.floors-1;f>=0;f--){const p=fp(b,f);h+=`<div style="${INV.floor===f?'border-color:var(--ink)':''}"><i style="width:${p*100}%"></i><span>${fname(f)} · ${pct(p)}</span></div>`}INV.q('.flat').innerHTML=h}
+function setFloor(f){INV.floor=f;render(INV,true);if(T3.ok&&INV.scr==='v3d')fly(f===null?camAll():camFloor(f))}
+
+/* ===== KONTROLOR: slanje ===== */
+function updSend(A){
+ if(!A.kv)return;const C=chs(A),keys=Object.keys(C).filter(k=>changed(A,k)),miss=keys.reduce((a,k)=>a+missing(A,k).length,0),btn=A.q('[data-act=send]'),ed=A.kv.mode==='edit',nd=ed&&A.kv.next!==undefined&&A.kv.next!==REP[A.kv.ri].next,n=keys.length+(nd?1:0);
+ btn.disabled=!n||miss>0;
+ btn.textContent=!n?(ed?'Nema izmjena':'Pošalji izvještaj'):miss?`Dodaj ${miss} ${pl(miss,'sliku','slike','slika')} prije ${ed?'čuvanja':'slanja'}`:ed?`Sačuvaj izmjene u izvještaju · ${n}`:`Pošalji izvještaj · ${keys.length} ${pl(keys.length,'pozicija','pozicije','pozicija')}`;
+}
+function discardEdit(A){Object.keys(A.chEdit).forEach(k=>{const[bi,f,c]=k.split('|');BUILD[+bi].dr[+f][c]=cloneCell(BUILD[+bi].st[+f][c])});A.chEdit={}}
+function send(A){
+ if(A.kv.mode==='edit')return saveEdit(A);
+ const C=A.chNew,by={};
+ Object.keys(C).filter(k=>changed(A,k)).forEach(k=>{const v=C[k],[bi,f,c]=k.split('|'),b=BUILD[+bi],s=b.dr[+f][c];b.st[+f][c]=cloneCell(s);const to=cp(b,+f,c);
+  const r=by[bi]||(by[bi]={b:+bi,date:0,time:hhmm(),by:KONTROLOR,lines:[],gph:[],isNew:true,next:A.next[+bi]??7,edits:[],meta:{...(A.meta[+bi]||{w:'Suho',t:12,n:14})}});b.next=r.next;
+  r.lines.push({f:+f,c,from:v.from,to,p:[...s.p],ok:[...s.ok],note:s.note.trim(),photos:v.ph.map(x=>({u:x.u,cap:x.cap})),edits:[]})});
+ const list=Object.values(by);if(!list.length)return;
+ REP.forEach(r=>r.isNew=false);REP.unshift(...list);A.chNew={};A.kv=null;INV.fresh+=list.length;
+ toast(A,'Izvještaj je napisan i poslan investitoru');toast(INV,`Novi izvještaj: ${KONTROLOR}`);render(A);syncOthers(A);
+}
+function saveEdit(A){
+ const r=REP[A.kv.ri],C=A.chEdit,t=hhmm(),keys=Object.keys(C).filter(k=>changed(A,k));
+ keys.forEach(k=>{const v=C[k],[bi,f,c]=k.split('|'),b=BUILD[+bi],s=b.dr[+f][c];b.st[+f][c]=cloneCell(s);
+  const l=r.lines.find(x=>x.f===+f&&x.c===c);if(!l)return;l.to=cp(b,+f,c);l.p=[...s.p];l.ok=[...s.ok];l.note=s.note.trim();
+  l.photos.push(...v.ph.map(x=>({u:x.u,cap:x.cap+' · dodano naknadno'})));l.edits.push({d:0,t})});
+ if(A.kv.next!==undefined&&A.kv.next!==r.next){r.next=A.kv.next;BUILD[r.b].next=r.next}
+ r.edits.push({d:0,t});r.isNew=true;A.chEdit={};A.kv=null;INV.fresh++;
+ toast(A,`Izmjene sačuvane u izvještaju (${t})`);toast(INV,`Izvještaj ažuriran: ${KONTROLOR}`);render(A);syncOthers(A);
+}
+/* ===== DOGAĐAJI ===== */
+function toast(A,m){const t=A.q('.toast');t.textContent=m;t.classList.add('on');clearTimeout(A.tt);A.tt=setTimeout(()=>t.classList.remove('on'),2800)}
+const inv=A=>A.role==='inv';
+function showLB(A){const L=A.lb,x=L.list[L.i],q=A.q;q('.lb img').src=x.u;q('.lbc').textContent=x.cap||'';q('.lbn').textContent=(L.i+1)+' / '+L.list.length;q('.lbb.l').hidden=q('.lbb.r').hidden=L.list.length<2;q('.lb').hidden=false}
+function onClick(A,e){
+ const im=e.target.closest('.figs img,.thumbs img');if(im){const all=[...im.closest('.figs,.thumbs').querySelectorAll('img')];A.lb={list:all.map(x=>({u:x.src,cap:x.alt})),i:all.indexOf(im)};showLB(A);return}
+ const t=e.target.closest('button,[data-act=scrim]');if(!t)return;const act=t.dataset.act;
+ if(act==='lbx'){A.q('.lb').hidden=true;A.lb=null;return}
+ if(act==='lbp'||act==='lbnx'){const L=A.lb;L.i=(L.i+(act==='lbp'?-1:1)+L.list.length)%L.list.length;showLB(A);return}
+ if(act==='scrim'||act==='close'){closeAll(A);return}
+ if(act==='lead'){if(A.rep!==null&&!inv(A)){A.rep=null;render(A)}else if(A.kv){if(A.kv.mode==='edit')discardEdit(A);A.kv=null;render(A)}else if(A.rep!==null){A.rep=null;render(A)}else{A.q('.drawer').classList.add('on');A.q('.scrim').classList.add('on')}return}
+ if(act==='send'){send(A);return}
+ if(act==='newvisit'){A.kv={mode:'new'};A.kopen=A.kf+'|'+CATS.find(c=>!lockInfo(KV(A.b),A.kf,c.id)&&cp(KV(A.b),A.kf,c.id)<1)?.id;render(A);return}
+ if(t.dataset.visit!==undefined){const ri=+t.dataset.visit,r=REP[ri];A.kv={mode:'edit',ri};A.chEdit={};A.kopen=r.lines[0]?r.lines[0].f+'|'+r.lines[0].c:'';render(A);return}
+ if(act==='copy'){const txt=docText(REP[A.rep]);try{navigator.clipboard.writeText(txt).then(()=>toast(A,'Tekst izvještaja kopiran'),()=>toast(A,'Kopiranje nije dozvoljeno ovdje'))}catch(err){toast(A,'Kopiranje nije dozvoljeno ovdje')}return}
+ if(t.dataset.scr){const was=A.scr;A.scr=t.dataset.scr;A.rep=null;if(A.scr==='izvj')A.fresh=0;closeAll(A);render(A);if(A===INV&&A.scr==='v3d'&&was!=='v3d'&&T3.ok){const[p,q]=A.floor===null?camAll():camFloor(A.floor);T3.cam.position.copy(p);T3.ctr.target.copy(q);T3.anim=null}return}
+ if(t.dataset.open){openSheet(A,t.dataset.open);return}
+ if(t.dataset.pick){const[k,v]=t.dataset.pick.split(':');closeAll(A);
+  if(k==='b'){A.b=+v;A.floor=null;A.kf=0;A.kopen='0|kon';A.gscroll=null;render(A)}
+  else if(k==='if')setFloor(v==='all'?null:+v);
+  else if(k==='kf'){A.kf=+v;A.kopen=A.kf+'|'+(CATS.find(c=>!lockInfo(KV(A.b),A.kf,c.id)&&cp(KV(A.b),A.kf,c.id)<1)||CATS[0]).id;render(A)}
+  return}
+ if(t.dataset.fitem){const[f,c]=t.dataset.fitem.split('|');if(A.scr!=='plan')A.floor=+f;render(A,true);openSheet(A,`item:${c}:${f}`);return}
+ if(t.dataset.g){const g=t.dataset.g;A.gopen.has(g)?A.gopen.delete(g):A.gopen.add(g);render(A,true);return}
+ if(t.dataset.gz!==undefined){A.gz=t.dataset.gz==='1';A.gscroll=null;render(A,true);return}
+ if(t.dataset.rep!==undefined){A.rep=+t.dataset.rep;if(A===INV)REP[A.rep].isNew=false;render(A);return}
+ if(t.dataset.kc){A.kopen=A.kopen===t.dataset.kc?'':t.dataset.kc;render(A,true);return}
+ if(t.dataset.ap){const[id,r,v]=t.dataset.ap.split('|'),x=CH.find(c=>c.id===+id);x.ap[r]=v==='1';const st=cstat(x);
+  toast(A,st==='ok'?`Izmjena odobrena, rok pomjeren +${dani(cdays(x))}`:st==='no'?'Izmjena odbijena, kupac je obaviješten':`${r} odobrio`);openSheet(A,'chg:'+x.id,true);render(A,true);syncOthers(A);return}
+}
+const ctx=t=>{const el=t.closest('[data-c]');return el?{el,c:el.dataset.c,f:+el.dataset.f,bi:+el.dataset.bi}:null};
+function onInput(A,e){
+ const t=e.target,x=ctx(t);
+ if(t.matches('[data-pi]')&&x){if(t.disabled)return;const b=KV(x.bi),s=b.st[x.f][x.c],i=+t.dataset.pi,v=+t.value;touch(A,x.bi,x.f,x.c);s.p[i]=v/100;s.last=0;s.by=KONTROLOR;
+  t.style.setProperty('--v',v+'%');x.el.querySelector(`[data-pv="${i}"]`).textContent=v+'%';x.el.querySelector('[data-cp]').textContent=pct(cp(b,x.f,x.c));updSend(A);return}
+ if(t.matches('[data-note]')&&x){touch(A,x.bi,x.f,x.c).note=true;BUILD[x.bi].dr[x.f][x.c].note=t.value;updSend(A);return}
+ if(t.closest('[data-form=chg]'))calc(A);
+}
+function onChange(A,e){
+ const t=e.target,x=ctx(t);
+ if(t.matches('[data-pi]')&&x){const n=fixChecks(KV(x.bi),x.f,x.c);if(n)toast(A,`${n} ${pl(n,'provjera poništena','provjere poništene','provjera poništeno')} jer ne odgovara fazi radova`);render(A,true);return}
+ if(t.matches('[data-meta]')){const M=A.meta[A.b];M[t.dataset.meta]=t.dataset.meta==='w'?t.value:(+t.value||0);return}
+ if(t.matches('[data-next]')){if(t.value){const o=Math.max(1,Math.round((new Date(t.value+'T00:00')-NOW)/DAY));if(A.kv&&A.kv.mode==='edit')A.kv.next=o;else A.next[A.b]=o}render(A,true);return}
+ if(t.matches('[data-j]')&&x){const s=BUILD[x.bi].dr[x.f][x.c];if(!chkOK(KV(x.bi),x.f,x.c,+t.dataset.j)){t.checked=false;return}touch(A,x.bi,x.f,x.c);s.ok[+t.dataset.j]=t.checked;s.last=0;s.by=KONTROLOR;render(A,true);return}
+ if(t.matches('[data-pp]')&&x){const i=+t.dataset.pp,s=BUILD[x.bi].dr[x.f][x.c],ch=touch(A,x.bi,x.f,x.c),C=CAT[x.c];
+  [...t.files].forEach(f=>{const ph={u:URL.createObjectURL(f),cap:`${fname(x.f)} · ${C.parts[i]} · ${pct(s.p[i])}`,part:i};s.photos.push(ph);ch.ph.push(ph)});s.last=0;s.by=KONTROLOR;render(A,true);return}
+ if(t.closest('[data-form=chg]'))calc(A);
+}
+function onSubmit(A,e){const f=e.target;if(f.dataset.form!=='chg')return;e.preventDefault();
+ CH.unshift({id:++cid,b:A.b,who:f.cw.value.trim(),desc:f.cd.value.trim(),item:f.ci.value,qty:Math.max(1,+f.cq.value||1),date:0,ap:{Investitor:null,'Izvođač':null,Nadzor:null}});
+ closeAll(A);render(A);toast(A,'Zahtjev poslan investitoru, izvođaču i nadzoru')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')APPS.forEach(a=>{closeAll(a);a.q('.lb').hidden=true;a.lb=null});APPS.forEach(a=>{if(a.lb&&!a.q('.lb').hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){a.lb.i=(a.lb.i+(e.key==='ArrowLeft'?-1:1)+a.lb.list.length)%a.lb.list.length;showLB(a)}})});
+
+function fit(){
+ const CW=417,G=96,CH2=852+12+44+24;
+ let s=Math.min(1,(innerHeight-40)/CH2,(innerWidth-32)/(2*CW+G)),stack=false;
+ if(s<.6&&innerWidth<innerHeight){stack=true;s=Math.min(1,(innerWidth-16)/CW)}
+ document.body.classList.toggle('stack',stack);
+ const sc=$('#scaler'),o=$('#outer');sc.style.transform=`scale(${s})`;
+ o.style.width=((stack?CW:2*CW+G)*s)+'px';o.style.height=((stack?2*CH2+40:CH2)*s)+'px';
+}
+addEventListener('resize',fit);fit();
+init3D();
+APPS.forEach(a=>render(a));
+}
+</script>
+</body>
+</html>
