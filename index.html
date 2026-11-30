@@ -112,6 +112,41 @@ body.stack #scaler{flex-direction:column;gap:40px;width:417px}
 .sw.ele{border:0;height:3px;background:var(--el)}.sw.vod{border:0;height:3px;background:var(--wa)}
 .sw.sto{background:#a9bfd4;border-color:#5d6b78}
 .sw.gri{border:0;height:3px;background:#d9432f}.sw.mal{background:#f1ebe1}.sw.fas{background:#e6eaee;border-color:#9aa3ab}
+.sw.zem{background:#b59f80;border-color:#8c7659}.sw.tem{background:#cfcfcf;border-color:#2a2a2a;border-width:2px}
+.sw.par{background-color:#c9a27a;background-image:linear-gradient(#a37b55 1px,transparent 1px);background-size:100% 4px;border-color:#a37b55}
+.cover{border-top:2px solid var(--ink);padding:18px 0 4px;display:grid;gap:2px}
+.cv1{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.cv2{color:var(--mute);font-size:13px;margin-bottom:14px}
+.cover h2{font-size:24px}.cv3{color:var(--mute);margin-bottom:4px}
+.cvd{margin:8px 0 0}
+.kvt{width:100%;border-collapse:collapse;font-size:13px}
+.kvt th,.kvt td{text-align:left;vertical-align:top;padding:7px 8px;border:1px solid var(--line)}
+.kvt th{font-weight:400;color:var(--mute);width:44%;background:var(--soft)}
+.kvt td{font-weight:500}
+.sign{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:4px;font-size:14px;line-height:1.5}
+.sigline{margin-top:34px;border-top:1px solid var(--ink);padding-top:4px;width:62%;font-size:12px;color:var(--mute)}
+.hint2{font-size:13px;color:var(--mute);background:var(--soft);padding:10px 12px;border-left:2px solid var(--ink);line-height:1.45}
+textarea.tk{width:100%;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;font:inherit;font-size:15px;line-height:1.55;resize:vertical;background:#fff;color:var(--ink)}
+textarea.tk:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.planv{border:1px solid var(--line);background:#fff;padding:6px;margin:10px 0 6px}
+.plan{width:100%;height:auto;display:block}
+.plan .rn{font:600 11px Inter,sans-serif;fill:#111}.plan .ra{font:400 10px Inter,sans-serif;fill:#6b6b6b}
+.plan .pt{font:500 8px Inter,sans-serif;fill:#666}.plan .dm{stroke:#9a9a9a;stroke-width:1}
+.plan .tb1{font:600 10px Inter,sans-serif;fill:#111}.plan .tb2{font:400 9px Inter,sans-serif;fill:#555}
+.pdfv{width:100%;height:560px;border:1px solid var(--line)}
+.up{display:grid;place-items:center;position:relative;margin-bottom:14px;cursor:pointer}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.up:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.tagdemo{font-size:12px;color:var(--wip);font-weight:500}
+.figs.one{grid-template-columns:1fr}.figs.one img{aspect-ratio:auto}
+.gdb{margin-top:22px;padding-top:4px;border-top:2px solid var(--ink)}
+.gdb textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;font:inherit;font-size:15px;resize:vertical;margin-bottom:8px}
+.ph{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px;color:var(--mute)}
+.photo{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:var(--r);min-height:38px;padding:0 12px;font-size:14px;color:var(--ink);cursor:pointer;position:relative}
+.photo input{position:absolute;opacity:0;width:1px;height:1px}
+.photo:focus-within{outline:2px solid var(--ink)}
+.row .r .ed,.row .sm .ed{font-size:12px}
 /* gantogram */
 .gwrap{overflow-x:auto;margin:0 -20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .gin{position:relative}
@@ -292,6 +327,7 @@ const W=16,D=10,H=3,SL=.2,WH=2.6;
 const ROOMS={R1:[-8,0,-5,-1],R2:[0,8,-5,-1],R3:[-8,0,1,5],R4:[0,8,1,5],C:[-8,8,-1,1]};
 const ROOMN={R1:'Stan 1',R2:'Stan 2',R3:'Stan 3',R4:'Stan 4',C:'Hodnik'};
 const RORD=['R1','R2','R3','R4','C'];
+const KZ=[[-3.2,0,-5,-1],[0,3.2,-5,-1],[-3.2,0,1,5],[0,3.2,1,5],[-8,8,-1,1]],PZ=[[-8,-3.2,-5,-1],[3.2,8,-5,-1],[-8,-3.2,1,5],[3.2,8,1,5]];
 const WALLS=[
  {n:'Fasada sjever',th:.25,s:[[-8,-5,8,-5]]},{n:'Fasada istok',th:.25,s:[[8,-5,8,5]]},
  {n:'Fasada jug',th:.25,s:[[8,5,-8,5]]},{n:'Fasada zapad',th:.25,s:[[-8,5,-8,-5]]},
@@ -311,10 +347,16 @@ const INVESTITOR='Adnan Hadžić';
 const apt=['stan 1','stan 2','stan 3','stan 4'];
 const FAC=['Sjeverna fasada','Istočna fasada','Južna fasada','Zapadna fasada'];
 /* Redoslijed po etaži: AB konstrukcija → zidanje → grube instalacije (struja, voda, grijanje) → vanjska stolarija → unutrašnji malter → estrih → keramika; fasada (ETICS) po strani kad su zid i prozori te strane gotovi. */
+const KER=['Stan 1: kupatilo i kuhinja','Stan 2: kupatilo i kuhinja','Stan 3: kupatilo i kuhinja','Stan 4: kupatilo i kuhinja','Hodnik i stepenište'];
+const PAR=['Stan 1: sobe','Stan 2: sobe','Stan 3: sobe','Stan 4: sobe'];
 const CATS=[
- {id:'kon',g:'AB konstrukcija',name:'AB konstrukcija',short:'Konstrukcija',w:.25,parts:['Stubovi i AB zidovi','Ploča iznad etaže'],
+ {id:'zem',g:'Zemljani radovi',name:'Pripremni i zemljani radovi',short:'Iskop',w:.04,ground:1,parts:['Iskolčenje i skidanje humusa','Iskop građevinske jame','Osiguranje jame i odvodnjavanje','Posteljica: nasipanje i zbijanje'],
+  checks:['Elaborat iskolčenja, upis u građevinski dnevnik','Kota dna iskopa po projektu','Prijem temeljnog tla (geomehaničar)','Osiguranje susjednih objekata i instalacija','Odvodnjavanje građevinske jame','Modul stišljivosti posteljice (kružna ploča)','Dokaz o odvozu materijala na deponiju']},
+ {id:'tem',g:'Temelji',name:'Temelji i hidroizolacija',short:'Temelji',w:.07,ground:1,parts:['Podložni beton','Temeljna ploča','Hidroizolacija temelja','Drenaža i zatrpavanje'],
+  checks:['Prijem iskopa prije betoniranja','Temeljni uzemljivač postavljen','Armatura temelja po statičkom projektu','Betoniranje i uzorci betona','Hidroizolacija: preklopi i zaštitni sloj','Drenažna cijev s padom i revizijama','Zatrpavanje u slojevima uz zbijanje']},
+ {id:'kon',g:'AB konstrukcija',name:'AB konstrukcija',short:'Konstrukcija',w:.23,parts:['Stubovi i AB zidovi','Ploča iznad etaže'],
   checks:['Geodetska kontrola osa i visina','Oplata: mjere, ukrućenje, premaz','Prijem armature po statičkom projektu (upis u dnevnik)','Zaštitni sloj betona (distanceri)','Prodori i ankeri za instalacije ostavljeni','Betoniranje i vibriranje bez prekida','Uzorci betona uzeti (kocke 15 cm)','Njegovanje betona (vlaženje, zaštita)','Skidanje podupirača po odobrenju nadzora','Rezultati tlačne čvrstoće (28 dana)','Ravnost ploče provjerena']},
- {id:'zid',g:'Zidanje',name:'Zidanje',short:'Zidovi',w:.12,parts:WALLS.map(w=>w.n),
+ {id:'zid',g:'Zidanje',name:'Zidanje',short:'Zidovi',w:.11,parts:WALLS.map(w=>w.n),
   checks:['Materijal s izjavom o svojstvima','Prvi red na hidroizolacionoj traci','Zidovi po tlocrtu i mjerama','Vertikalnost i ravnost','Sidrenje za AB elemente','Horizontalni i vertikalni serklaži','Nadvoji iznad otvora','Zidarske mjere otvora za stolariju','Fuge popunjene']},
  {id:'ele',g:'Elektro',name:'Elektro instalacije (grube)',short:'Struja',w:.07,parts:apt.map(a=>'Razvod, '+a),
   checks:['Trase po projektu','Šlicevi i kutije','Instalacione cijevi položene','Kablovi provučeni, presjeci po projektu','Uzemljenje i izjednačenje potencijala','Razvodni ormar montiran','Mjerenje otpora izolacije (min. 1 MΩ, 500 V)','Fotografisano prije zatvaranja']},
@@ -322,24 +364,30 @@ const CATS=[
   checks:['Trase po projektu','Razvod hladne i tople vode','Izolacija cijevi','Kanalizacija s propisanim padom','Revizioni otvori','Tlačna proba vodovoda (zapisnik)','Proba vodonepropusnosti kanalizacije','Fotografisano prije zatvaranja']},
  {id:'gri',g:'Grijanje',name:'Grijanje (cijevni razvod)',short:'Grijanje',w:.05,parts:apt.map(a=>'Razvod, '+a),
   checks:['Trase po projektu','Razdjelnik / priključak stana','Izolacija cijevi','Tlačna proba sistema grijanja (zapisnik)','Fotografisano prije zatvaranja']},
- {id:'sto',g:'Stolarija',name:'Vanjska stolarija',short:'Prozori',w:.1,parts:WIN.map(w=>w.n),
+ {id:'sto',g:'Stolarija',name:'Vanjska stolarija',short:'Prozori',w:.09,parts:WIN.map(w=>w.n),
   checks:['Zidarske mjere otvora provjerene','Ugradnja u ravni po detalju','Ankerisanje','Unutrašnja parna brana (traka)','Srednji sloj: PUR pjena','Vanjska paropropusna traka','Funkcija otvaranja i okov','Zaštitna folija ostavljena do malterisanja']},
- {id:'mal',g:'Malter',name:'Unutrašnji malter',short:'Malter',w:.1,parts:RORD.map(r=>ROOMN[r]),
+ {id:'mal',g:'Malter',name:'Unutrašnji malter',short:'Malter',w:.09,parts:RORD.map(r=>ROOMN[r]),
   checks:['Instalacije zatvorene i fotografisane','Podloga očišćena i ovlažena','Ugaone lajsne i mrežica','Špalete oko prozora','Ravnost (letva 2 m)','Vertikalnost uglova']},
  {id:'pod',g:'Estrih',name:'Pod (estrih)',short:'Estrih',w:.07,parts:RORD.map(r=>ROOMN[r]),
   checks:['Podloga očišćena','Toplotna i zvučna izolacija (plivajući pod)','PE folija','Dilataciona traka po obodu','Debljina estriha po projektu','Ravnost estriha (letva 2 m)','Vlažnost estriha ≤ 2,0 CM-% (cementni)']},
- {id:'plo',g:'Keramika',name:'Keramika',short:'Pločice',w:.08,parts:RORD.map(r=>ROOMN[r]),
+ {id:'plo',g:'Keramika',name:'Keramika',short:'Pločice',w:.07,parts:KER,
   checks:['Pločice odobrene (klasa, nijansa)','Hidroizolacija mokrih čvorova (premaz i trake)','Ljepilo po specifikaciji','Raspored po planu polaganja','Bez oštećenja','Ravnost (letva 2 m)','Padovi prema slivnicima','Fugirano','Silikon u uglovima i spojevima']},
+ {id:'par',g:'Parket',name:'Parket',short:'Parket',w:.06,parts:PAR,
+  checks:['Vlažnost estriha (CM ≤ 2,0 %; s podnim grijanjem ≤ 1,8 %)','Klima prostorija: temperatura i vlažnost zraka','Parket odobren (vrsta, klasa, vlažnost drveta)','Ljepilo i podloga po sistemu proizvođača','Dilatacija uz zidove','Ravnost i spojevi bez razmaka','Brušenje i lakiranje / uljenje','Lajsne postavljene']},
  {id:'fas',g:'Fasada',name:'Fasada (ETICS)',short:'Fasada',w:.09,parts:FAC,
   checks:['Podloga čista, ravna i suha','Sokl profil postavljen','Ploče lijepljene po sistemu','Tiplovanje po shemi','Armirni sloj s mrežicom','Ugaone lajsne i okapnice','Spoj sa stolarijom (APU lajsna)','Završni sloj']}
 ];
 const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
-const NEXT={kon:'zid',zid:'ele',ele:'mal',vod:'mal',gri:'mal',sto:'mal',mal:'pod',pod:'plo',plo:null,fas:null};
+const NEXT={zem:'tem',tem:'kon',par:null,kon:'zid',zid:'ele',ele:'mal',vod:'mal',gri:'mal',sto:'mal',mal:'pod',pod:'plo',plo:'par',fas:null};
 const BUILD=[
- {name:'Stambena zgrada Hrasno',loc:'Sarajevo, P+5',floors:6,start:0,end:480,plan:{kon:[0,210],zid:[50,280],ele:[100,320],vod:[100,320],gri:[110,330],sto:[130,350],mal:[160,380],pod:[200,410],plo:[240,440],fas:[220,450]}},
- {name:'Poslovni objekat Stup',loc:'Sarajevo, P+3',floors:4,start:14,end:380,plan:{kon:[14,150],zid:[50,200],ele:[90,240],vod:[90,240],gri:[95,250],sto:[110,260],mal:[140,290],pod:[170,320],plo:[200,350],fas:[190,360]}},
- {name:'Rezidencija Ilidža',loc:'Ilidža, P+4',floors:5,start:30,end:430,plan:{kon:[30,200],zid:[70,250],ele:[120,290],vod:[120,290],gri:[125,300],sto:[140,310],mal:[170,340],pod:[210,370],plo:[240,400],fas:[230,410]}}
+ {name:'Stambena zgrada Hrasno',loc:'Sarajevo, P+5',floors:6,start:0,end:520,plan:{zem:[0,25],tem:[20,60],kon:[55,260],zid:[100,330],ele:[150,370],vod:[150,370],gri:[160,380],sto:[180,400],mal:[210,430],pod:[250,460],plo:[290,490],par:[320,505],fas:[270,500]},
+  info:{adresa:'Ul. Hrasno brdo bb, 71000 Sarajevo',kc:'k.č. 1234/5, k.o. Hrasno',dozvola:'UP/I-23-1402/25 od 12.3.2026.',spratnost:'P+5, stambena zgrada s 48 stanova',brp:'4.820 m²',vrijednost:'7.850.000 KM',investitor:'Hadžić Gradnja d.o.o. · Adnan Hadžić',projektant:'Studio Forma d.o.o., Sarajevo',izvodjac:'Gradis BH d.o.o., Sarajevo',odgIzv:'Haris Mujić, dipl. ing. građ.'}},
+ {name:'Poslovni objekat Stup',loc:'Sarajevo, P+3',floors:4,start:14,end:420,plan:{zem:[14,34],tem:[30,60],kon:[58,190],zid:[90,240],ele:[130,280],vod:[130,280],gri:[135,290],sto:[150,300],mal:[180,330],pod:[210,360],plo:[240,390],par:[260,405],fas:[230,400]},
+  info:{adresa:'Ul. Stupska bb, 71210 Ilidža',kc:'k.č. 812/3, k.o. Stup',dozvola:'UP/I-23-0977/25 od 4.2.2026.',spratnost:'P+3, poslovni objekat',brp:'2.400 m²',vrijednost:'3.950.000 KM',investitor:'Hadžić Gradnja d.o.o. · Adnan Hadžić',projektant:'Arhitekt plus d.o.o., Sarajevo',izvodjac:'Euro-Asfalt Gradnja d.o.o.',odgIzv:'Lejla Mehić, dipl. ing. građ.'}},
+ {name:'Rezidencija Ilidža',loc:'Ilidža, P+4',floors:5,start:30,end:470,plan:{zem:[30,52],tem:[48,85],kon:[80,250],zid:[120,300],ele:[170,340],vod:[170,340],gri:[175,350],sto:[190,360],mal:[220,390],pod:[260,420],plo:[290,450],par:[310,460],fas:[280,455]},
+  info:{adresa:'Ul. Butmirska cesta bb, 71210 Ilidža',kc:'k.č. 455/1, k.o. Ilidža',dozvola:'UP/I-23-1715/25 od 2.4.2026.',spratnost:'P+4, stambena zgrada s 30 stanova',brp:'3.150 m²',vrijednost:'5.200.000 KM',investitor:'Hadžić Gradnja d.o.o. · Adnan Hadžić',projektant:'Studio Forma d.o.o., Sarajevo',izvodjac:'Gradis BH d.o.o., Sarajevo',odgIzv:'Haris Mujić, dipl. ing. građ.'}}
 ];
+const NADZOR={ime:KONTROLOR,zvanje:'dipl. ing. građ.',licenca:'05-23-1187/19',firma:'Nadzor Projekt d.o.o., Sarajevo'};
 BUILD.forEach(b=>{b.st=[];for(let f=0;f<b.floors;f++){const row={};CATS.forEach(c=>{row[c.id]={p:c.parts.map(()=>0),ok:c.checks.map(()=>false),last:null,by:'',note:'',photos:[]}});b.st.push(row)}});
 const cloneCell=x=>({p:[...x.p],ok:[...x.ok],last:x.last,by:x.by,note:x.note,photos:[...x.photos]});
 BUILD.forEach(b=>{b.dr=b.st.map(row=>Object.fromEntries(Object.entries(row).map(([k,v])=>[k,cloneCell(v)])))});
@@ -360,11 +408,13 @@ const fshort=i=>i===0?'P':String(i);
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const cp=(b,f,c)=>avg(b.st[f][c].p);
 const ck=(b,f,c)=>{const o=b.st[f][c].ok;return[o.filter(Boolean).length,o.length]};
-const fp=(b,f)=>CATS.reduce((a,c)=>a+c.w*cp(b,f,c.id),0);
+const ap=(c,f)=>!CAT[c].ground||f===0;
+const CF=f=>CATS.filter(c=>ap(c.id,f));
+const fp=(b,f)=>{const L=CF(f),tw=L.reduce((a,c)=>a+c.w,0);return L.reduce((a,c)=>a+c.w*cp(b,f,c.id),0)/tw};
 const bp=b=>{let s=0;for(let f=0;f<b.floors;f++)s+=fp(b,f);return s/b.floors};
-const catP=(b,c)=>{let s=0;for(let f=0;f<b.floors;f++)s+=cp(b,f,c);return s/b.floors};
+const catP=(b,c)=>{if(CAT[c].ground)return cp(b,0,c);let s=0;for(let f=0;f<b.floors;f++)s+=cp(b,f,c);return s/b.floors};
 function task(b,c){const[s,e]=b.plan[c];const exp=clamp(-s/(e-s)),act=catP(b,c),gap=exp-act;return{s,e,exp,act,late:gap>.04?Math.round(gap*(e-s)):0}}
-function fplan(b,c,f){const[s,e]=b.plan[c],n=b.floors,dur=n>1?(e-s)*.4:e-s,st=n>1?s+f*((e-s)-dur)/(n-1):s;return[Math.round(st),Math.round(st+dur)]}
+function fplan(b,c,f){if(CAT[c].ground)return b.plan[c];const[s,e]=b.plan[c],n=b.floors,dur=n>1?(e-s)*.4:e-s,st=n>1?s+f*((e-s)-dur)/(n-1):s;return[Math.round(st),Math.round(st+dur)]}
 function flate(b,c,f){const[s,e]=fplan(b,c,f),gap=clamp(-s/(e-s))-cp(b,f,c);return gap>.04?Math.round(gap*(e-s)):0}
 const bLate=b=>Math.max(0,...CATS.map(c=>task(b,c.id).late));
 const cost=x=>PRICE.find(p=>p.id===x.item).price*x.qty;
@@ -373,14 +423,18 @@ const cstat=x=>{const v=ROLES.map(r=>x.ap[r]);return v.includes(false)?'no':v.ev
 const apDays=bi=>CH.filter(x=>x.b===bi&&cstat(x)==='ok').reduce((a,x)=>a+cdays(x),0);
 const projEnd=bi=>BUILD[bi].end+bLate(BUILD[bi])+apDays(bi);
 function ist(b,f,c){const p=cp(b,f,c);if(p>=1)return'ok';if(flate(b,c,f))return'late';return p>0?'wip':'todo'}
-function fst(b,f){const s=CATS.map(c=>ist(b,f,c.id));return s.includes('late')?'late':s.every(x=>x==='ok')?'ok':s.some(x=>x!=='todo')?'wip':'todo'}
+function fst(b,f){const s=CF(f).map(c=>ist(b,f,c.id));return s.includes('late')?'late':s.every(x=>x==='ok')?'ok':s.some(x=>x!=='todo')?'wip':'todo'}
 function cst(b,c){const t=task(b,c);return t.late?'late':t.act>=.999?'ok':t.act>0?'wip':'todo'}
 const STL={ok:'Završeno',wip:'U toku',late:'Kasni',todo:'Nije počelo'};
-const THR={kon:[0,0,0,0,0,.01,.01,.01,1,1,1],zid:[0,0,.01,.01,.01,.01,1,1,1],ele:[0,.01,.01,.01,.01,1,1,1],vod:[0,.01,.01,.01,1,1,1,1],gri:[0,.01,.01,1,1],sto:[0,.01,.01,.01,.01,.01,1,1],mal:[0,0,.01,.01,1,1],pod:[0,0,0,0,.01,1,1],plo:[0,0,0,0,.01,1,1,1,1],fas:[0,0,.01,.01,.01,.01,.01,1]};
+const THR={zem:[0,.01,.01,.01,.01,1,.01],tem:[0,.01,.01,.01,.01,.01,1],par:[0,0,0,.01,.01,1,1,1],kon:[0,0,0,0,0,.01,.01,.01,1,1,1],zid:[0,0,.01,.01,.01,.01,1,1,1],ele:[0,.01,.01,.01,.01,1,1,1],vod:[0,.01,.01,.01,1,1,1,1],gri:[0,.01,.01,1,1],sto:[0,.01,.01,.01,.01,.01,1,1],mal:[0,0,.01,.01,1,1],pod:[0,0,0,0,.01,1,1],plo:[0,0,0,0,.01,1,1,1,1],fas:[0,0,.01,.01,.01,.01,.01,1]};
 const WINF=[0,0,0,0,2,2,2,2,1,3];
 const ckIdx=(c,txt)=>CAT[c].checks.findIndex(t=>t.startsWith(txt));
 function lockInfo(b,f,c,i){
  const S=b.st[f],full=x=>avg(S[x].p)>=1;
+ if(c==='zem'){if(i>0&&S.zem.p[0]<1)return'čeka iskolčenje';if(i===3&&S.zem.p[1]<1)return'čeka iskop';return''}
+ if(c==='tem'){if(S.zem.p.slice(0,3).some(x=>x<1))return`čeka zemljane radove (${pct(cp(b,0,'zem'))})`;if(i>0&&S.tem.p[i-1]<1)return`čeka: ${lc(CAT.tem.parts[i-1])}`;return''}
+ if(c==='par'){if(!full('pod'))return`čeka estrih (${pct(cp(b,f,'pod'))})`;if(!full('plo'))return`čeka keramiku (${pct(cp(b,f,'plo'))})`;if(i!==undefined&&!S.par.ok[0])return'čeka mjerenje vlažnosti estriha za parket';return''}
+ if(c==='kon'&&f===0&&b.st[0].tem.p.slice(0,3).some(x=>x<1))return'čeka temelje i hidroizolaciju';
  if(c==='kon'){if(f>0&&b.st[f-1].kon.p[1]<1)return`čeka ploču ispod (${lc(fname(f-1))})`;if(i===1&&S.kon.p[0]<1)return'čeka stubove i AB zidove';return''}
  if(c==='zid')return full('kon')?'':`čeka AB konstrukciju (${pct(cp(b,f,'kon'))})`;
  if(c==='ele'||c==='vod'||c==='gri')return full('zid')?'':`čeka zidanje (${pct(cp(b,f,'zid'))})`;
@@ -393,58 +447,96 @@ function lockInfo(b,f,c,i){
  return''}
 function pinInfo(b,f,c,i){
  const S=b.st[f],started=x=>S[x].p.some(v=>v>0);
+ if(c==='zem'&&i<3&&started('tem'))return'temelji su započeti';
+ if(c==='tem'&&i<3&&S.kon.p.some(v=>v>0))return'AB konstrukcija je započeta';
+ if(c==='plo'&&started('par'))return'parket je započet';
  if(c==='kon'){if(i===0&&S.kon.p[1]>0)return'ploča je već započeta';if(i===1&&f<b.floors-1&&CATS.some(k=>b.st[f+1][k.id].p.some(v=>v>0)))return'etaža iznad je započeta';if(started('zid'))return'zidanje je započeto'}
  if(c==='zid'){if(started('ele')||started('vod')||started('gri'))return'instalacije su započete';if(i<4&&S.sto.p.some((v,j)=>v>0&&WINF[j]===i))return'prozori na ovom zidu su započeti';if(i<4&&S.fas.p[i]>0)return'fasada je započeta'}
  if((c==='ele'||c==='vod'||c==='gri')&&started('mal'))return'malter je započet';
  if(c==='sto'){if(started('mal'))return'malter je započet';if(S.fas.p[WINF[i]]>0)return'fasada na ovoj strani je započeta'}
  if(c==='mal'&&started('pod'))return'estrih je započet';
- if(c==='pod'&&started('plo'))return'keramika je započeta';
+ if(c==='pod'&&(started('plo')||started('par')))return'podne obloge su započete';
  return''}
 function chkOK(b,f,c,j){const t=THR[c][j],p=cp(b,f,c);return!lockInfo(b,f,c)&&(t===0||(t<1?p>0:p>=1))}
 function fixChecks(b,f,c){const s=b.st[f][c];let n=0;s.ok.forEach((o,j)=>{if(o&&!chkOK(b,f,c,j)){s.ok[j]=false;n++}});return n}
 const iso=o=>{const t=dOff(o);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 
-/* ===== IZVJEŠTAJ (automatski tekst) ===== */
-function reportDoc(r){
- const b=BUILD[r.b],L=r.lines,fl=[...new Set(L.map(l=>l.f))].sort((a,c)=>a-c),late=bLate(b),pe=projEnd(r.b),out=[];
- const nph=L.reduce((a,l)=>a+l.photos.length,0)+r.gph.length;
- const mt=r.meta,head=`Dana ${fd(r.date)} u ${r.time} nadzorni organ ${r.by} obavio je obilazak objekta ${b.name} (${b.loc}).`+(mt?` Vremenski uslovi: ${lc(mt.w)}, ${mt.t} °C; na gradilištu ${mt.n} ${pl(mt.n,'radnik','radnika','radnika')}.`:'');
- const what=L.length?` Evidentirao je stanje na ${L.length} ${pl(L.length,'poziciji','pozicije','pozicija')} na ${fl.length===1?'etaži':'etažama'}: ${fl.map(f=>lc(fname(f))).join(', ')}.`:'';
+/* ===== IZVJEŠTAJ (automatski tekst, predložak) ===== */
+const emptyGD=()=>({txt:'',sig:false,ph:[],knj:false,kph:[]});
+function genDoc(r){
+ const B=r.preview?KV(r.b):BUILD[r.b],L=r.lines,fl=[...new Set(L.map(l=>l.f))].sort((a,c)=>a-c),late=bLate(B),pe=B.end+late+apDays(r.b),out=[];
+ const nph=L.reduce((a,l)=>a+l.photos.length,0)+(r.gd?r.gd.ph.length+r.gd.kph.length:0);
+ const mt=r.meta,head=`Dana ${fd(r.date)} u ${r.time} nadzorni organ ${r.by} obavio je obilazak gradilišta objekta ${B.name} (${B.loc}).`+(mt?` Vremenski uslovi: ${lc(mt.w)}, ${mt.t} °C; na gradilištu ${mt.n} ${pl(mt.n,'radnik','radnika','radnika')}.`:'');
+ const what=L.length?` Evidentirao je stanje na ${L.length} ${pl(L.length,'poziciji','pozicije','pozicija')} na ${fl.length===1?'etaži':'etažama'}: ${fl.map(f=>lc(fname(f))).join(', ')}.`:' Na ovom obilasku nisu evidentirane promjene u gotovosti pozicija.';
  const gain=L.filter(l=>l.to>l.from).length;
- out.push({h:'Sažetak',p:[head+what+(gain?` Napredak u izgradnji zabilježen je na ${gain} od ${L.length} ${pl(L.length,'pozicije','pozicije','pozicija')}.`:''),
-  (r.edits&&r.edits.length?`Izvještaj je naknadno ažuriran ${fd(r.edits[r.edits.length-1].d)} u ${r.edits[r.edits.length-1].t}; izmijenjene pozicije su označene. `:'')+`Ukupna gotovost objekta iznosi ${pct(bp(b))}. `+(late?`Prema gantogramu objekat kasni ${dani(late)}, pa je prognozirani završetak ${fd(pe)} umjesto planiranog ${fd(b.end)}.`:`Radovi teku u skladu s gantogramom i planirani završetak ${fd(b.end)} ostaje nepromijenjen.`)]});
- if(L.length)out.push({h:'Utvrđeno stanje po pozicijama',items:L.map(l=>{const c=CAT[l.c],P=c.parts;
+ out.push({key:'sazetak',h:'Sažetak',p:[head+what+(gain?` Napredak u izgradnji zabilježen je na ${gain} od ${L.length} ${pl(L.length,'pozicije','pozicije','pozicija')}.`:''),
+  `Ukupna gotovost objekta iznosi ${pct(bp(B))}. `+(late?`Prema gantogramu objekat kasni ${dani(late)}, pa je prognozirani završetak ${fd(pe)} umjesto planiranog ${fd(B.end)}.`:`Radovi teku u skladu s gantogramom i planirani završetak ${fd(B.end)} ostaje nepromijenjen.`)]});
+ if(L.length)out.push({key:'stanje',h:'Utvrđeno stanje po pozicijama',items:L.map(l=>{const c=CAT[l.c],P=c.parts;
   const fin=P.filter((_,i)=>l.p[i]>=1),wip=P.map((n,i)=>[n,l.p[i]]).filter(x=>x[1]>0&&x[1]<1),none=P.filter((_,i)=>l.p[i]===0);
   const dn=c.checks.filter((_,i)=>l.ok[i]),rest=c.checks.filter((_,i)=>!l.ok[i]),nx=NEXT[l.c];
   const a=(l.to>l.from?`Gotovost pozicije porasla je s ${pct(l.from)} na ${pct(l.to)}.`:`Gotovost pozicije iznosi ${pct(l.to)}.`)
    +(fin.length?` Završeno: ${fin.map(lc).join(', ')}.`:'')+(wip.length?` U izgradnji: ${wip.map(([n,v])=>lc(n)+' '+pct(v)).join(', ')}.`:'')+(none.length&&none.length<P.length?` Nije započeto: ${none.map(lc).join(', ')}.`:'');
   const k=`Kontrolne provjere: ${dn.length} od ${c.checks.length}.`+(dn.length?` Potvrđeno: ${dn.map(lc).join(', ')}.`:'')+(l.to>=1?(rest.length?` Prije prijema potrebno je potvrditi: ${rest.map(lc).join(', ')}.`:` Pozicija je završena i provjerena${nx?`, front se može predati za ${lc(CAT[nx].name)}`:''}.`):'');
-  const e=l.edits&&l.edits.length?l.edits[l.edits.length-1]:null;return{h:`${fname(l.f)} · ${c.name}`,ed:e?`${fd(e.d)} u ${e.t}`:'',p:[a,k],ph:l.photos}})});
- const notes=L.filter(l=>l.note).map(l=>`${fname(l.f)}, ${lc(CAT[l.c].name)}: ${l.note}`);
- if(notes.length)out.push({h:'Napomene s terena',q:notes});
+  const e=l.edits&&l.edits.length?l.edits[l.edits.length-1]:null;return{key:`poz:${l.f}|${l.c}`,h:`${c.ground?'Gradilište':fname(l.f)} · ${c.name}`,ed:e?`${fd(e.d)} u ${e.t}`:'',p:[a,k],ph:l.photos}})});
+ const notes=L.filter(l=>l.note).map(l=>`${CAT[l.c].ground?'Gradilište':fname(l.f)}, ${lc(CAT[l.c].name)}: ${l.note}`);
+ if(notes.length)out.push({key:'napomene',h:'Napomene s terena',q:notes});
+ const G=r.gd;if(G&&(G.txt.trim()||G.sig||G.knj||G.ph.length||G.kph.length)){const gp=[];
+  if(G.txt.trim())gp.push(`Upis nadzornog organa u građevinski dnevnik: „${G.txt.trim()}“`);
+  gp.push(G.sig?'Upis je potpisan u građevinskom dnevniku na gradilištu.':'Potpis upisa u građevinskom dnevniku nije potvrđen u aplikaciji.');
+  if(G.knj)gp.push('Ovjerene su stavke građevinske knjige za radove izvedene do dana obilaska.');
+  if(G.ph.length||G.kph.length)gp.push(`Priložene su fotografije listova dnevnika (${G.ph.length}) i građevinske knjige (${G.kph.length}).`);
+  out.push({key:'dnevnik',h:'Građevinski dnevnik i građevinska knjiga',p:gp,ph:[...G.ph,...G.kph]})}
  const cats=[...new Set(L.map(l=>l.c))];
- if(cats.length)out.push({h:'Uticaj na rokove',p:cats.map(c=>{const t=task(b,c),[s,e]=b.plan[c];return `${CAT[c].name}: planirano trajanje od ${fd(s)} do ${fd(e)}. Plan do danas predviđa ${pct(t.exp)}, a stvarna gotovost na cijelom objektu je ${pct(t.act)}. `+(t.late?`Odstupanje odgovara kašnjenju od oko ${dani(t.late)}.`:t.act>t.exp?'Pozicija je ispred plana.':'Pozicija je u okviru plana.')})});
+ if(cats.length)out.push({key:'rokovi',h:'Uticaj na rokove',p:cats.map(c=>{const t=task(B,c),[s,e]=B.plan[c];return `${CAT[c].name}: planirano trajanje od ${fd(s)} do ${fd(e)}. Plan do danas predviđa ${pct(t.exp)}, a stvarna gotovost je ${pct(t.act)}. `+(t.late?`Odstupanje odgovara kašnjenju od oko ${dani(t.late)}.`:t.act>t.exp?'Pozicija je ispred plana.':'Pozicija je u okviru plana.')})});
  const rec=[];
- cats.forEach(c=>{const t=task(b,c);if(t.late)rec.push(`Pojačati kapacitete na poziciji ${lc(CAT[c].name)} ili revidirati redoslijed radova kako bi se nadoknadilo ${dani(t.late)} kašnjenja.`)});
- if(mt&&mt.t<5&&L.some(l=>['kon','pod','mal','fas'].includes(l.c)&&l.to>l.from))rec.push(`Temperatura je ${mt.t} °C: za betonske, malterske, estrih i fasaderske radove obezbijediti zaštitu od niskih temperatura i njegu prema uputama proizvođača, te to upisati u građevinski dnevnik.`);
- const fin=L.filter(l=>l.to>=1);if(fin.length)rec.push(`Organizovati prijem završenih radova (${fin.map(l=>lc(fname(l.f))+', '+lc(CAT[l.c].name)).join('; ')}) i potpisati zapisnik.`);
- const open=L.filter(l=>l.to>0&&l.to<1);if(open.length)rec.push(`Nastaviti radove na pozicijama u toku (${open.map(l=>lc(fname(l.f))+', '+lc(CAT[l.c].name)).join('; ')}) i provjeriti ih na sljedećem obilasku.`);
+ cats.forEach(c=>{const t=task(B,c);if(t.late)rec.push(`Pojačati kapacitete na poziciji ${lc(CAT[c].name)} ili revidirati redoslijed radova kako bi se nadoknadilo ${dani(t.late)} kašnjenja.`)});
+ if(mt&&mt.t<5&&L.some(l=>['kon','tem','pod','mal','fas'].includes(l.c)&&l.to>l.from))rec.push(`Temperatura je ${mt.t} °C: za betonske, malterske, estrih i fasaderske radove obezbijediti zaštitu od niskih temperatura i njegu prema uputama proizvođača, te to upisati u građevinski dnevnik.`);
+ const fin=L.filter(l=>l.to>=1);if(fin.length)rec.push(`Organizovati prijem završenih radova (${fin.map(l=>(CAT[l.c].ground?'gradilište':lc(fname(l.f)))+', '+lc(CAT[l.c].name)).join('; ')}) i potpisati zapisnik.`);
+ const open=L.filter(l=>l.to>0&&l.to<1);if(open.length)rec.push(`Nastaviti radove na pozicijama u toku (${open.map(l=>(CAT[l.c].ground?'gradilište':lc(fname(l.f)))+', '+lc(CAT[l.c].name)).join('; ')}) i provjeriti ih na sljedećem obilasku.`);
  if(notes.length)rec.push('Otvorena pitanja iz napomena pratiti i zatvoriti do sljedećeg obilaska.');
  rec.push(`Sljedeći obilazak zakazan je za ${fd(r.date+(r.next??7))}`);
- out.push({h:'Preporuke',li:rec});
- out.push({h:'Prilozi',p:[nph?`Uz izvještaj je priloženo ${nph} ${pl(nph,'fotografija','fotografije','fotografija')} s terena. Svaka fotografija je vezana za element na koji se odnosi i prikazana je uz odgovarajuću poziciju.`:'Uz izvještaj nisu priložene fotografije.'],ph:r.gph});
+ out.push({key:'preporuke',h:'Preporuke',li:rec});
+ out.push({key:'prilozi',h:'Prilozi',p:[nph?`Uz izvještaj je priloženo ${nph} ${pl(nph,'fotografija','fotografije','fotografija')} s terena. Svaka fotografija je vezana za element na koji se odnosi i prikazana je uz odgovarajuću poziciju.`:'Uz izvještaj nisu priložene fotografije.'],ph:r.gph});
  return out;
 }
 const fix=x=>x.replace(/\.\./g,'.');
 const fixDoc=d=>d.map(x=>({...x,p:x.p&&x.p.map(fix),li:x.li&&x.li.map(fix),items:x.items&&x.items.map(i=>({...i,p:i.p.map(fix)}))}));
+const cloneDoc=d=>d.map(x=>({...x,p:x.p&&[...x.p],q:x.q&&[...x.q],li:x.li&&[...x.li],ph:x.ph&&[...x.ph],items:x.items&&x.items.map(i=>({...i,p:[...i.p],ph:[...(i.ph||[])]}))}));
+const splitP=t=>t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+function secText(s){return s.li?s.li.map(x=>'– '+x).join('\n'):(s.p||s.q||[]).join('\n\n')}
+function applyTxt(d,r){const T=r.txt||{},E=r.txtEd||{};
+ d.forEach(s=>{if(T[s.key]!==undefined){if(s.li)s.li=T[s.key].split('\n').map(x=>x.replace(/^[–\-•]\s*/,'').trim()).filter(Boolean);else{s.p=splitP(T[s.key]);delete s.q}}if(E[s.key])s.ted=E[s.key];
+  (s.items||[]).forEach(i=>{if(T[i.key]!==undefined)i.p=splitP(T[i.key]);if(E[i.key])i.ted=E[i.key]})});
+ if(T.zakljucak&&T.zakljucak.trim()){const z={key:'zakljucak',h:'Zaključak nadzornog organa',p:splitP(T.zakljucak),ted:E.zakljucak};const ix=d.findIndex(s=>s.key==='prilozi');d.splice(ix<0?d.length:ix,0,z)}
+ return d}
+function reportDoc(r){return applyTxt(r.frozen?cloneDoc(r.frozen):fixDoc(genDoc(r)),r)}
+const stamp=e=>e?`${fd(e.d)} u ${e.t}`:'';
 const figs=ph=>ph&&ph.length?`<div class="figs">${ph.map(x=>`<figure><img src="${x.u}" alt="${esc(x.cap)}"><figcaption>${esc(x.cap)}</figcaption></figure>`).join('')}</div>`:'';
-function docHTML(r){return fixDoc(reportDoc(r)).map(s=>`<h3>${esc(s.h)}</h3>`+(s.p||[]).map(p=>`<p>${esc(p)}</p>`).join('')+(s.items||[]).map(i=>`<h4>${esc(i.h)}${i.ed?` <span class="ed">editovano ${esc(i.ed)}</span>`:''}</h4>${i.p.map(p=>`<p>${esc(p)}</p>`).join('')}${figs(i.ph)}`).join('')+(s.q||[]).map(q=>`<p class="quote">${esc(q)}</p>`).join('')+(s.li?`<ul>${s.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+figs(s.ph)).join('')}
-function docText(r){const b=BUILD[r.b];return `IZVJEŠTAJ O OBILASKU\n${b.name}\n${fd(r.date)} ${r.time} · ${r.by}\n\n`+fixDoc(reportDoc(r)).map(s=>s.h.toUpperCase()+'\n'+[...(s.p||[]),...(s.items||[]).map(i=>i.h+(i.ed?' (editovano '+i.ed+')':'')+'\n'+i.p.join(' ')+(i.ph&&i.ph.length?`\n(fotografije: ${i.ph.map(x=>x.cap).join('; ')})`:'')),...(s.q||[]).map(q=>'"'+q+'"'),...(s.li||[]).map(x=>'– '+x)].join('\n\n')).join('\n\n')}
-const repSummary=r=>r.lines.length?r.lines.map(l=>`${fname(l.f)} · ${CAT[l.c].short} ${pct(l.to)}`).join(', '):'Bez promjena';
+function infoRows(r){const b=BUILD[r.b],I=b.info;return{obj:[['Naziv objekta',b.name],['Adresa',I.adresa],['Katastarska čestica',I.kc],['Građevinska dozvola',I.dozvola],['Spratnost i namjena',I.spratnost],['Bruto razvijena površina',I.brp],['Planirani završetak',fd(b.end)]],
+ uc:[['Investitor',I.investitor],['Projektant',I.projektant],['Izvođač',I.izvodjac],['Odgovorni izvođač radova',I.odgIzv],['Stručni nadzor',NADZOR.firma],['Nadzorni organ',`${NADZOR.ime}, ${NADZOR.zvanje}`],['Broj licence nadzornog organa',NADZOR.licenca]]}}
+const repNo=r=>`${r.no}/${dOff(r.date).getFullYear()}`;
+function coverHTML(r){const b=BUILD[r.b];return `<div class="cover"><p class="cv1">Izvještaj stručnog nadzora</p><p class="cv2">br. ${repNo(r)}</p><h2>${esc(b.name)}</h2><p class="cv3">${esc(b.info.adresa)}</p>
+ <dl class="facts cvd"><div><dt>Datum obilaska</dt><dd>${fd(r.date)} u ${r.time}</dd></div><div><dt>Sastavio</dt><dd>${esc(NADZOR.ime)}, ${NADZOR.zvanje}</dd></div><div><dt>Broj licence</dt><dd>${esc(NADZOR.licenca)}</dd></div><div><dt>Stručni nadzor</dt><dd>${esc(NADZOR.firma)}</dd></div></dl></div>`}
+const kvt=rows=>`<table class="kvt"><tbody>${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`;
+function signHTML(){return `<div class="sign"><p class="mute">Nadzorni organ</p><p><b>${esc(NADZOR.ime)}, ${NADZOR.zvanje}</b><br>Licenca br. ${esc(NADZOR.licenca)}<br>${esc(NADZOR.firma)}</p><div class="sigline">Potpis i pečat</div></div>`}
+function docHTML(r){const I=infoRows(r);
+ return coverHTML(r)+`<h3>1. Podaci o objektu</h3>${kvt(I.obj)}<h3>2. Učesnici u građenju</h3>${kvt(I.uc)}`+reportDoc(r).map((s,ix)=>`<h3>${ix+3}. ${esc(s.h)}${s.ted?` <span class="ed">tekst izmijenjen ${stamp(s.ted)}</span>`:''}</h3>`+(s.p||[]).map(p=>`<p>${esc(p)}</p>`).join('')
+  +(s.items||[]).map(i=>`<h4>${esc(i.h)}${i.ed?` <span class="ed">editovano ${esc(i.ed)}</span>`:''}${i.ted?` <span class="ed">tekst izmijenjen ${stamp(i.ted)}</span>`:''}</h4>${i.p.map(p=>`<p>${esc(p)}</p>`).join('')}${figs(i.ph)}`).join('')
+  +(s.q||[]).map(q=>`<p class="quote">${esc(q)}</p>`).join('')+(s.li?`<ul>${s.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+figs(s.ph)).join('')+signHTML()}
+function docText(r){const b=BUILD[r.b],I=infoRows(r);
+ return `IZVJEŠTAJ STRUČNOG NADZORA br. ${repNo(r)}\n${b.name}\n${b.info.adresa}\nDatum obilaska: ${fd(r.date)} u ${r.time}\nSastavio: ${NADZOR.ime}, ${NADZOR.zvanje}, licenca br. ${NADZOR.licenca}\n\n1. PODACI O OBJEKTU\n`+I.obj.map(([k,v])=>k+': '+v).join('\n')+'\n\n2. UČESNICI U GRAĐENJU\n'+I.uc.map(([k,v])=>k+': '+v).join('\n')+'\n\n'
+ +reportDoc(r).map((s,ix)=>`${ix+3}. ${s.h.toUpperCase()}\n`+[...(s.p||[]),...(s.items||[]).map(i=>i.h+(i.ed?' (editovano '+i.ed+')':'')+'\n'+i.p.join('\n')+(i.ph&&i.ph.length?`\n(fotografije: ${i.ph.map(x=>x.cap).join('; ')})`:'')),...(s.q||[]).map(q=>'"'+q+'"'),...(s.li||[]).map(x=>'– '+x)].join('\n\n')).join('\n\n')
+ +`\n\nNadzorni organ: ${NADZOR.ime}, ${NADZOR.zvanje}, licenca br. ${NADZOR.licenca}\nPotpis i pečat: ______________________`}
+function vEditor(A,r){const I=infoRows(r),d=reportDoc(r);const ta=(k,t,ph='')=>`<textarea class="tk" data-tk="${k}" rows="${Math.min(14,Math.max(3,Math.ceil(t.length/40)+t.split('\n').length))}" ${ph?`placeholder="${ph}"`:''}>${esc(t)}</textarea>`;
+ return `<article class="doc">${coverHTML(r)}<p class="hint2">${A.pv?'Tekst je napisan automatski. Pregledajte ga, ispravite ili dopišite prije slanja.':'Svaka izmjena teksta biće označena datumom i vremenom u izvještaju.'}</p>
+ <h3>1. Podaci o objektu</h3>${kvt(I.obj)}<h3>2. Učesnici u građenju</h3>${kvt(I.uc)}`
+ +d.filter(s=>s.key!=='zakljucak').map((s,ix)=>`<h3>${ix+3}. ${esc(s.h)}</h3>`+(s.items?s.items.map(i=>`<h4>${esc(i.h)}</h4>${ta(i.key,i.p.join('\n\n'))}${figs(i.ph)}`).join(''):ta(s.key,secText(s))+figs(s.ph))).join('')
+ +`<h3>Zaključak nadzornog organa</h3>${ta('zakljucak',(r.txt&&r.txt.zakljucak)||'','Vlastiti zaključak, nalozi izvođaču, napomene za investitora…')}`+signHTML()+`</article>`}
+const repSummary=r=>(r.lines.length?r.lines.map(l=>`${CAT[l.c].ground?'Gradilište':fname(l.f)} · ${CAT[l.c].short} ${pct(l.to)}`).join(', '):'Upis u dnevnik');
 
 /* ===== APLIKACIJE ===== */
 const APPS=[];
-const MENUS={inv:[['radovi','Radovi'],['v3d','3D prikaz'],['plan','Gantogram'],['izvj','Izvještaji'],['izmj','Izmjene']],kon:[['obilasci','Obilasci'],['kizvj','Izvještaji']]};
+const MENUS={inv:[['radovi','Radovi'],['v3d','3D prikaz'],['plan','Gantogram'],['izvj','Izvještaji'],['izmj','Izmjene'],['dok','Dokumentacija']],kon:[['obilasci','Obilasci'],['kizvj','Izvještaji'],['dok','Dokumentacija']]};
 function shell(role){return `<div class="device"><div class="status"><span>9:41</span><svg width="72" height="13" viewBox="0 0 72 13" aria-hidden="true"><g fill="#0b0b0b"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="4.5" y="6" width="3" height="6" rx=".7"/><rect x="9" y="3.5" width="3" height="8.5" rx=".7"/><rect x="13.5" y="1" width="3" height="11" rx=".7"/><path d="M30 3.2a10 10 0 0 1 13 0l-1.3 1.4a8 8 0 0 0-10.4 0zM32.3 5.8a6.3 6.3 0 0 1 8.4 0l-1.3 1.4a4.4 4.4 0 0 0-5.8 0zM34.6 8.4a2.8 2.8 0 0 1 3.8 0l-1.9 2z"/><rect x="47" y=".5" width="22" height="11.5" rx="3.2" fill="none" stroke="#0b0b0b" opacity=".4"/><rect x="49" y="2.5" width="17" height="7.5" rx="1.8"/><rect x="70" y="4" width="1.6" height="4.5" rx=".8" opacity=".4"/></g></svg></div><div class="island"></div>
  <div class="app"><header class="bar"><button class="icon" data-act="lead" aria-label="Meni"></button><div class="ttl"><h1></h1><button class="bsel" data-open="b"></button></div></header>
  ${role==='inv'?`<section class="scr v3d"><div class="v3top"><div><p class="cap vcap"></p><div class="big vnum"></div></div><div class="stat vstat"></div></div><div class="viewer"><div class="rail"></div><div class="labels"><svg class="leads"></svg></div><div class="flat"></div></div><div class="legend"><p class="label lgt"></p><div class="lgl"></div></div></section>`:''}
@@ -455,14 +547,62 @@ function shell(role){return `<div class="device"><div class="status"><span>9:41<
  <div class="lb" hidden><div class="lbt"><span class="lbn"></span><button class="icon" data-act="lbx" aria-label="Zatvori"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div><div class="lbi"><img alt=""><button class="lbb l" data-act="lbp" aria-label="Prethodna">‹</button><button class="lbb r" data-act="lbnx" aria-label="Sljedeća">›</button></div><p class="lbc"></p></div>
  <div class="toast" role="status"></div></div><div class="home"></div></div>`}
 function mk(role,root){
- const A={role,root,q:s=>root.querySelector(s),scr:role==='inv'?'radovi':'obilasci',b:0,floor:null,gz:false,gopen:new Set(['kon']),gscroll:null,rep:null,kf:0,kopen:'0|kon',sheet:null,fresh:0,chNew:{},chEdit:{},kv:null,next:{},meta:{},lb:null};
+ const A={role,root,q:s=>root.querySelector(s),scr:role==='inv'?'radovi':'obilasci',b:0,floor:null,gz:false,gopen:new Set(['kon']),gscroll:null,rep:null,kf:0,kopen:'0|zem',sheet:null,fresh:0,chNew:{},chEdit:{},kv:null,pv:null,te:null,dv:null,next:{},meta:{},gd:{},lb:null};
  root.addEventListener('click',e=>onClick(A,e));root.addEventListener('change',e=>onChange(A,e));root.addEventListener('input',e=>onInput(A,e));root.addEventListener('submit',e=>onSubmit(A,e));
  APPS.push(A);return A;
 }
 $('#scaler').innerHTML=`<div class="col" id="cInv"><div class="tag"><b>Investitor</b><span><i></i>Uživo</span></div>${shell('inv')}</div><div class="col" id="cKon"><div class="tag"><b>Nadzorni organ</b><span><i></i>Uživo</span></div>${shell('kon')}</div>`;
 const INV=mk('inv',$('#cInv')),KON=mk('kon',$('#cKon'));
 let pend=false;
-function syncOthers(src){if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;APPS.forEach(a=>{if(a!==src){render(a,true);if(a.sheet)openSheet(a,a.sheet,true)}})})}
+function syncOthers(src){if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;APPS.forEach(a=>{if(a!==src){if(a.pv||a.te)return;render(a,true);if(a.sheet)openSheet(a,a.sheet,true)}})})}
+
+/* ===== DOKUMENTACIJA ===== */
+function mkDocs(b){const I=b.info,d=(n,kind,t,tag,meta)=>({n,kind,t,tag,meta});
+ return[{id:'proj',n:'Glavni projekat',files:[d('A-01 Arhitektura – osnova tipske etaže','plan','arh','Crtež','M 1:100 · '+I.projektant),d('A-02 Arhitektura – presjek A-A','presjek','','Crtež','M 1:100 · '+I.projektant),d('S-01 Statika – stubovi i ploča','plan','sta','Crtež','M 1:100 · '+I.projektant),d('E-01 Elektro – razvod etaže','plan','ele','Crtež','M 1:100 · '+I.projektant),d('H-01 Vodovod i kanalizacija – razvod','plan','vod','Crtež','M 1:100 · '+I.projektant),d('M-01 Grijanje – razvod','plan','gri','Crtež','M 1:100 · '+I.projektant),d('Tehnički opis','text','opis','Dok.',I.projektant)]},
+ {id:'doz',n:'Dozvole i rješenja',files:[d('Građevinska dozvola – sažetak','text','dozvola','Dok.',I.dozvola),d('Rješenje o imenovanju nadzornog organa','text','rjesenje','Dok.',NADZOR.firma),d('Prijava početka građenja','text','prijava','Dok.','Početak '+fd(b.start))]},
+ {id:'ugo',n:'Ugovori',files:[d('Ugovor o građenju – sažetak','text','ugovor','Dok.',I.izvodjac),d('Ugovor o stručnom nadzoru – sažetak','text','ugovorNO','Dok.',NADZOR.firma)]},
+ {id:'ate',n:'Atesti, ispitivanja i zapisnici',files:[]},
+ {id:'dnevnik',n:'Građevinski dnevnik',files:[]},
+ {id:'knjiga',n:'Građevinska knjiga',files:[]}]}
+BUILD.forEach(b=>b.docs=mkDocs(b));
+const fold=A=>BUILD[A.b].docs.find(F=>F.id===A.dv.fo);
+const PLN={arh:'Arhitektura – osnova tipske etaže',sta:'Statika – stubovi i ploča',ele:'Elektro – razvod etaže',vod:'Vodovod i kanalizacija',gri:'Grijanje – razvod'};
+function planSVG(b,t){const S=22,X=x=>+((x+10)*S).toFixed(1),Y=z=>+((z+7.5)*S).toFixed(1);let g='';
+ RORD.forEach(id=>{const[x0,x1,z0,z1]=ROOMS[id];g+=`<rect x="${X(x0)}" y="${Y(z0)}" width="${(x1-x0)*S}" height="${(z1-z0)*S}" fill="${id==='C'?'#f4f4f4':'#fff'}"/>`});
+ if(t==='sta')g+=`<rect x="${X(-8)}" y="${Y(-5)}" width="${16*S}" height="${10*S}" fill="url(#hat)"/>`;
+ WALLS.forEach(wl=>wl.s.forEach(([x1,z1,x2,z2])=>{g+=`<line x1="${X(x1)}" y1="${Y(z1)}" x2="${X(x2)}" y2="${Y(z2)}" stroke="${t==='arh'?'#111':'#b5b5b5'}" stroke-width="${wl.th*S}" stroke-linecap="square"/>`}));
+ COLS.forEach(([x,z],i)=>{g+=`<rect x="${X(x-.2)}" y="${Y(z-.2)}" width="${.4*S}" height="${.4*S}" fill="${t==='sta'?'#111':'#666'}"/>`;if(t==='sta')g+=`<text x="${X(x)+7}" y="${Y(z)-7}" class="pt">S${i+1}</text>`});
+ if(t==='arh')WIN.forEach(w=>{g+=w.r?`<rect x="${X(w.x)-3}" y="${Y(w.z-.8)}" width="6" height="${1.6*S}" fill="#fff" stroke="#111"/>`:`<rect x="${X(w.x-.8)}" y="${Y(w.z)-3}" width="${1.6*S}" height="6" fill="#fff" stroke="#111"/>`});
+ const rt=(R,col)=>R.forEach(p=>{g+=`<polyline points="${p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;const e=p[p.length-1];g+=`<circle cx="${X(e[0])}" cy="${Y(e[1])}" r="5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`});
+ if(t==='ele')rt(ELE,'#e0a000');if(t==='vod')rt(VOD,'#2a78e4');if(t==='gri')rt(GRI,'#d9432f');
+ RORD.forEach(id=>{const[x0,x1,z0,z1]=ROOMS[id],a=((x1-x0)*(z1-z0)).toFixed(1).replace('.',',');g+=`<text x="${X((x0+x1)/2)}" y="${Y((z0+z1)/2)}" class="rn" text-anchor="middle">${ROOMN[id]}</text>${id!=='C'?`<text x="${X((x0+x1)/2)}" y="${Y((z0+z1)/2)+15}" class="ra" text-anchor="middle">${a} m²</text>`:''}`});
+ if(t==='sta')g+=`<text x="${X(-2)}" y="${Y(-2.4)}" class="rn" text-anchor="middle">POZ 101 · AB ploča d = 20 cm</text>`;
+ g+=`<line x1="${X(-8)}" y1="${Y(-6.4)}" x2="${X(8)}" y2="${Y(-6.4)}" class="dm"/><line x1="${X(-8)}" y1="${Y(-6.7)}" x2="${X(-8)}" y2="${Y(-6.1)}" class="dm"/><line x1="${X(8)}" y1="${Y(-6.7)}" x2="${X(8)}" y2="${Y(-6.1)}" class="dm"/><text x="${X(0)}" y="${Y(-6.4)-5}" class="ra" text-anchor="middle">16,00</text>
+ <line x1="${X(-9.3)}" y1="${Y(-5)}" x2="${X(-9.3)}" y2="${Y(5)}" class="dm"/><line x1="${X(-9.6)}" y1="${Y(-5)}" x2="${X(-9)}" y2="${Y(-5)}" class="dm"/><line x1="${X(-9.6)}" y1="${Y(5)}" x2="${X(-9)}" y2="${Y(5)}" class="dm"/><text x="${X(-9.3)-5}" y="${Y(0)}" class="ra" text-anchor="middle" transform="rotate(-90 ${X(-9.3)-5} ${Y(0)})">10,00</text>`;
+ g+=`<g transform="translate(${X(.6)},${Y(5.75)})"><rect width="${9.3*S}" height="52" fill="#fff" stroke="#111"/><text x="8" y="15" class="tb1">${esc(b.name)}</text><text x="8" y="30" class="tb2">${PLN[t]||''}</text><text x="8" y="44" class="tb2">M 1:100 · ${esc(b.info.projektant)}</text></g>`;
+ return `<svg class="plan" viewBox="0 0 440 352" role="img" aria-label="${PLN[t]||'Osnova'}"><defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#e2e2e2" stroke-width="2"/></pattern></defs>${g}</svg>`}
+function presjekSVG(b){const n=b.floors,S=13,Wd=440,top=24,y0=top+(n*3+1.2)*S,x0=70,x1=370;let g=`<line x1="20" y1="${y0}" x2="${Wd-20}" y2="${y0}" stroke="#8a7a62" stroke-width="2"/>`;
+ g+=`<rect x="${x0-14}" y="${y0}" width="${x1-x0+28}" height="${.8*S}" fill="#cfcfcf" stroke="#111"/><text x="${x1+24}" y="${y0+12}" class="ra">temelj</text>`;
+ for(let f=0;f<n;f++){const yb=y0-f*3*S;g+=`<rect x="${x0}" y="${yb-3*S}" width="${x1-x0}" height="${3*S}" fill="#fff" stroke="#bbb"/><rect x="${x0-6}" y="${yb-3*S}" width="${x1-x0+12}" height="${.2*S}" fill="#111"/><line x1="${x0}" y1="${yb}" x2="${x0}" y2="${yb-3*S}" stroke="#111" stroke-width="5"/><line x1="${x1}" y1="${yb}" x2="${x1}" y2="${yb-3*S}" stroke="#111" stroke-width="5"/><text x="${x0+10}" y="${yb-1.3*S}" class="rn">${fname(f)}</text><text x="${x0-12}" y="${yb+4}" class="ra" text-anchor="end">${f?'+'+(f*3).toFixed(2).replace('.',','):'±0,00'}</text>`}
+ g+=`<rect x="${x0-6}" y="${y0-n*3*S-.2*S}" width="${x1-x0+12}" height="${.25*S}" fill="#111"/><text x="${x0-12}" y="${y0-n*3*S+4}" class="ra" text-anchor="end">+${(n*3).toFixed(2).replace('.',',')}</text>`;
+ return `<svg class="plan" viewBox="0 0 ${Wd} ${y0+30}" role="img" aria-label="Presjek A-A">${g}</svg>`}
+function docTextHTML(b,t){const I=b.info,f=(rows)=>`<dl class="facts">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`,D='<p class="tagdemo">Demo sadržaj s izmišljenim podacima</p>';
+ if(t==='opis')return D+`<h2>Tehnički opis</h2><p>${esc(b.name)} je objekat spratnosti ${esc(I.spratnost)}, bruto razvijene površine ${esc(I.brp)}, na lokaciji ${esc(I.adresa)}.</p><p>Konstrukcija je armiranobetonska skeletna: temeljna ploča na podložnom betonu, stubovi i AB zidovi, međuspratne ploče debljine 20 cm. Fasadni zidovi su od blokova debljine 25 cm, pregradni od blokova debljine 12 cm.</p><p>Instalacije: elektro razvod po stanovima iz razvodnog ormara etaže, vodovod i kanalizacija iz vertikala u hodniku, grijanje cijevnim razvodom do razdjelnika svakog stana.</p><p>Završni radovi: unutrašnji malter, plivajući cementni estrih na toplotnoj i zvučnoj izolaciji, keramika u kupatilima, kuhinjama i hodnicima, parket u sobama. Vanjska stolarija PVC, fasada kontaktni sistem toplotne izolacije (ETICS).</p>`;
+ if(t==='dozvola')return D+`<h2>Građevinska dozvola</h2>`+f([['Broj i datum',I.dozvola],['Investitor',I.investitor],['Objekat',b.name],['Lokacija',I.adresa+', '+I.kc],['Spratnost i namjena',I.spratnost],['Bruto površina',I.brp],['Glavni projekat',I.projektant]])+'<p class="mute">Original dokumenta čuva se u arhivi investitora; ovdje je sažetak ključnih podataka.</p>';
+ if(t==='rjesenje')return D+`<h2>Rješenje o imenovanju nadzornog organa</h2>`+f([['Objekat',b.name],['Investitor',I.investitor],['Stručni nadzor',NADZOR.firma],['Nadzorni organ',`${NADZOR.ime}, ${NADZOR.zvanje}`],['Broj licence',NADZOR.licenca],['Datum imenovanja',fd(b.start-10)]]);
+ if(t==='prijava')return D+`<h2>Prijava početka građenja</h2>`+f([['Objekat',b.name],['Datum početka radova',fd(b.start)],['Izvođač',I.izvodjac],['Odgovorni izvođač radova',I.odgIzv],['Nadzorni organ',`${NADZOR.ime}, licenca ${NADZOR.licenca}`]]);
+ if(t==='ugovor')return D+`<h2>Ugovor o građenju</h2>`+f([['Investitor',I.investitor],['Izvođač',I.izvodjac],['Predmet','Izgradnja objekta '+b.name+' po glavnom projektu'],['Ugovorena vrijednost',I.vrijednost+' bez PDV-a'],['Početak radova',fd(b.start)],['Rok završetka',fd(b.end)],['Garancija','Garancija za dobro izvršenje posla 10 % vrijednosti ugovora']]);
+ if(t==='ugovorNO')return D+`<h2>Ugovor o stručnom nadzoru</h2>`+f([['Naručilac',I.investitor],['Stručni nadzor',NADZOR.firma],['Nadzorni organ',`${NADZOR.ime}, ${NADZOR.zvanje}`],['Obim','Stručni nadzor nad svim fazama građenja'],['Obilasci','Najmanje jednom sedmično i po pozivu'],['Izvještavanje','Pisani izvještaj nakon svakog obilaska']]);
+ return D}
+function vDocs(A){const b=BUILD[A.b];return `<div class="list">${b.docs.map(F=>`<button class="row nodot" data-fo="${F.id}"><span>${F.n}</span><span class="r">${F.files.length}</span></button>`).join('')}</div>`}
+function vFolder(A){const F=fold(A);return `<label class="btn ghost up">Dodaj dokument (PDF ili slika)<input type="file" accept="image/*,application/pdf" multiple data-up="${F.id}"></label><div class="list">${F.files.length?F.files.map((x,i)=>`<button class="row nodot" data-fi="${i}"><span>${esc(x.n)}</span><span class="r">${x.tag}</span><span class="sm">${esc(x.meta)}</span></button>`).join(''):'<p class="empty">Još nema dokumenata u ovom folderu.</p>'}</div>`}
+function vDocFile(A){const F=fold(A),x=F.files[A.dv.fi],b=BUILD[A.b];
+ if(x.kind==='plan')return `<div class="planv">${planSVG(b,x.t)}</div><p class="cap">${esc(x.meta)}</p>`;
+ if(x.kind==='presjek')return `<div class="planv">${presjekSVG(b)}</div><p class="cap">${esc(x.meta)}</p>`;
+ if(x.kind==='text')return `<article class="doc">${docTextHTML(b,x.t)}</article>`;
+ if(x.kind==='img')return `<div class="figs one"><figure><img src="${x.u}" alt="${esc(x.n)}"><figcaption>${esc(x.meta)}</figcaption></figure></div>`;
+ if(x.kind==='pdf')return `<iframe class="pdfv" src="${x.u}" title="${esc(x.n)}"></iframe><a class="btn ghost" href="${x.u}" target="_blank" rel="noopener" style="display:grid;place-items:center;margin-top:10px">Otvori u novom prozoru</a>`;
+ return `<article class="doc"><p class="meta">${esc(x.meta)}</p>${x.html||''}</article>`}
 
 /* ===== EKRANI ===== */
 function statHTML(b,bi){const l=bLate(b),p=bp(b);return (b.next!==undefined?`<span class="mute">Obilazak ${fd(b.next)}</span><br>`:'')+(l?`<b class="late-t">Kasni ${dani(l)}</b>`:p===0&&b.start>=0?`<b>Početak ${fd(b.start)}</b>`:'<b class="ok-t">Po planu</b>')+`<br><span class="mute">Završetak ${fd(projEnd(bi))}</span>`}
@@ -470,8 +610,8 @@ function vRadovi(A){
  const b=BUILD[A.b],f=A.floor;
  let h=`<div class="head"><div><p class="cap">${f===null?'Cijela zgrada':fname(f)}</p><div class="big">${pct(f===null?bp(b):fp(b,f))}</div></div><div class="stat">${statHTML(b,A.b)}</div></div>
  <button class="selrow" data-open="f"><span>Prikaz</span><b>${f===null?'Cijela zgrada':fname(f)} ${CHEV}</b></button><div class="list">`;
- h+=CATS.map(c=>{const a=f===null?catP(b,c.id):cp(b,f,c.id),s=f===null?cst(b,c.id):ist(b,f,c.id);
-  return `<button class="row" data-open="${f===null?'cat':'item'}:${c.id}"><i class="dot s-${s}"></i><span>${c.name}</span><span class="r">${pct(a)}</span><span class="track"><i class="s-${s}" style="width:${a*100}%"></i></span></button>`}).join('');
+ h+=(f===null?CATS:CF(f)).map(c=>{const a=f===null?catP(b,c.id):cp(b,f,c.id),s=f===null?cst(b,c.id):ist(b,f,c.id);
+  return `<button class="row" data-open="${f===null&&!c.ground?'cat':'item'}:${c.id}${f===null&&c.ground?':0':''}"><i class="dot s-${s}"></i><span>${c.name}</span><span class="r">${pct(a)}</span><span class="track"><i class="s-${s}" style="width:${a*100}%"></i></span></button>`}).join('');
  return h+`</div><button class="btn ghost" data-scr="v3d" style="margin-top:20px">Otvori 3D prikaz</button>`;
 }
 function v3D(A){
@@ -483,8 +623,8 @@ function v3D(A){
  for(let i=b.floors-1;i>=0;i--)r+=`<button class="${f===i?'on':''}" data-pick="if:${i}"><b>${fshort(i)}</b><span>${pct(fp(b,i))}</span></button>`;
  q('.rail').innerHTML=r;
  q('.lgt').textContent=f===null?'Radovi na cijeloj zgradi':'Radovi na spratu · '+fname(f);
- q('.lgl').innerHTML=CATS.map(c=>{const a=f===null?catP(b,c.id):cp(b,f,c.id),s=f===null?cst(b,c.id):ist(b,f,c.id);
-  return `<button class="lg" data-open="${f===null?'cat':'item'}:${c.id}"><i class="sw ${c.id}"></i><span>${c.short}</span><span class="p">${pct(a)}</span><span class="track"><i class="s-${s}" style="width:${a*100}%"></i></span></button>`}).join('');
+ q('.lgl').innerHTML=(f===null?CATS:CF(f)).map(c=>{const a=f===null?catP(b,c.id):cp(b,f,c.id),s=f===null?cst(b,c.id):ist(b,f,c.id);
+  return `<button class="lg" data-open="${f===null&&!c.ground?'cat':'item'}:${c.id}${f===null&&c.ground?':0':''}"><i class="sw ${c.id}"></i><span>${c.short}</span><span class="p">${pct(a)}</span><span class="track"><i class="s-${s}" style="width:${a*100}%"></i></span></button>`}).join('');
  update3D();
 }
 function vPlan(A){
@@ -496,8 +636,8 @@ function vPlan(A){
  if(A.gz){let d=dOff(s0);while(d.getDay()!==1)d=new Date(d.getTime()+DAY);while(d<=dOff(e0)){const o=Math.round((d-NOW)/DAY);wk+=`<span class="gw" style="left:${X(o)}px">${d.getDate()}.${d.getMonth()+1}.</span>`;d=new Date(d.getTime()+7*DAY)}}
  const hat=(a,z,cls='')=>`<span class="hat ${cls}" style="left:${X(a)}px;width:${Math.max(2,X(z)-X(a))}px"></span>`;
  let rows=`<div class="gr ghd"><div class="gn">Pozicija</div><div class="gt" style="width:${Wd}px">${mh}${wk}<span class="gtd" style="left:${X(0)}px">Danas</span></div></div>`;
- CATS.forEach(c=>{const t=task(b,c.id),o=A.gopen.has(c.id);
-  rows+=`<div class="gr gp"><button class="gn ${o?'op':''}" data-g="${c.id}" aria-expanded="${o}">${CHEV}${c.g}</button><div class="gt" style="width:${Wd}px"><button class="gb" data-open="cat:${c.id}" aria-label="${c.name}" style="left:${X(t.s)}px;width:${X(t.e)-X(t.s)}px"><i style="width:${t.act*100}%"></i></button>${t.late?hat(t.e,t.e+t.late):''}<span class="gpc ${t.late?'late-t':''}" style="left:${X(t.e+t.late)+6}px">${pct(t.act)}${t.late?' · +'+t.late+' d':''}</span></div></div>`;
+ CATS.forEach(c=>{const t=task(b,c.id),o=A.gopen.has(c.id)&&!c.ground;
+  rows+=`<div class="gr gp">${c.ground?`<div class="gn" style="padding-left:20px;white-space:nowrap">${c.g}</div>`:`<button class="gn ${o?'op':''}" data-g="${c.id}" aria-expanded="${o}">${CHEV}${c.g}</button>`}<div class="gt" style="width:${Wd}px"><button class="gb" data-open="${c.ground?'item:'+c.id+':0':'cat:'+c.id}" aria-label="${c.name}" style="left:${X(t.s)}px;width:${X(t.e)-X(t.s)}px"><i style="width:${t.act*100}%"></i></button>${t.late?hat(t.e,t.e+t.late):''}<span class="gpc ${t.late?'late-t':''}" style="left:${X(t.e+t.late)+6}px">${pct(t.act)}${t.late?' · +'+t.late+' d':''}</span></div></div>`;
   if(o)for(let f=0;f<b.floors;f++){const[fs,fe]=fplan(b,c.id,f),a=cp(b,f,c.id),st=ist(b,f,c.id),lt=flate(b,c.id,f);
    rows+=`<div class="gr gc"><div class="gn sub">${fname(f)}</div><div class="gt" style="width:${Wd}px"><button class="gb" data-fitem="${f}|${c.id}" aria-label="${fname(f)}" style="left:${X(fs)}px;width:${X(fe)-X(fs)}px"><i class="s-${st}" style="width:${a*100}%"></i></button>${lt&&a<1?hat(fe,fe+lt):''}</div></div>`}
  });
@@ -510,23 +650,27 @@ function vPlan(A){
  <div class="gleg"><span><i style="background:#e6e6e6"></i>Plan</span><span><i style="background:var(--ink)"></i>Urađeno</span><span><i class="hat" style="position:static;height:8px"></i>Kašnjenje</span><span><i style="width:1.5px;height:12px;background:var(--late)"></i>Danas</span></div>`;
 }
 function repList(list){
- return list.length?`<div class="list">${list.map(r=>{const i=REP.indexOf(r);return `<button class="row ${r.isNew?'':'nodot'}" data-rep="${i}">${r.isNew?'<i class="dot s-late"></i>':''}<span>${esc(BUILD[r.b].name)}</span><span class="r">${r.date===0?'Danas '+r.time:fd(r.date)}</span><span class="sm">${esc(r.by)} · ${esc(repSummary(r))}${r.edits&&r.edits.length?' · <span class="ed">editovano</span>':''}</span></button>`}).join('')}</div>`:'<p class="empty">Još nema izvještaja. Nastaju automatski kad nadzorni organ pošalje obilazak.</p>';
+ return list.length?`<div class="list">${list.map(r=>{const i=REP.indexOf(r);return `<button class="row ${r.isNew?'':'nodot'}" data-rep="${i}">${r.isNew?'<i class="dot s-late"></i>':''}<span>Izvještaj br. ${repNo(r)}</span><span class="r">${r.date===0?'Danas '+r.time:fd(r.date)}</span><span class="sm">${esc(BUILD[r.b].name)} · ${esc(repSummary(r))}${r.edits&&r.edits.length?' · <span class="ed">izmijenjen</span>':''}</span></button>`}).join('')}</div>`:'<p class="empty">Još nema izvještaja. Nastaju kad nadzorni organ pošalje obilazak.</p>';
 }
 function vRep(A){
- const r=REP[A.rep],b=BUILD[r.b];
- return `<article class="doc"><p class="meta">Izvještaj o obilasku · ${r.date===0?'danas':fd(r.date)} ${r.time} · ${esc(r.by)}${r.edits&&r.edits.length?` · <span class="ed">izmijenjeno ${fd(r.edits[r.edits.length-1].d)} u ${r.edits[r.edits.length-1].t}</span>`:''}</p><h2>${esc(b.name)}</h2>${docHTML(r)}
- <div style="margin-top:18px"><button class="btn ghost" data-act="copy">Kopiraj tekst izvještaja</button></div></article>`;
+ const r=REP[A.rep],e=r.edits&&r.edits.length?r.edits[r.edits.length-1]:null;
+ return `${e?`<p class="meta" style="margin-bottom:10px"><span class="ed">Izvještaj izmijenjen ${stamp(e)}</span></p>`:''}<article class="doc">${docHTML(r)}</article>
+ <div class="exp"><button class="btn ghost" data-act="pdf">Izvoz u PDF</button><button class="btn ghost" data-act="docx">Izvoz u Word</button></div>
+ ${A.role==='kon'?'<button class="btn" data-act="tedit" style="margin-top:10px">Uredi tekst izvještaja</button>':''}
+ <button class="btn ghost" data-act="copy" style="margin-top:10px">Kopiraj tekst</button>`;
 }
 function vIzmj(A){
  const list=CH.filter(x=>x.b===A.b);
  return `<button class="btn ghost" data-open="newchg" style="margin-bottom:16px">Novi zahtjev kupca</button><div class="list">`+(list.length?list.map(x=>{const st=cstat(x);
   return `<button class="row nodot" data-open="chg:${x.id}"><span>${esc(x.desc)}</span><span class="r">${km(cost(x))}</span><span class="sm">${esc(x.who)} · <span class="${st==='ok'?'ok-t':st==='no'?'late-t':'wip-t'}">${st==='ok'?'Odobreno':st==='no'?'Odbijeno':'Čeka odobrenje'}</span></span></button>`}).join(''):'<p class="empty">Nema zahtjeva za ovaj objekat.</p>')+'</div>';
 }
-/* kontrolor: sesija obilaska (novi dolazak ili izmjena starog) */
+/* nadzorni organ: sesija obilaska (novi dolazak ili izmjena starog) */
 const chs=A=>A.kv&&A.kv.mode==='edit'?A.chEdit:A.chNew;
 function touch(A,bi,f,c){const C=chs(A),k=bi+'|'+f+'|'+c,s=BUILD[bi].dr[f][c];if(!C[k])C[k]={from:cp(KV(bi),f,c),pf:[...s.p],of:[...s.ok],nf:s.note,note:false,ph:[]};return C[k]}
 function missing(A,k){const v=chs(A)[k];if(!v)return[];const[b,f,c]=k.split('|'),s=BUILD[+b].dr[+f][c];return s.p.map((p,i)=>i).filter(i=>s.p[i]!==v.pf[i]&&!v.ph.some(x=>x.part===i))}
 function changed(A,k){const v=chs(A)[k];if(!v)return false;const[b,f,c]=k.split('|'),s=BUILD[+b].dr[+f][c];return s.p.some((p,i)=>p!==v.pf[i])||s.ok.some((o,i)=>o!==v.of[i])||(v.note&&s.note!==v.nf)||v.ph.length>0}
+const gdOf=A=>A.gd[A.b]||(A.gd[A.b]=emptyGD());
+const gdHas=A=>{const G=A.gd[A.b];return!!G&&(G.txt.trim()!==''||G.sig||G.knj||G.ph.length>0||G.kph.length>0)};
 function accHTML(A,bi,f,c){
  const b=KV(bi),C=CAT[c],s=b.st[f][c],p=cp(b,f,c),key=f+'|'+c,o=A.kopen===key,cl=lockInfo(b,f,c),k=bi+'|'+f+'|'+c,miss=missing(A,k),[okn,okt]=ck(b,f,c),CH_=chs(A)[k];
  return `<div class="acc" data-c="${c}" data-f="${f}" data-bi="${bi}"><button class="row" data-kc="${key}" aria-expanded="${o}"><i class="dot s-${cl?'todo':ist(b,f,c)}"></i><span style="font-weight:${o?600:400}">${C.name}${miss.length?' <span class="late-t" style="font-size:13px;font-weight:500">· slike '+miss.length+'</span>':''}${cl?`<span class="why">${cl}</span>`:''}</span><span class="r" data-cp>${cl?'–':pct(p)}</span></button>
@@ -538,54 +682,69 @@ function accHTML(A,bi,f,c){
  <textarea data-note placeholder="Napomena" ${cl?'disabled':''}>${esc(s.note)}</textarea>
  ${s.photos.length?`<div class="thumbs">${s.photos.map(x=>`<img src="${x.u}" alt="${esc(x.cap)}">`).join('')}</div>`:''}</div>`:''}</div>`;
 }
+function gdHTML(A){const G=gdOf(A),th=a=>a.length?`<div class="thumbs">${a.map(x=>`<img src="${x.u}" alt="${esc(x.cap)}">`).join('')}</div>`:'';
+ return `<div class="gdb"><p class="sec" style="margin-top:0"><span>Građevinski dnevnik</span><span>upis nadzornog organa</span></p>
+ <textarea data-gd="txt" placeholder="Upis u dnevnik: primjedbe, nalozi izvođaču, odobrenja">${esc(G.txt)}</textarea>
+ <ul class="chk"><li><label><input type="checkbox" data-gd="sig" ${G.sig?'checked':''}><span>Upis potpisan u dnevniku na gradilištu</span></label></li></ul>
+ <div class="ph"><label class="photo">${CAMI} Uslikaj list dnevnika<input type="file" accept="image/*" capture="environment" multiple data-gdp="ph"></label>${G.ph.length?`<span>${G.ph.length} ${pl(G.ph.length,'slika','slike','slika')}</span>`:''}</div>${th(G.ph)}
+ <p class="sec"><span>Građevinska knjiga</span><span>ovjera izvedenih količina</span></p>
+ <ul class="chk"><li><label><input type="checkbox" data-gd="knj" ${G.knj?'checked':''}><span>Ovjerene stavke građevinske knjige</span></label></li></ul>
+ <div class="ph"><label class="photo">${CAMI} Uslikaj list knjige<input type="file" accept="image/*" capture="environment" multiple data-gdp="kph"></label>${G.kph.length?`<span>${G.kph.length} ${pl(G.kph.length,'slika','slike','slika')}</span>`:''}</div>${th(G.kph)}</div>`}
 function vObilazak(A){
  const b=KV(A.b),f=A.kf,nx=A.next[A.b]??7,M=A.meta[A.b]||(A.meta[A.b]={w:'Suho',t:12,n:14});
- return `<button class="selrow" data-open="kf"><span>Sprat</span><b>${fname(f)} <span>${pct(fp(b,f))}</span> ${CHEV}</b></button>
+ return `<button class="selrow" data-open="kf"><span>Etaža</span><b>${fname(f)} <span>${pct(fp(b,f))}</span> ${CHEV}</b></button>
+ <button class="selrow" data-open="plan:arh"><span>Projekat</span><b>Osnova i instalacije ${CHEV}</b></button>
  <div class="meta3"><label><span>Vrijeme</span><select data-meta="w">${['Suho','Oblačno','Kiša','Snijeg','Mraz'].map(x=>`<option ${M.w===x?'selected':''}>${x}</option>`).join('')}</select></label><label><span>Temp. °C</span><input type="number" data-meta="t" value="${M.t}" inputmode="numeric"></label><label><span>Radnika</span><input type="number" data-meta="n" value="${M.n}" min="0" inputmode="numeric"></label></div>
  <label class="selrow"><span>Sljedeći obilazak</span><input type="date" class="dt" data-next value="${iso(nx)}" min="${iso(1)}"></label>
- <div style="border-top:1px solid var(--line)">${CATS.map(c=>accHTML(A,A.b,f,c.id)).join('')}</div>`;
+ <div style="border-top:1px solid var(--line)">${CF(f).map(c=>accHTML(A,A.b,f,c.id)).join('')}</div>${gdHTML(A)}`;
 }
 function vVisit(A){
  const r=REP[A.kv.ri],nx=A.kv.next??r.next??7;
- return `<p class="cap" style="margin-bottom:12px">${esc(BUILD[r.b].name)} · obilazak ${r.date===0?'danas':fd(r.date)} u ${r.time}. Izmjene se bilježe u ovom izvještaju s datumom i vremenom, ne kao novi izvještaj.</p>
+ return `<p class="cap" style="margin-bottom:12px">${esc(BUILD[r.b].name)} · izvještaj br. ${repNo(r)}, obilazak ${r.date===0?'danas':fd(r.date)} u ${r.time}. Izmjene se bilježe u ovom izvještaju s datumom i vremenom, ne kao novi izvještaj.</p>
  <label class="selrow"><span>Sljedeći obilazak</span><input type="date" class="dt" data-next value="${iso(nx)}" min="${iso(1)}"></label>
- ${r.lines.map(l=>{const e=l.edits&&l.edits.length?l.edits[l.edits.length-1]:null;return `<div class="vl"><div class="vlh"><b>${fname(l.f)} · ${CAT[l.c].name}</b><span>U obilasku: ${pct(l.from)} → ${pct(l.to)}${e?` · <span class="ed">editovano ${fd(e.d)} u ${e.t}</span>`:''}</span></div>${accHTML(A,r.b,l.f,l.c)}</div>`}).join('')}`;
+ ${r.lines.map(l=>{const e=l.edits&&l.edits.length?l.edits[l.edits.length-1]:null;return `<div class="vl"><div class="vlh"><b>${CAT[l.c].ground?'Gradilište':fname(l.f)} · ${CAT[l.c].name}</b><span>U obilasku: ${pct(l.from)} → ${pct(l.to)}${e?` · <span class="ed">editovano ${fd(e.d)} u ${e.t}</span>`:''}</span></div>${accHTML(A,r.b,l.f,l.c)}</div>`}).join('')}`;
 }
 function vObilasci(A){
- const list=REP.filter(r=>r.by===KONTROLOR&&r.b===A.b),un=Object.keys(A.chNew).some(k=>changed({...A,kv:{mode:'new'}},k));
+ const list=REP.filter(r=>r.by===KONTROLOR&&r.b===A.b),un=curKeys(A).length>0||gdHas(A);
  return `<button class="btn" data-act="newvisit" style="margin-bottom:18px">${un?'Nastavi započeti dolazak':'Zabilježi novi dolazak'}</button>
  <p class="label" style="margin-top:0">Raniji obilasci</p>`+(list.length?`<div class="list">${list.map(r=>{const i=REP.indexOf(r),e=r.edits&&r.edits.length?r.edits[r.edits.length-1]:null;
-  return `<button class="row nodot" data-visit="${i}"><span>${r.date===0?'Danas':fd(r.date)} u ${r.time}</span><span class="r">${r.lines.length} ${pl(r.lines.length,'pozicija','pozicije','pozicija')}</span><span class="sm">${esc(repSummary(r))}${e?` · <span class="ed">editovano ${fd(e.d)} u ${e.t}</span>`:''}</span></button>`}).join('')}</div>`:'<p class="empty">Još nema obilazaka za ovaj objekat.</p>');
+  return `<button class="row nodot" data-visit="${i}"><span>${r.date===0?'Danas':fd(r.date)} u ${r.time}</span><span class="r">br. ${repNo(r)}</span><span class="sm">${esc(repSummary(r))}${e?` · <span class="ed">izmijenjeno ${stamp(e)}</span>`:''}</span></button>`}).join('')}</div>`:'<p class="empty">Još nema obilazaka za ovaj objekat.</p>');
 }
 function render(A,keep){
- const inv=A.role==='inv',det=A.rep!==null||(!inv&&!!A.kv),is3=inv&&A.scr==='v3d'&&!det,q=A.q;
+ const inv=A.role==='inv',q=A.q;
+ const sub=A.pv?'pv':A.te?'te':A.rep!==null?'rep':A.kv?'kv':A.dv?(A.dv.fi!==undefined?'df':'dfo'):null;
+ const det=!!sub,is3=inv&&A.scr==='v3d'&&!det;
  q('[data-act=lead]').innerHTML=det?BACK:MENU+(inv&&A.fresh&&A.scr!=='izvj'?'<i class="ping"></i>':'');
  q('[data-act=lead]').setAttribute('aria-label',det?'Nazad':'Meni');
- q('.ttl h1').textContent=A.rep!==null?'Izvještaj':inv?MENUS.inv.find(m=>m[0]===A.scr)[1]:(A.kv?(A.kv.mode==='new'?'Novi dolazak':`Obilazak ${REP[A.kv.ri].date===0?'danas':fd(REP[A.kv.ri].date)} ${REP[A.kv.ri].time}`):MENUS.kon.find(m=>m[0]===A.scr)[1]);
- const bs=q('.bsel');bs.hidden=A.rep!==null||(!inv&&A.kv&&A.kv.mode==='edit');bs.innerHTML=esc(BUILD[A.b].name)+CHEV;
+ const ttl={pv:'Pregled izvještaja',te:'Uređivanje teksta',rep:'Izvještaj',kv:A.kv?(A.kv.mode==='new'?'Novi dolazak':'Izmjena obilaska'):'',df:'Dokument',dfo:A.dv?(fold(A)||{}).n:''}[sub]||MENUS[A.role].find(m=>m[0]===A.scr)[1];
+ q('.ttl h1').textContent=ttl;
+ const bs=q('.bsel');bs.hidden=['pv','te','rep','df','dfo'].includes(sub)||(sub==='kv'&&A.kv.mode==='edit');bs.innerHTML=esc(BUILD[A.b].name)+CHEV;
  if(inv)q('.v3d').classList.toggle('on',is3);
  q('.dyn').classList.toggle('on',!is3);
  if(is3)v3D(A);
  else{const d=q('.dyn'),top=d.scrollTop;
-  d.innerHTML=inv?(det?vRep(A):A.scr==='radovi'?vRadovi(A):A.scr==='plan'?vPlan(A):A.scr==='izvj'?repList(REP):vIzmj(A)):(A.rep!==null?vRep(A):A.kv?(A.kv.mode==='new'?vObilazak(A):vVisit(A)):A.scr==='kizvj'?repList(REP.filter(r=>r.by===KONTROLOR&&r.b===A.b)):vObilasci(A));
+  d.innerHTML=sub==='pv'?vEditor(A,A.pv):sub==='te'?vEditor(A,REP[A.te.ri]):sub==='rep'?vRep(A):sub==='kv'?(A.kv.mode==='new'?vObilazak(A):vVisit(A)):sub==='df'?vDocFile(A):sub==='dfo'?vFolder(A)
+   :A.scr==='dok'?vDocs(A):inv?(A.scr==='radovi'?vRadovi(A):A.scr==='plan'?vPlan(A):A.scr==='izvj'?repList(REP):vIzmj(A)):(A.scr==='kizvj'?repList(REP.filter(r=>r.by===KONTROLOR&&r.b===A.b)):vObilasci(A));
   d.scrollTop=keep?top:0;
   const g=q('.gwrap');if(g){if(A.gscroll===null){const b=BUILD[A.b],ppd=A.gz?7:1.7;A.gscroll=Math.max(0,(0-(Math.min(0,b.start)-20))*ppd-60)}g.scrollLeft=A.gscroll;g.addEventListener('scroll',()=>{A.gscroll=g.scrollLeft},{passive:true})}}
- if(!inv){q('.foot').classList.toggle('on',!!A.kv&&A.rep===null);updSend(A)}
- q('.drawer').innerHTML=`<div class="brand">${esc(inv?INVESTITOR:KONTROLOR)}</div><div class="who">${inv?'Investitor':'Nadzorni organ'}</div>
- <nav>${MENUS[A.role].map(([id,n])=>`<button class="nav ${A.scr===id&&!A.kv?'on':''}" data-scr="${id}">${n}${id==='izvj'&&A.fresh?'<i class="dot s-late"></i>':''}</button>`).join('')}</nav>`;
+ if(!inv){q('.foot').classList.toggle('on',['pv','te','kv'].includes(sub));updSend(A)}
+ q('.drawer').innerHTML=`<div class="brand">${esc(inv?INVESTITOR:KONTROLOR)}</div><div class="who">${inv?'Investitor':'Nadzorni organ · licenca '+esc(NADZOR.licenca)}</div>
+ <nav>${MENUS[A.role].map(([id,n])=>`<button class="nav ${A.scr===id&&!det?'on':''}" data-scr="${id}">${n}${id==='izvj'&&A.fresh?'<i class="dot s-late"></i>':''}</button>`).join('')}</nav>`;
 }
 /* ===== LISTOVI ===== */
 const opt=(l,r,on,data,dot)=>`<button class="opt ${on?'on':''}" ${data}><span class="l">${dot?`<i class="dot s-${dot}"></i>`:''}<span>${l}</span></span><span class="r">${r}${on?CHECK:''}</span></button>`;
 function openSheet(A,key,refresh){
- let t='',h='';const inv=A.role==='inv',q=A.q;
+ let t='',h='';const q=A.q;
  if(key==='b'){t='Objekti';h=BUILD.map((b,i)=>opt(`${esc(b.name)}<small>${esc(b.loc)}</small>`,pct(bp(bv(A,i))),i===A.b,`data-pick="b:${i}"`)).join('')}
  else if(key==='f'){const b=BUILD[A.b];t='Prikaz';h=opt('Cijela zgrada',pct(bp(b)),A.floor===null,'data-pick="if:all"');for(let f=b.floors-1;f>=0;f--)h+=opt(fname(f),pct(fp(b,f)),A.floor===f,`data-pick="if:${f}"`,fst(b,f))}
- else if(key==='kf'){const b=bv(A);t='Sprat';for(let f=b.floors-1;f>=0;f--)h+=opt(fname(f),pct(fp(b,f)),A.kf===f,`data-pick="kf:${f}"`,fst(b,f))}
+ else if(key==='kf'){const b=bv(A);t='Etaža';for(let f=b.floors-1;f>=0;f--)h+=opt(fname(f)+(f===0?'<small>uključuje zemljane radove i temelje</small>':''),pct(fp(b,f)),A.kf===f,`data-pick="kf:${f}"`,fst(b,f))}
+ else if(key.startsWith('plan:')){const tp=key.slice(5),b=BUILD[A.b];t='Projekat';
+  h=`<div class="seg" style="margin:12px 0">${Object.keys(PLN).map(k=>`<button data-open="plan:${k}" class="${k===tp?'on':''}">${{arh:'Arh.',sta:'Statika',ele:'Struja',vod:'Voda',gri:'Grijanje'}[k]}</button>`).join('')}</div><div class="planv">${planSVG(b,tp)}</div><p class="cap">${PLN[tp]} · ${esc(b.info.projektant)}</p>`}
  else if(key.startsWith('cat:')){const c=key.slice(4),b=BUILD[A.b],tk=task(b,c);t=CAT[c].name;
   h=`<dl class="facts"><div><dt>Plan</dt><dd>${fd(tk.s)} – ${fd(tk.e)}</dd></div><div><dt>Plan do danas</dt><dd>${pct(tk.exp)}</dd></div><div><dt>Urađeno</dt><dd>${pct(tk.act)}</dd></div><div><dt>Odstupanje</dt><dd class="${tk.late?'late-t':'ok-t'}">${tk.late?'Kasni '+dani(tk.late):'U planu'}</dd></div></dl><p class="label">Po spratovima</p>`;
-  for(let f=b.floors-1;f>=0;f--)h+=opt(fname(f),pct(cp(b,f,c)),false,`data-fitem="${f}|${c}"`,ist(b,f,c))}
+  for(let f=b.floors-1;f>=0;f--)if(ap(c,f))h+=opt(fname(f),pct(cp(b,f,c)),false,`data-fitem="${f}|${c}"`,ist(b,f,c))}
  else if(key.startsWith('item:')){const[,c,ff]=key.split(':'),f=ff===undefined?A.floor:+ff,b=BUILD[A.b],s=b.st[f][c],st=ist(b,f,c),[k,n]=ck(b,f,c),[ps,pe]=fplan(b,c,f),lt=flate(b,c,f),C=CAT[c];
-  t=`${C.name} · ${fname(f)}`;
+  t=`${C.name} · ${C.ground?'gradilište':fname(f)}`;
   h=`<div class="sbig"><b>${pct(cp(b,f,c))}</b><span class="${st}-t" style="${st==='todo'?'color:var(--mute)':''}">${STL[st]}</span></div><div class="track"><i class="s-${st}" style="width:${cp(b,f,c)*100}%"></i></div>
   <dl class="facts"><div><dt>Plan</dt><dd>${fd(ps)} – ${fd(pe)}</dd></div><div><dt>Odstupanje</dt><dd class="${lt?'late-t':''}">${lt?'Kasni '+dani(lt):'U planu'}</dd></div><div><dt>Provjere</dt><dd>${k} od ${n}</dd></div><div><dt>Zadnja kontrola</dt><dd>${s.last===null?'–':(s.last===0?'Danas':fd(s.last))+(s.by?' · '+esc(s.by):'')}</dd></div></dl>
   <p class="label">Izgrađenost po elementima</p>${C.parts.map((nm,i)=>{const v=s.p[i],ss=v>=1?'ok':v>0?'wip':'todo';return `<div class="pl2"><span>${nm}</span><b>${pct(v)}</b><span class="track"><i class="s-${ss}" style="width:${v*100}%"></i></span></div>`}).join('')}
@@ -600,7 +759,7 @@ function openSheet(A,key,refresh){
   <label>Stavka<select name="ci">${PRICE.map(p=>`<option value="${p.id}">${p.name} (${p.price} KM / ${p.unit})</option>`).join('')}</select></label><label>Količina<input name="cq" type="number" min="1" value="10" inputmode="numeric"></label>
   <p class="calc"></p><button class="btn">Pošalji na odobrenje</button></form>`}
  const sb=q('.sh-b'),top=sb.scrollTop;
- q('.sh-h h2').textContent=t;sb.innerHTML=h;sb.scrollTop=refresh?top:0;A.sheet=key==='newchg'?null:key;
+ q('.sh-h h2').textContent=t;sb.innerHTML=h;sb.scrollTop=refresh?top:0;A.sheet=key==='newchg'||key.startsWith('plan:')?null:key;
  if(!refresh){q('.sheet').classList.add('on');q('.scrim').classList.add('on');q('.drawer').classList.remove('on')}
  if(key==='newchg')calc(A);
 }
@@ -624,8 +783,10 @@ function init3D(){
   const grid=new THREE.GridHelper(140,70,0xececec,0xf1f1f1);grid.position.y=-.01;scene.add(grid);
   const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');g.fillStyle='#ebe6dc';g.fillRect(0,0,64,64);g.strokeStyle='#c9bfae';g.lineWidth=2;g.strokeRect(0,0,64,64);
   const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=4;
+  const cw=document.createElement('canvas');cw.width=cw.height=128;const gw=cw.getContext('2d');for(let i=0;i<8;i++){gw.fillStyle=['#c9a27a','#c29a71','#cfaa83','#bf966c'][i%4];gw.fillRect(0,i*16,128,16);gw.fillStyle='rgba(120,80,40,.10)';for(let k=0;k<5;k++)gw.fillRect(0,i*16+3+k*3,128,1);gw.fillStyle='#a37b55';gw.fillRect(0,i*16,128,1);gw.fillRect(((i*53)%112)+8,i*16,1,16)}
+  const wtex=new THREE.CanvasTexture(cw);wtex.wrapS=wtex.wrapT=THREE.RepeatWrapping;wtex.anisotropy=4;
   const box=new THREE.BoxGeometry(1,1,1);
-  Object.assign(T3,{ok:true,r,scene,cam,ctr,tex,box,ebox:new THREE.EdgesGeometry(box),ray:new THREE.Raycaster(),v:new THREE.Vector3(),anim:null,bi:-1,M:{n:mats(false,tex),d:mats(true,tex)}});
+  Object.assign(T3,{ok:true,r,scene,cam,ctr,tex,box,ebox:new THREE.EdgesGeometry(box),ray:new THREE.Raycaster(),v:new THREE.Vector3(),anim:null,bi:-1,wtex,M:{n:mats(false,tex,wtex),d:mats(true,tex,wtex)}});
   const ro=new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(el);
   let down=null;
   r.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
@@ -633,7 +794,7 @@ function init3D(){
   requestAnimationFrame(loop);
  }catch(err){el.classList.add('noGL');T3.ok=false}
 }
-function mats(dim,tex){
+function mats(dim,tex,wtex){
  const o=dim?{transparent:true,opacity:.28,depthWrite:false}:{};
  return{con:new THREE.MeshStandardMaterial({color:0xcdcdcd,roughness:1,...o}),wall:new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95,...o}),
   scr:new THREE.MeshStandardMaterial({color:0xf2f2f2,roughness:1,...o}),tile:new THREE.MeshStandardMaterial({map:tex,roughness:.6,...o}),
@@ -641,6 +802,8 @@ function mats(dim,tex){
   ele:new THREE.MeshBasicMaterial({color:0xf0b000,...o}),gri:new THREE.MeshBasicMaterial({color:0xd9432f,...o}),mal:new THREE.MeshStandardMaterial({color:0xf1ebe1,roughness:1,...o}),fas:new THREE.MeshStandardMaterial({color:0xe6eaee,roughness:.95,...o}),vod:new THREE.MeshBasicMaterial({color:0x2a78e4,...o}),riser:new THREE.MeshStandardMaterial({color:0x7a7a7a,...o}),
   edge:new THREE.LineBasicMaterial({color:0xb4b4b4,transparent:dim,opacity:dim?.35:1}),wedge:new THREE.LineBasicMaterial({color:0x9a9a9a,transparent:dim,opacity:dim?.35:1}),
   ghost:new THREE.LineBasicMaterial({color:0xe2e2e2}),frame:new THREE.LineBasicMaterial({color:0x4d5966,transparent:dim,opacity:dim?.35:1}),
+  wood:new THREE.MeshStandardMaterial({map:wtex,roughness:.55,...o}),hum:new THREE.MeshStandardMaterial({color:0xa3a982,roughness:1,...o}),earth:new THREE.MeshStandardMaterial({color:0xb59f80,roughness:1,...o}),pit:new THREE.MeshStandardMaterial({color:0x8c7659,roughness:1,...o}),
+  grav:new THREE.MeshStandardMaterial({color:0xd3cdc1,roughness:1,...o}),lean:new THREE.MeshStandardMaterial({color:0xe3e3e3,roughness:1,...o}),hi:new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:.7,...o}),dre:new THREE.MeshBasicMaterial({color:0x5f8fa8,...o}),
   pick:new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})}
 }
 function camAll(){const b=BUILD[INV.b],h=b.floors*H,k=26+b.floors*3.9;return[new THREE.Vector3(k*.92,h*.45+k*.52,k),new THREE.Vector3(0,h*.42,0)]}
@@ -658,14 +821,26 @@ function wallBoxes(wl,h,cb){wl.s.forEach(([x1,z1,x2,z2])=>{const th=wl.th,vx=x1=
 function buildFloor(b,f,dim){
  const M=dim?T3.M.d:T3.M.n,g=new THREE.Group(),S=b.st[f];g.position.y=f*H;
  const ghost=new THREE.LineSegments(T3.ebox,M.ghost);ghost.scale.set(W,H,D);ghost.position.y=H/2;g.add(ghost);
- const slabP=f===0?1:b.st[f-1].kon.p[1];
- if(slabP>0)g.add(blk(M.con,-W/2-.15,-W/2-.15+(W+.3)*slabP,0,SL,-D/2-.15,D/2+.15,'kon',M.edge));
+ const slabP=f===0?b.st[0].tem.p[1]:b.st[f-1].kon.p[1];
+ if(f===0){const Z=S.zem.p,T=S.tem.p,E=3;
+  if(Z[0]<1)g.add(blk(M.hum,-W/2-E+(W+2*E)*Z[0],W/2+E,-.015,.01,-D/2-E,D/2+E,'zem'));
+  if(Z[0]>0)g.add(blk(M.earth,-W/2-E,-W/2-E+(W+2*E)*Z[0],-.015,.005,-D/2-E,D/2+E,'zem'));
+  if(Z[1]>0)g.add(blk(M.pit,-W/2-1.2,-W/2-1.2+(W+2.4)*Z[1],-.01,.02,-D/2-1.2,D/2+1.2,'zem'));
+  if(Z[2]>0)seg([[-W/2-1.35,-D/2-1.35],[W/2+1.35,-D/2-1.35],[W/2+1.35,D/2+1.35],[-W/2-1.35,D/2+1.35],[-W/2-1.35,-D/2-1.35]],Z[2],M.dre,'zem',g,.02);
+  if(Z[3]>0)g.add(blk(M.grav,-W/2-.5,-W/2-.5+(W+1)*Z[3],.02,.06,-D/2-.5,D/2+.5,'zem'));
+  if(T[0]>0&&T[1]<1)g.add(blk(M.lean,-W/2-.3,-W/2-.3+(W+.6)*T[0],.06,.1,-D/2-.3,D/2+.3,'tem'));
+  if(T[2]>0){const hp=[[-W/2-.17,-D/2-.17],[W/2+.17,-D/2-.17],[W/2+.17,D/2+.17],[-W/2-.17,D/2+.17],[-W/2-.17,-D/2-.17]];let left=T[2]*4;hp.slice(1).forEach((q,i)=>{const a=hp[i],u=Math.max(0,Math.min(1,left-i));if(u<=0)return;const ex=a[0]+(q[0]-a[0])*u,ez=a[1]+(q[1]-a[1])*u;g.add(blk(M.hi,Math.min(a[0],ex)-.03,Math.max(a[0],ex)+.03,0,SL+.02,Math.min(a[1],ez)-.03,Math.max(a[1],ez)+.03,'tem'))})}
+  if(T[3]>0)seg([[-W/2-.8,-D/2-.8],[W/2+.8,-D/2-.8],[W/2+.8,D/2+.8],[-W/2-.8,D/2+.8],[-W/2-.8,-D/2-.8]],T[3],M.dre,'tem',g,.07);
+ }
+ if(slabP>0)g.add(blk(M.con,-W/2-.15,-W/2-.15+(W+.3)*slabP,f===0?.1:0,SL,-D/2-.15,D/2+.15,f===0?'tem':'kon',M.edge));
  const nc=Math.round(S.kon.p[0]*COLS.length);COLS.slice(0,nc).forEach(([x,z])=>g.add(blk(M.con,x-.18,x+.18,SL,H,z-.18,z+.18,'kon',M.edge)));
  if(f===b.floors-1&&S.kon.p[1]>0)g.add(blk(M.con,-W/2-.15,-W/2-.15+(W+.3)*S.kon.p[1],H,H+SL,-D/2-.15,D/2+.15,'kon',M.edge));
  RORD.forEach((id,i)=>{const fr=S.pod.p[i];if(fr<=0)return;const[x0,x1,z0,z1]=ROOMS[id];g.add(blk(M.scr,x0+.06,x0+.06+(x1-x0-.12)*fr,SL,SL+.06,z0+.06,z1-.06,'pod',M.edge))});
- RORD.forEach((id,i)=>{const fr=S.plo.p[i];if(fr<=0)return;const[x0,x1,z0,z1]=ROOMS[id],w=(x1-x0-.2)*fr,d=z1-z0-.2;
-  const geo=new THREE.BoxGeometry(w,.03,d),uv=geo.attributes.uv;for(let j=0;j<uv.count;j++)uv.setXY(j,uv.getX(j)*w/.6,uv.getY(j)*d/.6);
-  const m=new THREE.Mesh(geo,M.tile);m.position.set(x0+.1+w/2,SL+.075,(z0+z1)/2);m.userData.cat='plo';m.userData.own=true;g.add(m)});
+ const tl=(Z,fr,mat,cat,rep)=>{const[x0,x1,z0,z1]=Z,w=(x1-x0-.2)*fr,d=z1-z0-.2;if(w<=.001)return;
+  const geo=new THREE.BoxGeometry(w,.03,d),uv=geo.attributes.uv;for(let j=0;j<uv.count;j++)uv.setXY(j,uv.getX(j)*w/rep,uv.getY(j)*d/rep);
+  const m=new THREE.Mesh(geo,mat);m.position.set(x0+.1+w/2,SL+.075,(z0+z1)/2);m.userData.cat=cat;m.userData.own=true;g.add(m)};
+ KZ.forEach((Z,i)=>{const fr=S.plo.p[i];if(fr>0)tl(Z,fr,M.tile,'plo',.6)});
+ PZ.forEach((Z,i)=>{const fr=S.par.p[i];if(fr>0)tl(Z,fr,M.wood,'par',1.4)});
  const pe=S.ele.p,pv=S.vod.p,pg=S.gri.p;
  if(pg.some(x=>x>0))g.add(blk(M.riser,1.2,1.6,SL,SL+.5,-.2,.2,'gri'));
  GRI.forEach((p,i)=>{if(pg[i]>0)seg(p,pg[i],M.gri,'gri',g,SL+.1);if(pg[i]>=1){const q=p[p.length-1];g.add(blk(M.gri,q[0]-.16,q[0]+.16,SL+.1,SL+.22,q[1]-.16,q[1]+.16,'gri'))}});
@@ -701,7 +876,10 @@ function anchor(b,f,c){
  const S=b.st[f][c].p,pick=()=>{let i=S.findIndex(x=>x>0&&x<1);if(i<0){for(let j=S.length-1;j>=0;j--)if(S[j]>0){i=j;break}}return i<0?0:i},i=pick();
  if(c==='kon')return[8,2.4,-5];
  if(c==='zid'){const s=WALLS[i].s[Math.floor(WALLS[i].s.length/2)],y=SL+Math.max(.15,S[i])*WH;return[(s[0]+s[2])/2,y,(s[1]+s[3])/2]}
- if(c==='pod'||c==='plo'){const[x0,x1,z0,z1]=ROOMS[RORD[i]];return[x0+(x1-x0)*(c==='pod'?.3:.6),SL+.08,(z0+z1)/2+(c==='pod'?-.4:.4)]}
+ if(c==='zem')return[-W/2-2.2,.03,D/2+1.8];
+ if(c==='tem')return[-W/2-.2,.12,-D/2+2];
+ if(c==='pod'){const[x0,x1,z0,z1]=ROOMS[RORD[i]];return[x0+(x1-x0)*.3,SL+.08,(z0+z1)/2-.4]}
+ if(c==='plo'||c==='par'){const[x0,x1,z0,z1]=(c==='plo'?KZ:PZ)[i];return[(x0+x1)/2,SL+.1,(z0+z1)/2+.6]}
  if(c==='ele'||c==='vod'||c==='gri'){const P=(c==='ele'?ELE:c==='vod'?VOD:GRI)[i],k=c==='gri'?2:1,a=P[k-1],q=P[k];return[(a[0]+q[0])/2,SL+.12,(a[1]+q[1])/2]}
  if(c==='mal'){const[x0,x1,z0,z1]=ROOMS[RORD[i]];return[(x0+x1)/2,SL+Math.max(.15,S[i])*WH*.8,z0+.2]}
  if(c==='fas'){const P=[[0,-5.3],[8.3,0],[0,5.3],[-8.3,0]][i];return[P[0]+(i%2?0:-3),SL+Math.max(.15,S[i])*WH*.9,P[1]+(i%2?-2:0)]}
@@ -711,7 +889,7 @@ function setLabels(){
  const b=BUILD[INV.b],box=INV.q('.labels');box.querySelectorAll('.lab').forEach(x=>x.remove());T3.labels=[];
  if(INV.floor===null){INV.q('.leads').innerHTML='';return}
  const f=INV.floor;
- CATS.forEach(c=>{const el=document.createElement('button');el.className='lab';el.dataset.open='item:'+c.id;
+ CF(f).forEach(c=>{const el=document.createElement('button');el.className='lab';el.dataset.open='item:'+c.id+':'+f;
   el.innerHTML=`<i class="dot s-${ist(b,f,c.id)}"></i>${c.short} <b>${pct(cp(b,f,c.id))}</b>`;box.appendChild(el);T3.labels.push({c:c.id,el})});
  INV.q('.leads').innerHTML=T3.labels.map(()=>'<g><line/><circle r="3"/></g>').join('');
 }
@@ -734,27 +912,58 @@ function loop(now){
 function pick(e){
  const rc=T3.r.domElement.getBoundingClientRect(),pt=new THREE.Vector2((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1);
  T3.ray.setFromCamera(pt,T3.cam);const hit=T3.ray.intersectObjects(T3.pick,false)[0];if(!hit)return;
- const u=hit.object.userData;if(u.f!==undefined)setFloor(u.f);else if(u.cat)openSheet(INV,'item:'+u.cat);
+ const u=hit.object.userData;if(u.f!==undefined)setFloor(u.f);else if(u.cat)openSheet(INV,'item:'+u.cat+':'+INV.floor);
 }
 function renderFlat(){const b=BUILD[INV.b];let h='';for(let f=b.floors-1;f>=0;f--){const p=fp(b,f);h+=`<div style="${INV.floor===f?'border-color:var(--ink)':''}"><i style="width:${p*100}%"></i><span>${fname(f)} · ${pct(p)}</span></div>`}INV.q('.flat').innerHTML=h}
 function setFloor(f){INV.floor=f;render(INV,true);if(T3.ok&&INV.scr==='v3d')fly(f===null?camAll():camFloor(f))}
 
-/* ===== KONTROLOR: slanje ===== */
+/* ===== NADZORNI ORGAN: pregled, slanje, izmjene ===== */
+const curKeys=A=>Object.keys(A.chNew).filter(k=>k.startsWith(A.b+'|')&&changed({...A,kv:{mode:'new'}},k));
 function updSend(A){
- if(!A.kv)return;const C=chs(A),keys=Object.keys(C).filter(k=>changed(A,k)),miss=keys.reduce((a,k)=>a+missing(A,k).length,0),btn=A.q('[data-act=send]'),ed=A.kv.mode==='edit',nd=ed&&A.kv.next!==undefined&&A.kv.next!==REP[A.kv.ri].next,n=keys.length+(nd?1:0);
- btn.disabled=!n||miss>0;
- btn.textContent=!n?(ed?'Nema izmjena':'Pošalji izvještaj'):miss?`Dodaj ${miss} ${pl(miss,'sliku','slike','slika')} prije ${ed?'čuvanja':'slanja'}`:ed?`Sačuvaj izmjene u izvještaju · ${n}`:`Pošalji izvještaj · ${keys.length} ${pl(keys.length,'pozicija','pozicije','pozicija')}`;
+ const btn=A.q('[data-act=send]');
+ if(A.te){btn.disabled=false;btn.textContent='Sačuvaj izmjene teksta';return}
+ if(A.pv){btn.disabled=false;btn.textContent='Potvrdi i pošalji investitoru';return}
+ if(!A.kv)return;const ed=A.kv.mode==='edit',C=chs(A),keys=ed?Object.keys(C).filter(k=>changed(A,k)):curKeys(A),miss=keys.reduce((a,k)=>a+missing(A,k).length,0);
+ if(ed){const nd=A.kv.next!==undefined&&A.kv.next!==REP[A.kv.ri].next,n=keys.length+(nd?1:0);
+  btn.disabled=!n||miss>0;btn.textContent=!n?'Nema izmjena':miss?`Dodaj ${miss} ${pl(miss,'sliku','slike','slika')} prije čuvanja`:`Sačuvaj izmjene u izvještaju · ${n}`;return}
+ const g=gdHas(A);btn.disabled=(!keys.length&&!g)||miss>0;
+ btn.textContent=!keys.length&&!g?'Pregledaj izvještaj':miss?`Dodaj ${miss} ${pl(miss,'sliku','slike','slika')} prije slanja`:`Pregledaj izvještaj · ${keys.length?keys.length+' '+pl(keys.length,'pozicija','pozicije','pozicija'):'upis u dnevnik'}`;
 }
 function discardEdit(A){Object.keys(A.chEdit).forEach(k=>{const[bi,f,c]=k.split('|');BUILD[+bi].dr[+f][c]=cloneCell(BUILD[+bi].st[+f][c])});A.chEdit={}}
-function send(A){
- if(A.kv.mode==='edit')return saveEdit(A);
- const C=A.chNew,by={};
- Object.keys(C).filter(k=>changed(A,k)).forEach(k=>{const v=C[k],[bi,f,c]=k.split('|'),b=BUILD[+bi],s=b.dr[+f][c];b.st[+f][c]=cloneCell(s);const to=cp(b,+f,c);
-  const r=by[bi]||(by[bi]={b:+bi,date:0,time:hhmm(),by:KONTROLOR,lines:[],gph:[],isNew:true,next:A.next[+bi]??7,edits:[],meta:{...(A.meta[+bi]||{w:'Suho',t:12,n:14})}});b.next=r.next;
-  r.lines.push({f:+f,c,from:v.from,to,p:[...s.p],ok:[...s.ok],note:s.note.trim(),photos:v.ph.map(x=>({u:x.u,cap:x.cap})),edits:[]})});
- const list=Object.values(by);if(!list.length)return;
- REP.forEach(r=>r.isNew=false);REP.unshift(...list);A.chNew={};A.kv=null;INV.fresh+=list.length;
- toast(A,'Izvještaj je napisan i poslan investitoru');toast(INV,`Novi izvještaj: ${KONTROLOR}`);render(A);syncOthers(A);
+const nextNo=bi=>REP.filter(r=>r.b===bi).length+1;
+const cloneGD=G=>({txt:G.txt.trim(),sig:G.sig,knj:G.knj,ph:[...G.ph],kph:[...G.kph]});
+function send(A){if(A.te)return saveText(A);if(A.pv)return commitPreview(A);if(A.kv&&A.kv.mode==='edit')return saveEdit(A);buildPreview(A)}
+function buildPreview(A){
+ const bi=A.b,b=KV(bi),keys=curKeys(A);
+ const lines=keys.map(k=>{const v=A.chNew[k],[,f,c]=k.split('|'),s=BUILD[bi].dr[+f][c];return{f:+f,c,from:v.from,to:cp(b,+f,c),p:[...s.p],ok:[...s.ok],note:s.note.trim(),photos:v.ph.map(x=>({u:x.u,cap:x.cap})),edits:[]}})
+  .sort((a,c)=>a.f-c.f||CATS.findIndex(x=>x.id===a.c)-CATS.findIndex(x=>x.id===c.c));
+ A.pv={b:bi,no:nextNo(bi),date:0,time:hhmm(),by:KONTROLOR,lines,gph:[],isNew:true,next:A.next[bi]??7,edits:[],meta:{...(A.meta[bi]||{w:'Suho',t:12,n:14})},gd:cloneGD(gdOf(A)),txt:{},txtEd:{},preview:true,keys};
+ render(A);
+}
+function baseTexts(r){const o={zakljucak:(r.txt&&r.txt.zakljucak)||''};reportDoc(r).forEach(s=>{if(s.key==='zakljucak')return;if(s.items)s.items.forEach(i=>o[i.key]=i.p.join('\n\n'));else o[s.key]=secText(s)});return o}
+const norm=t=>String(t||'').replace(/\r/g,'').split('\n').map(x=>x.trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+function commitPreview(A){
+ const r=A.pv,bi=r.b,b=BUILD[bi],typed=r.txt;
+ const def=baseTexts({...r,txt:{}});
+ r.keys.forEach(k=>{const[,f,c]=k.split('|');b.st[+f][c]=cloneCell(b.dr[+f][c]);delete A.chNew[k]});
+ b.next=r.next;r.preview=false;delete r.keys;
+ r.txt={};Object.keys(typed).forEach(k=>{if(norm(typed[k])!==norm(def[k]))r.txt[k]=typed[k]});
+ r.frozen=fixDoc(genDoc(r));
+ const G=r.gd,D=b.docs,st=`${fd(0)} u ${r.time}`;
+ if(G.txt||G.sig||G.ph.length)D.find(F=>F.id==='dnevnik').files.unshift({n:`Upis ${st}`,kind:'gd',tag:G.sig?'Potpisano':'Upis',meta:`Izvještaj br. ${repNo(r)} · ${NADZOR.ime}`,html:`<h2>Građevinski dnevnik</h2><p>${esc(G.txt||'Bez tekstualnog upisa; priloženi su uslikani listovi dnevnika.')}</p><p class="${G.sig?'ok-t':'late-t'}">${G.sig?'Upis potpisan u dnevniku na gradilištu.':'Potpis upisa nije potvrđen.'}</p>${figs(G.ph)}`});
+ if(G.knj||G.kph.length)D.find(F=>F.id==='knjiga').files.unshift({n:`Ovjera ${st}`,kind:'gd',tag:G.knj?'Ovjereno':'Prilog',meta:`Izvještaj br. ${repNo(r)} · ${NADZOR.ime}`,html:`<h2>Građevinska knjiga</h2><p>${G.knj?'Nadzorni organ ovjerio je stavke građevinske knjige za radove izvedene do dana obilaska.':'Priloženi su uslikani listovi građevinske knjige.'}</p>${figs(G.kph)}`});
+ A.gd[bi]=emptyGD();
+ REP.forEach(x=>x.isNew=false);REP.unshift(r);A.pv=null;A.kv=null;INV.fresh++;
+ toast(A,`Izvještaj br. ${repNo(r)} poslan investitoru`);toast(INV,`Novi izvještaj: ${KONTROLOR}`);render(A);syncOthers(A);
+}
+function openTextEdit(A){const r=REP[A.rep];A.te={ri:A.rep,txt:{...(r.txt||{})}};render(A)}
+function saveText(A){
+ const r=REP[A.te.ri],cur=baseTexts(r),T=A.te.txt,t=hhmm(),ch=[];
+ Object.keys(T).forEach(k=>{if(norm(T[k])!==norm(cur[k]))ch.push(k)});
+ if(!ch.length){A.te=null;render(A);toast(A,'Tekst nije mijenjan');return}
+ r.txt=r.txt||{};r.txtEd=r.txtEd||{};ch.forEach(k=>{r.txt[k]=T[k];r.txtEd[k]={d:0,t}});
+ r.edits.push({d:0,t,txt:ch.length});r.isNew=true;A.te=null;INV.fresh++;
+ toast(A,`Tekst izmijenjen u ${ch.length} ${pl(ch.length,'dijelu','dijela','dijelova')} (${t})`);toast(INV,`Izvještaj ažuriran: ${KONTROLOR}`);render(A);syncOthers(A);
 }
 function saveEdit(A){
  const r=REP[A.kv.ri],C=A.chEdit,t=hhmm(),keys=Object.keys(C).filter(k=>changed(A,k));
@@ -762,30 +971,124 @@ function saveEdit(A){
   const l=r.lines.find(x=>x.f===+f&&x.c===c);if(!l)return;l.to=cp(b,+f,c);l.p=[...s.p];l.ok=[...s.ok];l.note=s.note.trim();
   l.photos.push(...v.ph.map(x=>({u:x.u,cap:x.cap+' · dodano naknadno'})));l.edits.push({d:0,t})});
  if(A.kv.next!==undefined&&A.kv.next!==r.next){r.next=A.kv.next;BUILD[r.b].next=r.next}
+ r.frozen=fixDoc(genDoc(r));
  r.edits.push({d:0,t});r.isNew=true;A.chEdit={};A.kv=null;INV.fresh++;
  toast(A,`Izmjene sačuvane u izvještaju (${t})`);toast(INV,`Izvještaj ažuriran: ${KONTROLOR}`);render(A);syncOthers(A);
 }
+
+/* ===== IZVOZ: PDF (štampa) i Word (.docx) ===== */
+const fileBase=r=>`Izvjestaj_${repNo(r).replace('/','-')}_${BUILD[r.b].name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'dj').replace(/Đ/g,'Dj').replace(/[^A-Za-z0-9]+/g,'_')}`;
+const PRINT_CSS=`@page{size:A4;margin:18mm 18mm 20mm}*{box-sizing:border-box}body{font:10.5pt/1.5 Inter,Arial,sans-serif;color:#111;margin:0}
+.cover{min-height:245mm;display:flex;flex-direction:column;justify-content:center;page-break-after:always;break-after:page;border-top:3px solid #111;padding-top:18mm}
+.cv1{font-size:12pt;letter-spacing:.06em;text-transform:uppercase;margin:0}.cv2{color:#666;margin:2mm 0 14mm}.cover h2{font-size:26pt;line-height:1.15;margin:0 0 2mm;letter-spacing:-.02em}.cv3{color:#555;margin:0 0 16mm}
+.facts{display:grid;border-top:1px solid #ccc;margin:0}.facts div{display:flex;justify-content:space-between;padding:2.5mm 0;border-bottom:1px solid #ccc}.facts dt{color:#666}.facts dd{margin:0;font-weight:600}
+h3{font-size:12pt;margin:7mm 0 2mm;padding-top:3mm;border-top:1px solid #ddd;break-after:avoid}h4{font-size:10.5pt;margin:4mm 0 1mm;break-after:avoid}p{margin:0 0 2mm;orphans:3;widows:3}ul{margin:0 0 2mm;padding-left:5mm}
+.kvt{width:100%;border-collapse:collapse;margin:1mm 0 3mm}.kvt th,.kvt td{text-align:left;vertical-align:top;padding:1.6mm 2mm;border:1px solid #ddd;font-size:10pt}.kvt th{width:42%;font-weight:500;color:#555;background:#f6f6f6}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:2mm 0 3mm}.figs figure{margin:0;break-inside:avoid}.figs img{width:100%;height:42mm;object-fit:cover;display:block}.figs figcaption{font-size:8pt;color:#666;margin-top:1mm}
+.quote{border-left:2px solid #b7791f;padding-left:3mm}.ed{color:#b7791f;font-size:8.5pt;font-weight:500}.mute{color:#666}.sign{margin-top:14mm;break-inside:avoid;width:75mm;margin-left:auto}.sigline{border-top:1px solid #111;margin-top:16mm;padding-top:1mm;font-size:9pt;color:#666}`;
+function exportPDF(A){
+ const r=REP[A.rep],html=`<!DOCTYPE html><html lang="bs"><head><meta charset="utf-8"><title>${esc(fileBase(r))}</title><style>${PRINT_CSS}</style></head><body>${docHTML(r)}</body></html>`;
+ let fr=document.getElementById('printf');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='printf';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(fr);
+ fr.onload=()=>{const d=fr.contentDocument,imgs=[...d.images];Promise.all(imgs.map(i=>i.complete?1:new Promise(z=>{i.onload=i.onerror=z}))).then(()=>{try{fr.contentWindow.focus();fr.contentWindow.print();toast(A,'U prozoru za štampu izaberite „Sačuvaj kao PDF“')}catch(e){toast(A,'Štampa nije dozvoljena u ovom pregledu; radi na vašem hostingu')}})};
+ fr.srcdoc=html;
+}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ files.forEach(({name,data})=>{const nm=enc.encode(name),d=typeof data==='string'?enc.encode(data):data,c=crc32(d);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,33,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+  parts.push(new Uint8Array(h.buffer),nm,d);
+  const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(10,0,true);e.setUint16(12,0,true);e.setUint16(14,33,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+  cen.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+d.length});
+ const cs=cen.reduce((a,x)=>a+x.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
+ return new Blob([...parts,...cen,new Uint8Array(z.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+async function imgJPEG(u){try{const bl=await(await fetch(u)).blob(),bm=await createImageBitmap(bl),k=Math.min(1,1400/Math.max(bm.width,bm.height)),w=Math.round(bm.width*k),h=Math.round(bm.height*k),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(bm,0,0,w,h);
+ const jb=await new Promise(z=>cv.toBlob(z,'image/jpeg',.85));return{data:new Uint8Array(await jb.arrayBuffer()),w,h}}catch(e){return null}}
+async function buildDocx(r){
+ const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const run=(t,o={})=>`<w:r><w:rPr>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:''}${o.c?`<w:color w:val="${o.c}"/>`:''}</w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
+ const P=(runs,o={})=>`<w:p><w:pPr>${o.st?`<w:pStyle w:val="${o.st}"/>`:''}${o.num?'<w:ind w:left="360" w:hanging="240"/>':''}${o.bl?'<w:pBdr><w:left w:val="single" w:sz="12" w:space="8" w:color="B7791F"/></w:pBdr><w:ind w:left="200"/>':''}${o.sp!==undefined?`<w:spacing w:before="${o.sb||0}" w:after="${o.sp}"/>`:''}${o.keep?'<w:keepNext/>':''}</w:pPr>${(Array.isArray(runs)?runs:[[runs]]).map(x=>run(x[0],x[1])).join('')}</w:p>`;
+ const BR='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+ const cell=(t,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:''}</w:tcPr>${P([[t,o]],{sp:0})}</w:tc>`;
+ const B='<w:top w:val="single" w:sz="4" w:color="D0D0D0"/><w:left w:val="single" w:sz="4" w:color="D0D0D0"/><w:bottom w:val="single" w:sz="4" w:color="D0D0D0"/><w:right w:val="single" w:sz="4" w:color="D0D0D0"/><w:insideH w:val="single" w:sz="4" w:color="D0D0D0"/><w:insideV w:val="single" w:sz="4" w:color="D0D0D0"/>';
+ const TBL=(rows,w1=3700,w2=5938,head)=>`<w:tbl><w:tblPr><w:tblW w:w="${w1+w2}" w:type="dxa"/><w:tblBorders>${head?'':B}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="70" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${w1}"/><w:gridCol w:w="${w2}"/></w:tblGrid>${rows.map(([k,v])=>`<w:tr><w:cantSplit/>${cell(k,w1,head?{c:'666666'}:{fill:'F4F4F4',c:'555555'})}${cell(v,w2,head?{b:1}:{})}</w:tr>`).join('')}</w:tbl>${P('',{sp:80})}`;
+ const media=[],rels=[];let pid=0;
+ async function pics(ph){if(!ph||!ph.length)return'';const cells=[];
+  for(const x of ph){const im=await imgJPEG(x.u);if(!im)continue;pid++;const id=pid,n=`image${id}.jpeg`;media.push({name:'word/media/'+n,data:im.data});rels.push(`<Relationship Id="rIdI${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${n}"/>`);
+   let cx=1800000,cy=Math.round(cx*im.h/im.w);if(cy>2300000){cy=2300000;cx=Math.round(cy*im.w/im.h)}
+   cells.push(`<w:tc><w:tcPr><w:tcW w:w="3212" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="40"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Slika ${id}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="${n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdI${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>${P([[x.cap||'',{sz:15,c:'666666'}]],{sp:60})}</w:tc>`)}
+  if(!cells.length)return'';while(cells.length%3)cells.push(`<w:tc><w:tcPr><w:tcW w:w="3212" w:type="dxa"/></w:tcPr><w:p/></w:tc>`);let rows='';for(let i=0;i<cells.length;i+=3)rows+=`<w:tr><w:cantSplit/>${cells.slice(i,i+3).join('')}</w:tr>`;
+  return `<w:tbl><w:tblPr><w:tblW w:w="9636" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="3212"/><w:gridCol w:w="3212"/><w:gridCol w:w="3212"/></w:tblGrid>${rows}</w:tbl>`+P('',{sp:60})}
+ const b=BUILD[r.b],I=infoRows(r),d=reportDoc(r);
+ let body=P([['IZVJEŠTAJ STRUČNOG NADZORA',{b:1,sz:24}]],{sb:2400,sp:60})+P([[`br. ${repNo(r)}`,{c:'666666'}]],{sp:900})+P([[b.name,{b:1,sz:52}]],{sp:80})+P([[b.info.adresa,{c:'555555'}]],{sp:900})
+  +TBL([['Datum obilaska',`${fd(r.date)} u ${r.time}`],['Sastavio',`${NADZOR.ime}, ${NADZOR.zvanje}`],['Broj licence',NADZOR.licenca],['Stručni nadzor',NADZOR.firma]],3700,5938,true)+BR
+  +P('1. Podaci o objektu',{st:'Heading1'})+TBL(I.obj)+P('2. Učesnici u građenju',{st:'Heading1'})+TBL(I.uc);
+ for(let ix=0;ix<d.length;ix++){const s=d[ix];
+  body+=P([[`${ix+3}. ${s.h}`],...(s.ted?[[`  tekst izmijenjen ${stamp(s.ted)}`,{sz:16,c:'B7791F',b:0}]]:[])],{st:'Heading1'});
+  for(const p of s.p||[])body+=P(p);
+  for(const i of s.items||[]){body+=P([[i.h],...(i.ed?[[`  editovano ${i.ed}`,{sz:16,c:'B7791F'}]]:[]),...(i.ted?[[`  tekst izmijenjen ${stamp(i.ted)}`,{sz:16,c:'B7791F'}]]:[])],{st:'Heading2'});for(const p of i.p)body+=P(p);body+=await pics(i.ph)}
+  for(const q of s.q||[])body+=P([[q,{i:1}]],{bl:1});
+  for(const x of s.li||[])body+=P([['–  '],[x]],{num:1,sp:60});
+  body+=await pics(s.ph)}
+ body+=P('',{sp:400})+`<w:tbl><w:tblPr><w:tblW w:w="4800" w:type="dxa"/><w:jc w:val="right"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="4800"/></w:tblGrid><w:tr><w:cantSplit/><w:tc><w:tcPr><w:tcW w:w="4800" w:type="dxa"/></w:tcPr>${P([['Nadzorni organ',{c:'666666'}]],{sp:40,keep:1})+P([[`${NADZOR.ime}, ${NADZOR.zvanje}`,{b:1}]],{sp:0,keep:1})+P(`Licenca br. ${NADZOR.licenca}`,{sp:0,keep:1})+P(NADZOR.firma,{sp:600,keep:1})+P('_______________________________',{sp:0,keep:1})+P([['Potpis i pečat',{sz:16,c:'666666'}]],{sp:0})}</w:tc></w:tr></w:tbl>`+P('');
+ const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body}<w:sectPr><w:footerReference w:type="default" r:id="rIdF"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr></w:body></w:document>`;
+ const ftr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ${NS}><w:p><w:pPr><w:jc w:val="right"/></w:pPr>${run(`Izvještaj br. ${repNo(r)} · ${b.name} · strana `,{sz:16,c:'888888'})}<w:r><w:rPr><w:sz w:val="16"/><w:color w:val="888888"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="16"/><w:color w:val="888888"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:rPr><w:sz w:val="16"/><w:color w:val="888888"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="16"/><w:color w:val="888888"/></w:rPr><w:t>2</w:t></w:r><w:r><w:rPr><w:sz w:val="16"/><w:color w:val="888888"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`;
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="bs-Latn-BA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
+<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:pBdr><w:top w:val="single" w:sz="4" w:space="6" w:color="DDDDDD"/></w:pBdr><w:spacing w:before="360" w:after="120"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="200" w:after="60"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:sz w:val="21"/></w:rPr></w:style>
+<w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:uiPriority w:val="99"/><w:semiHidden/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
+ const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
+ const now=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+ const core=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xe('Izvještaj stručnog nadzora br. '+repNo(r)+' – '+b.name)}</dc:title><dc:creator>${xe(NADZOR.ime)}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created></cp:coreProperties>`;
+ return zipStore([{name:'[Content_Types].xml',data:ct},
+  {name:'_rels/.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`},
+  {name:'docProps/core.xml',data:core},
+  {name:'word/document.xml',data:doc},{name:'word/styles.xml',data:styles},{name:'word/footer1.xml',data:ftr},
+  {name:'word/_rels/document.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdF" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>${rels.join('')}</Relationships>`},...media]);
+}
+async function exportDocx(A){const r=REP[A.rep];toast(A,'Pripremam Word dokument…');
+ let bl;try{bl=await buildDocx(r)}catch(e){toast(A,'Word dokument nije moguće napraviti');return}
+ const name=fileBase(r)+'.docx';
+ if(DL){try{await DL.save({filename:name,data:bl});toast(A,'Word dokument je sačuvan: '+name)}catch(e){toast(A,e&&e.code==='declined'?'Preuzimanje otkazano':'Preuzimanje nije uspjelo')}return}
+ try{const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast(A,'Word dokument je preuzet: '+name)}
+ catch(e){toast(A,'Preuzimanje nije dozvoljeno u ovom pregledu')}}
+let DL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+
 /* ===== DOGAĐAJI ===== */
 function toast(A,m){const t=A.q('.toast');t.textContent=m;t.classList.add('on');clearTimeout(A.tt);A.tt=setTimeout(()=>t.classList.remove('on'),2800)}
 const inv=A=>A.role==='inv';
 function showLB(A){const L=A.lb,x=L.list[L.i],q=A.q;q('.lb img').src=x.u;q('.lbc').textContent=x.cap||'';q('.lbn').textContent=(L.i+1)+' / '+L.list.length;q('.lbb.l').hidden=q('.lbb.r').hidden=L.list.length<2;q('.lb').hidden=false}
+const firstOpen=(A,f)=>(CF(f).find(c=>!lockInfo(KV(A.b),f,c.id)&&cp(KV(A.b),f,c.id)<1)||CF(f)[0]).id;
+function back(A){
+ if(A.pv){A.pv=null}else if(A.te){A.te=null}else if(A.rep!==null){A.rep=null}else if(A.kv){if(A.kv.mode==='edit')discardEdit(A);A.kv=null}
+ else if(A.dv){if(A.dv.fi!==undefined)delete A.dv.fi;else A.dv=null}
+ else{A.q('.drawer').classList.add('on');A.q('.scrim').classList.add('on');return}
+ render(A);
+}
 function onClick(A,e){
  const im=e.target.closest('.figs img,.thumbs img');if(im){const all=[...im.closest('.figs,.thumbs').querySelectorAll('img')];A.lb={list:all.map(x=>({u:x.src,cap:x.alt})),i:all.indexOf(im)};showLB(A);return}
  const t=e.target.closest('button,[data-act=scrim]');if(!t)return;const act=t.dataset.act;
  if(act==='lbx'){A.q('.lb').hidden=true;A.lb=null;return}
  if(act==='lbp'||act==='lbnx'){const L=A.lb;L.i=(L.i+(act==='lbp'?-1:1)+L.list.length)%L.list.length;showLB(A);return}
  if(act==='scrim'||act==='close'){closeAll(A);return}
- if(act==='lead'){if(A.rep!==null&&!inv(A)){A.rep=null;render(A)}else if(A.kv){if(A.kv.mode==='edit')discardEdit(A);A.kv=null;render(A)}else if(A.rep!==null){A.rep=null;render(A)}else{A.q('.drawer').classList.add('on');A.q('.scrim').classList.add('on')}return}
+ if(act==='lead'){back(A);return}
  if(act==='send'){send(A);return}
- if(act==='newvisit'){A.kv={mode:'new'};A.kopen=A.kf+'|'+CATS.find(c=>!lockInfo(KV(A.b),A.kf,c.id)&&cp(KV(A.b),A.kf,c.id)<1)?.id;render(A);return}
+ if(act==='pdf'){exportPDF(A);return}
+ if(act==='docx'){exportDocx(A);return}
+ if(act==='tedit'){openTextEdit(A);return}
+ if(act==='newvisit'){A.kv={mode:'new'};A.kopen=A.kf+'|'+firstOpen(A,A.kf);render(A);return}
  if(t.dataset.visit!==undefined){const ri=+t.dataset.visit,r=REP[ri];A.kv={mode:'edit',ri};A.chEdit={};A.kopen=r.lines[0]?r.lines[0].f+'|'+r.lines[0].c:'';render(A);return}
  if(act==='copy'){const txt=docText(REP[A.rep]);try{navigator.clipboard.writeText(txt).then(()=>toast(A,'Tekst izvještaja kopiran'),()=>toast(A,'Kopiranje nije dozvoljeno ovdje'))}catch(err){toast(A,'Kopiranje nije dozvoljeno ovdje')}return}
- if(t.dataset.scr){const was=A.scr;A.scr=t.dataset.scr;A.rep=null;if(A.scr==='izvj')A.fresh=0;closeAll(A);render(A);if(A===INV&&A.scr==='v3d'&&was!=='v3d'&&T3.ok){const[p,q]=A.floor===null?camAll():camFloor(A.floor);T3.cam.position.copy(p);T3.ctr.target.copy(q);T3.anim=null}return}
+ if(t.dataset.scr){const was=A.scr;A.scr=t.dataset.scr;A.rep=null;A.dv=null;if(A.scr==='izvj')A.fresh=0;closeAll(A);render(A);if(A===INV&&A.scr==='v3d'&&was!=='v3d'&&T3.ok){const[p,q]=A.floor===null?camAll():camFloor(A.floor);T3.cam.position.copy(p);T3.ctr.target.copy(q);T3.anim=null}return}
+ if(t.dataset.fo){A.dv={fo:t.dataset.fo};render(A);return}
+ if(t.dataset.fi!==undefined){A.dv.fi=+t.dataset.fi;render(A);return}
  if(t.dataset.open){openSheet(A,t.dataset.open);return}
  if(t.dataset.pick){const[k,v]=t.dataset.pick.split(':');closeAll(A);
-  if(k==='b'){A.b=+v;A.floor=null;A.kf=0;A.kopen='0|kon';A.gscroll=null;render(A)}
+  if(k==='b'){A.b=+v;A.floor=null;A.kf=0;A.kopen='0|'+firstOpen(A,0);A.gscroll=null;A.dv=null;render(A)}
   else if(k==='if')setFloor(v==='all'?null:+v);
-  else if(k==='kf'){A.kf=+v;A.kopen=A.kf+'|'+(CATS.find(c=>!lockInfo(KV(A.b),A.kf,c.id)&&cp(KV(A.b),A.kf,c.id)<1)||CATS[0]).id;render(A)}
+  else if(k==='kf'){A.kf=+v;A.kopen=A.kf+'|'+firstOpen(A,A.kf);render(A)}
   return}
  if(t.dataset.fitem){const[f,c]=t.dataset.fitem.split('|');if(A.scr!=='plan')A.floor=+f;render(A,true);openSheet(A,`item:${c}:${f}`);return}
  if(t.dataset.g){const g=t.dataset.g;A.gopen.has(g)?A.gopen.delete(g):A.gopen.add(g);render(A,true);return}
@@ -798,6 +1101,8 @@ function onClick(A,e){
 const ctx=t=>{const el=t.closest('[data-c]');return el?{el,c:el.dataset.c,f:+el.dataset.f,bi:+el.dataset.bi}:null};
 function onInput(A,e){
  const t=e.target,x=ctx(t);
+ if(t.matches('[data-tk]')){const T=A.pv?A.pv.txt:A.te?A.te.txt:null;if(T)T[t.dataset.tk]=t.value;return}
+ if(t.matches('textarea[data-gd]')){gdOf(A).txt=t.value;updSend(A);return}
  if(t.matches('[data-pi]')&&x){if(t.disabled)return;const b=KV(x.bi),s=b.st[x.f][x.c],i=+t.dataset.pi,v=+t.value;touch(A,x.bi,x.f,x.c);s.p[i]=v/100;s.last=0;s.by=KONTROLOR;
   t.style.setProperty('--v',v+'%');x.el.querySelector(`[data-pv="${i}"]`).textContent=v+'%';x.el.querySelector('[data-cp]').textContent=pct(cp(b,x.f,x.c));updSend(A);return}
  if(t.matches('[data-note]')&&x){touch(A,x.bi,x.f,x.c).note=true;BUILD[x.bi].dr[x.f][x.c].note=t.value;updSend(A);return}
@@ -805,12 +1110,17 @@ function onInput(A,e){
 }
 function onChange(A,e){
  const t=e.target,x=ctx(t);
+ if(t.matches('input[type=checkbox][data-gd]')){gdOf(A)[t.dataset.gd]=t.checked;updSend(A);return}
+ if(t.matches('[data-gdp]')){const G=gdOf(A),k=t.dataset.gdp,nm=k==='ph'?'Građevinski dnevnik':'Građevinska knjiga';[...t.files].forEach(f=>G[k].push({u:URL.createObjectURL(f),cap:`${nm} · list ${G[k].length+1} · ${fd(0)}`}));render(A,true);return}
+ if(t.matches('[data-up]')){const F=BUILD[A.b].docs.find(D=>D.id===t.dataset.up),who=inv(A)?INVESTITOR:KONTROLOR;
+  [...t.files].forEach(f=>{const pdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name);F.files.unshift({n:f.name.replace(/\.[^.]+$/,''),kind:pdf?'pdf':'img',tag:pdf?'PDF':'Slika',u:URL.createObjectURL(f),meta:`Dodao ${who} · ${fd(0)} u ${hhmm()}`})});
+  toast(A,`Dodano u „${F.n}“`);render(A,true);syncOthers(A);return}
  if(t.matches('[data-pi]')&&x){const n=fixChecks(KV(x.bi),x.f,x.c);if(n)toast(A,`${n} ${pl(n,'provjera poništena','provjere poništene','provjera poništeno')} jer ne odgovara fazi radova`);render(A,true);return}
  if(t.matches('[data-meta]')){const M=A.meta[A.b];M[t.dataset.meta]=t.dataset.meta==='w'?t.value:(+t.value||0);return}
  if(t.matches('[data-next]')){if(t.value){const o=Math.max(1,Math.round((new Date(t.value+'T00:00')-NOW)/DAY));if(A.kv&&A.kv.mode==='edit')A.kv.next=o;else A.next[A.b]=o}render(A,true);return}
  if(t.matches('[data-j]')&&x){const s=BUILD[x.bi].dr[x.f][x.c];if(!chkOK(KV(x.bi),x.f,x.c,+t.dataset.j)){t.checked=false;return}touch(A,x.bi,x.f,x.c);s.ok[+t.dataset.j]=t.checked;s.last=0;s.by=KONTROLOR;render(A,true);return}
  if(t.matches('[data-pp]')&&x){const i=+t.dataset.pp,s=BUILD[x.bi].dr[x.f][x.c],ch=touch(A,x.bi,x.f,x.c),C=CAT[x.c];
-  [...t.files].forEach(f=>{const ph={u:URL.createObjectURL(f),cap:`${fname(x.f)} · ${C.parts[i]} · ${pct(s.p[i])}`,part:i};s.photos.push(ph);ch.ph.push(ph)});s.last=0;s.by=KONTROLOR;render(A,true);return}
+  [...t.files].forEach(f=>{const ph={u:URL.createObjectURL(f),cap:`${C.ground?'Gradilište':fname(x.f)} · ${C.parts[i]} · ${pct(s.p[i])}`,part:i};s.photos.push(ph);ch.ph.push(ph)});s.last=0;s.by=KONTROLOR;render(A,true);return}
  if(t.closest('[data-form=chg]'))calc(A);
 }
 function onSubmit(A,e){const f=e.target;if(f.dataset.form!=='chg')return;e.preventDefault();
